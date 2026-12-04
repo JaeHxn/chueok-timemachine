@@ -109,6 +109,24 @@
   },
   {
     "year": 2010,
+    "month": 1,
+    "date_precision": "month",
+    "category": "유행어·풍속",
+    "title": "헬조선",
+    "summary": "살기 힘든 한국을 비꼬는 '헬조선'이라는 말이 인터넷에 처음 나타났다. 2015년에 크게 퍼졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%97%AC%EC%A1%B0%EC%84%A0",
+        "name": "위키백과: 헬조선",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2010,
     "month": 2,
     "date_precision": "month",
     "category": "TV·영화",
@@ -510,6 +528,24 @@
   },
   {
     "year": 2010,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "핫식스",
+    "summary": "핫식스(HOT6ix, HotSix)는 롯데칠성음료에서 제조 및 판매하는, 고카페인 에너지 음료이다. 2010년 3월 4일 대한민국에서 첫 출시된 이후, 2011년 5월 리뉴얼을 통해 현재 젊은층과 수험생들을 중심으로 인기를 얻고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%AB%EC%8B%9D%EC%8A%A4",
+        "name": "위키백과: 핫식스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2010,
     "month": 4,
     "date_precision": "month",
     "category": "TV·영화",
@@ -596,6 +632,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2010,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 K5",
+    "summary": "기아 K5(Kia K5)는 기아의 전륜구동 중형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_K5",
+        "name": "위키백과: 기아 K5",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2242,6 +2296,24 @@
     "wiki_checked": true
   },
   {
+    "year": 2010,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "삼성 갤럭시 S",
+    "summary": "삼성 갤럭시 S(Samsung GALAXY S) 또는 갤럭시 S1은 삼성전자에서 제조 및 판매하는 안드로이드 스마트폰이다. 안드로이드를 개발한 구글의 앤디 루빈 부사장은 갤럭시 S 발표회에서 '최고 중의 최고'라며 기대감을 보였으며, 신종균 삼성전자 사장도 \"갤럭시 S는 최고의 걸작\"이라고 강조했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_S",
+        "name": "위키백과: 삼성 갤럭시 S",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 2011,
     "month": 1,
     "date_precision": "month",
@@ -2545,6 +2617,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2011,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 벨로스터",
+    "summary": "현대 벨로스터(Hyundai Veloster)는 현대자동차의 전륜구동 준중형 해치백 자동차이다. i30, i40와 함께 유럽 전략 자동차이기도 하다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EB%B2%A8%EB%A1%9C%EC%8A%A4%ED%84%B0",
+        "name": "위키백과: 현대 벨로스터",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -3107,6 +3197,24 @@
   },
   {
     "year": 2011,
+    "month": 7,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "나가사끼 짬뽕",
+    "summary": "나가사끼 짬뽕은 삼양식품에서 2011년 7월 출시한 라면이다. 일본의 전통음식인 나가사키 짬뽕을 응용하여 만든 인스턴트 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%82%98%EA%B0%80%EC%82%AC%EB%81%BC_%EC%A7%AC%EB%BD%95_(%EC%82%BC%EC%96%91)",
+        "name": "위키백과: 나가사끼 짬뽕 (삼양)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2011,
     "month": 8,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -3355,6 +3463,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2011,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 레이",
+    "summary": "기아 레이(Kia Ray)는 기아의 전륜구동 경차로서, 대한민국 최초이자 유일의 경형 미니밴이다. 차명인 레이는 영어로 '빛', '서광' 등을 의미하며, X-ray(엑스레이), Blu-ray(블루레이) 등의 낱말에 포함된 Ray와 가오리를 뜻하는 Ray와 같은 뜻이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%A0%88%EC%9D%B4",
+        "name": "위키백과: 기아 레이",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5248,6 +5374,24 @@
   },
   {
     "year": 2012,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 K3",
+    "summary": "기아 K3(영어: Kia K3)는 기아의 전륜구동 준중형 세단/해치백 모델이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_K3",
+        "name": "위키백과: 기아 K3",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2012,
     "month": 10,
     "date_precision": "month",
     "category": "TV·영화",
@@ -6651,6 +6795,24 @@
     "wiki_checked": true
   },
   {
+    "year": 2012,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "에잇세컨즈 출시",
+    "summary": "삼성의 SPA 의류 브랜드 에잇세컨즈가 시작됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%97%90%EC%9E%87%EC%84%B8%EC%BB%A8%EC%A6%88",
+        "name": "위키백과: 에잇세컨즈",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 2013,
     "month": 1,
     "date_precision": "month",
@@ -7170,6 +7332,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2013,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "진짜진짜",
+    "summary": "진짜진짜는 농심에서 생산하는 라면으로 2013년 4월 18일에 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%A7%9C%EC%A7%84%EC%A7%9C",
+        "name": "위키백과: 진짜진짜",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -9316,6 +9496,24 @@
   },
   {
     "year": 2014,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "클라우드",
+    "summary": "클라우드(Kloud)는 롯데칠성음료가 제조 및 판매하는 맥주 브랜드이다. 오리지널 그래비티 공법을 적용한 제품으로서, 생산지는 충북 충주이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C_(%EB%A7%A5%EC%A3%BC)",
+        "name": "위키백과: 클라우드 (맥주)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2014,
     "month": 5,
     "date_precision": "month",
     "category": "TV·영화",
@@ -11134,6 +11332,24 @@
   },
   {
     "year": 2015,
+    "month": 1,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "쌍용 티볼리",
+    "summary": "KGM 티볼리(KGM Tivoli)는 KG모빌리티의 소형 스포츠 유틸리티 자동차이다. 마힌드라에 인수된 이후 처음 내놓은 완전한 신차이며, 차명인 티볼리는 이탈리아 로마 근교의 휴양지의 이름을 따왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/KGM_%ED%8B%B0%EB%B3%BC%EB%A6%AC",
+        "name": "위키백과: KGM 티볼리",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2015,
     "month": 2,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -11490,6 +11706,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2015,
+    "month": 4,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "유미의 세포들",
+    "summary": "《유미의 세포들》는 이동건 작가가 2015년 4월 1일부터 2020년 11월 8일까지 네이버 웹툰에서 매주 토요일에 연재한 대한민국의 웹툰이다. 단행본으로는 모두 13권으로 나왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%AF%B8%EC%9D%98_%EC%84%B8%ED%8F%AC%EB%93%A4",
+        "name": "위키백과: 유미의 세포들",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13203,6 +13437,60 @@
     "wiki_checked": true
   },
   {
+    "year": 2015,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "짜왕",
+    "summary": "짜왕은 농심에서 만드는 짜장라면 제품으로, 2015년에 최초로 출시하였다. 사실상 짜파게티의 동생 제품 격이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%9C%EC%99%95",
+        "name": "위키백과: 짜왕",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2015,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "금수저·흙수저",
+    "summary": "부모의 재산에 따라 출발선이 다르다는 '수저계급론'이 온라인에서 널리 쓰였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%A0%80%EA%B3%84%EA%B8%89%EB%A1%A0",
+        "name": "위키백과: 수저계급론",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2015,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "아몰랑",
+    "summary": "'아, 모르겠다'를 뜻하는 '아몰랑'이 유행했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%AA%B0%EB%9E%91",
+        "name": "위키백과: 아몰랑",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 2016,
     "month": 1,
     "date_precision": "month",
@@ -13560,6 +13848,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2016,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "이슬톡톡",
+    "summary": "이슬톡톡은 하이트진로에서 발매하는 소주 브랜드이다. 2016년 3월 처음 발매되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%8A%AC%ED%86%A1%ED%86%A1",
+        "name": "위키백과: 이슬톡톡",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15454,6 +15760,24 @@
   },
   {
     "year": 2017,
+    "month": 1,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "웹툰 '이태원 클라쓰' 연재",
+    "summary": "《이태원 클라쓰》는 광진 작가가 의해 다음웹툰에서 매주 화요일에 연재했던 대한민국의 웹툰이다. 2017년 1월 3일에 연재를 시작하여 2018년 5월 22일에 완결되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%83%9C%EC%9B%90_%ED%81%B4%EB%9D%BC%EC%93%B0",
+        "name": "위키백과: 이태원 클라쓰",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2017,
     "month": 2,
     "date_precision": "month",
     "category": "음악",
@@ -15657,6 +15981,24 @@
   },
   {
     "year": 2017,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "필라이트",
+    "summary": "필라이트(Filite)는 하이트진로에서 발매하는 발포주 브랜드이다. 2017년 4월 처음 발매되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%84%EB%9D%BC%EC%9D%B4%ED%8A%B8",
+        "name": "위키백과: 필라이트",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2017,
     "month": 5,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -15851,6 +16193,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2017,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "LG 페이",
+    "summary": "LG 페이(LG Pay)는 사용자들이 호환 전화를 사용하여 결제할 수 있도록 LG전자가 제공하는 모바일 결제 및 전자지갑 서비스이다. 이 서비스는 근거리 무선 통신을 사용하여 비접촉 결제를 지원하지만, 자기 스트라이프 카드와 일반 비접촉식 카드만 지원하는 지급 단말기에서 비접촉 결제를 허용하는 무선 자기 통신을 포함하…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/LG_%ED%8E%98%EC%9D%B4",
+        "name": "위키백과: LG 페이",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17636,6 +17996,42 @@
     "wiki_checked": true
   },
   {
+    "year": 2017,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "가즈아",
+    "summary": "'가자'를 길게 늘인 '가즈아'가 암호화폐 투자 열풍과 함께 퍼졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%A6%88%EC%95%84",
+        "name": "위키백과: 가즈아",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2017,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "내 마음속에 저장",
+    "summary": "《프로듀스 101 시즌2》에서 박지훈이 한 말과 손짓 '내 마음속에 저장'이 크게 유행했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%82%B4_%EB%A7%88%EC%9D%8C%EC%86%8D%EC%97%90_%EC%A0%80%EC%9E%A5",
+        "name": "위키백과: 내 마음속에 저장",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 2018,
     "month": 1,
     "date_precision": "month",
@@ -18123,6 +18519,24 @@
   },
   {
     "year": 2018,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "슈퍼콘",
+    "summary": "슈퍼콘(Super Cone)은 빙그레에서 2018년에 출시한 대한민국의 아이스콘이다. 맛은 바닐라, 초코, 딸기, 민트초코 등이 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8A%88%ED%8D%BC%EC%BD%98",
+        "name": "위키백과: 슈퍼콘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2018,
     "month": 5,
     "date_precision": "month",
     "category": "음악",
@@ -18497,6 +18911,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2018,
+    "month": 7,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "오뚜기 카레면",
+    "summary": "오뚜기 카레면은 오뚜기에서 2018년 7월 5일에 출시한 카레맛 국물 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%9A%9C%EA%B8%B0_%EC%B9%B4%EB%A0%88%EB%A9%B4",
+        "name": "위키백과: 오뚜기 카레면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -20211,6 +20643,24 @@
   },
   {
     "year": 2019,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "테라",
+    "summary": "테라(Terra)는 하이트진로에서 발매하는 맥주 브랜드이다. 2019년 3월 처음 발매되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%85%8C%EB%9D%BC_(%EB%A7%A5%EC%A3%BC)",
+        "name": "위키백과: 테라 (맥주)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2019,
     "month": 4,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -20927,6 +21377,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2019,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "삼성 갤럭시 폴드",
+    "summary": "삼성 갤럭시 폴드(Samsung Galaxy Fold)는 삼성전자가 개발한 안드로이드 하이브리드 폴더블 스마트폰이다. 2019년 2월 21일 모습을 드러낸 이 제품은 2019년 4월 26일 미국에서 처음 출시될 예정이였으나 제품에서 많은 문제가 발생해 삼성에서 출시 전날 출시를 5월로 출시를 미루다 2019년 9월 6…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_%ED%8F%B4%EB%93%9C",
+        "name": "위키백과: 삼성 갤럭시 폴드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -21971,6 +22439,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2019,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "온라인 탑골공원",
+    "summary": "옛 가요 방송을 인터넷에서 다시 보며 즐기는 '온라인 탑골공원'이 유행했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A8%EB%9D%BC%EC%9D%B8_%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90",
+        "name": "위키백과: 온라인 탑골공원",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2019,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "뉴트로",
+    "summary": "옛것을 새롭게 즐기는 '뉴트로'가 트렌드 말로 꼽혔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%89%B4%ED%8A%B8%EB%A1%9C",
+        "name": "위키백과: 뉴트로",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import "./modals.css";
+import { Button } from "@astryxdesign/core/Button";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { TextArea } from "@astryxdesign/core/TextArea";
 
 const REACTION_CONFIG = [
   { key: "ah", label: "아 이거" },
@@ -172,81 +174,32 @@ export default function CardCommunity({ item, onToast, initialReactions, initial
   return (
     <div className="card-community" onClick={(e) => e.stopPropagation()}>
       <div className="reaction-bar" aria-label="추억 공감 반응">
-        <button type="button" className={`react-chip like-button ${userActiveReactions.has("like") ? "active" : ""}`} onClick={() => toggleReaction("like")} aria-pressed={userActiveReactions.has("like")} aria-label={`좋아요 ${reactions.like || 0}개`}>
-          좋아요 {reactions.like > 0 && <span className="react-count">{reactions.like}</span>}
-        </button>
-        {REACTION_CONFIG.filter(({ key }) => reactions[key] > 0 || userActiveReactions.has(key)).map(({ key, label }) => {
-          const count = reactions[key] || 0;
-          const isActive = userActiveReactions.has(key);
-          return (
-            <button
-              key={key}
-              type="button"
-              className={`react-chip ${isActive ? "active" : ""}`}
-              onClick={() => toggleReaction(key)}
-              title={label}
-              aria-pressed={isActive}
-            >
-              <span className="react-label">{label}</span>
-              {count > 0 && <span className="react-count">{count}</span>}
-            </button>
-          );
-        })}
+        <Button size="sm" className="react-chip like-button" label={`좋아요 ${reactions.like || 0}개`} aria-pressed={userActiveReactions.has("like")} onClick={() => toggleReaction("like")}>
+          좋아요{reactions.like > 0 ? ` ${reactions.like}` : ""}
+        </Button>
+        {REACTION_CONFIG.filter(({ key }) => reactions[key] > 0 || userActiveReactions.has(key)).map(({ key, label }) => (
+          <Button key={key} size="sm" className="react-chip" label={label} aria-pressed={userActiveReactions.has(key)} onClick={() => toggleReaction(key)}>
+            {label}{reactions[key] > 0 ? ` ${reactions[key]}` : ""}
+          </Button>
+        ))}
         <div className="reaction-picker-wrap" onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpenReactions(false); }} onKeyDown={(e) => { if (e.key === "Escape") { setOpenReactions(false); e.currentTarget.querySelector(".reaction-picker-toggle")?.focus(); e.stopPropagation(); } }}>
-          <button type="button" className="reaction-picker-toggle" aria-label="반응 추가" aria-expanded={openReactions} onClick={() => setOpenReactions((v) => !v)}><span aria-hidden="true">＋</span></button>
+          <Button size="sm" variant="ghost" className="reaction-picker-toggle" label="반응 추가" isIconOnly icon={<span aria-hidden="true">＋</span>} aria-expanded={openReactions} onClick={() => setOpenReactions((v) => !v)} />
           {openReactions && <div className="reaction-picker" role="group" aria-label="반응 선택">
-            {REACTION_CONFIG.map(({ key, label }) => <button key={key} type="button" className={userActiveReactions.has(key) ? "selected" : ""} aria-pressed={userActiveReactions.has(key)} onClick={(e) => { e.currentTarget.closest(".reaction-picker-wrap").querySelector(".reaction-picker-toggle").focus(); toggleReaction(key); setOpenReactions(false); }}>{label}</button>)}
+            {REACTION_CONFIG.map(({ key, label }) => <Button key={key} size="sm" variant="ghost" label={label} aria-pressed={userActiveReactions.has(key)} onClick={(e) => { e.currentTarget.closest(".reaction-picker-wrap").querySelector(".reaction-picker-toggle").focus(); toggleReaction(key); setOpenReactions(false); }} />)}
           </div>}
         </div>
-        <button
-          type="button"
-          className={`comment-toggle-btn ${openComments ? "open" : ""}`}
-          onClick={() => setOpenComments((v) => !v)}
-          aria-expanded={openComments}
-        >
-          이야기 {comments.length > 0 ? `(${comments.length})` : ""}
-        </button>
+        <Button size="sm" variant="ghost" className="comment-toggle-btn" label={`이야기${comments.length > 0 ? ` ${comments.length}` : ""}`} aria-expanded={openComments} onClick={() => setOpenComments((v) => !v)} />
       </div>
 
-      {/* 댓글 및 추억 이야기 펼침 영역 */}
       {openComments && (
         <div className="comments-section" aria-live="polite">
           <form className="comment-form" onSubmit={submitComment}>
             <div className="comment-input-row">
-              <input
-                type="text"
-                className="comment-author-input"
-                placeholder="닉네임(선택)"
-                maxLength={15}
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
-                aria-label="작성자 닉네임"
-              />
-              <input
-                type="password"
-                className="comment-pwd-input"
-                placeholder="비밀번호(4자리)"
-                maxLength={4}
-                value={password}
-                onChange={(e) => setPassword(e.target.value.replace(/[^0-9]/g, ""))}
-                aria-label="댓글 비밀번호 4자리"
-              />
-              <span className="comment-tip">그 시절의 기억을 나눠주세요</span>
+              <TextInput containerClassName="comment-author-input" label="작성자 닉네임" isLabelHidden placeholder="닉네임(선택)" value={author} onChange={(v) => setAuthor(v.slice(0, 15))} />
+              <TextInput containerClassName="comment-pwd-input" type="password" inputMode="numeric" label="댓글 비밀번호 4자리" isLabelHidden placeholder="비밀번호(4자리)" value={password} onChange={(v) => setPassword(v.replace(/[^0-9]/g, "").slice(0, 4))} />
             </div>
-            <div className="comment-text-row">
-              <textarea
-                className="comment-textarea"
-                rows={2}
-                maxLength={400}
-                placeholder="이거 기억나시나요? 그때 우리 동네에서는..."
-                value={newComment}
-                onChange={(e) => setNewComment(e.target.value)}
-                aria-label="추억 이야기 내용"
-              />
-              <button className="primary comment-submit-btn" type="submit" disabled={submitting || !newComment.trim()}>
-                등록
-              </button>
-            </div>
+            <TextArea containerClassName="comment-textarea" label="추억 이야기 내용" isLabelHidden rows={2} maxLength={400} placeholder="이거 기억나시나요? 그때 우리 동네에서는..." value={newComment} onChange={(v) => setNewComment(v.slice(0, 400))} />
+            <Button type="submit" variant="primary" className="comment-submit-btn" label="등록" isDisabled={submitting || !newComment.trim()} />
           </form>
 
           <div className="comments-list">
@@ -256,65 +209,15 @@ export default function CardCommunity({ item, onToast, initialReactions, initial
               comments.map((c) => (
                 <div key={c.id} className="comment-bubble">
                   <div className="comment-meta">
-                    <div className="comment-meta-left">
-                      <span className="comment-author">{c.author || "익명의 시간여행자"}</span>
-                      <span className="comment-time">{new Date(c.at).toLocaleDateString("ko-KR")}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="comment-del-btn"
-                      onClick={() => {
-                        if (deletingId === c.id) {
-                          setDeletingId(null);
-                          setDelPassword("");
-                        } else {
-                          setDeletingId(c.id);
-                          setDelPassword("");
-                        }
-                      }}
-                      aria-label="댓글 삭제"
-                      title="댓글 삭제"
-                    >
-                      삭제
-                    </button>
+                    <span><b>{c.author || "익명의 시간여행자"}</b> <small>{new Date(c.at).toLocaleDateString("ko-KR")}</small></span>
+                    <Button size="sm" variant="ghost" className="comment-del-btn" label="삭제" aria-label="댓글 삭제" onClick={() => { setDeletingId(deletingId === c.id ? null : c.id); setDelPassword(""); }} />
                   </div>
                   <p className="comment-content">{c.content}</p>
-
                   {deletingId === c.id && (
-                    <form
-                      className="comment-del-form"
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        handleDeleteComment(c.id);
-                      }}
-                    >
-                      <input
-                        type="password"
-                        className="del-pwd-input"
-                        placeholder="비밀번호 4자리"
-                        maxLength={4}
-                        autoFocus
-                        value={delPassword}
-                        onChange={(e) => setDelPassword(e.target.value.replace(/[^0-9]/g, ""))}
-                        aria-label="삭제용 비밀번호 4자리"
-                      />
-                      <button
-                        type="submit"
-                        className="del-confirm-btn"
-                        disabled={deletingBusy}
-                      >
-                        확인
-                      </button>
-                      <button
-                        type="button"
-                        className="del-cancel-btn"
-                        onClick={() => {
-                          setDeletingId(null);
-                          setDelPassword("");
-                        }}
-                      >
-                        취소
-                      </button>
+                    <form className="comment-del-form del-form" onSubmit={(e) => { e.preventDefault(); handleDeleteComment(c.id); }}>
+                      <TextInput containerClassName="del-pwd-input" type="password" inputMode="numeric" label="삭제용 비밀번호 4자리" isLabelHidden placeholder="비밀번호 4자리" hasAutoFocus value={delPassword} onChange={(v) => setDelPassword(v.replace(/[^0-9]/g, "").slice(0, 4))} />
+                      <Button type="submit" variant="destructive" label="확인" isDisabled={deletingBusy} />
+                      <Button label="취소" onClick={() => { setDeletingId(null); setDelPassword(""); }} />
                     </form>
                   )}
                 </div>

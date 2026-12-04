@@ -1472,6 +1472,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1952,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "서울우유 빙과 사업",
+    "summary": "서울우유동업조합이 빙과(아이스크림류) 사업을 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EC%9A%B0%EC%9C%A0%ED%98%91%EB%8F%99%EC%A1%B0%ED%95%A9",
+        "name": "위키백과: 서울우유협동조합",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1953,
     "month": 1,
     "date_precision": "month",
@@ -2595,6 +2613,42 @@
     "wiki_checked": true
   },
   {
+    "year": 1954,
+    "month": null,
+    "date_precision": "year",
+    "category": "사건·생활상",
+    "title": "럭키 치약 판매",
+    "summary": "락희화학(현 LG)이 '럭키 치약'을 팔기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/LG%EC%83%9D%ED%99%9C%EA%B1%B4%EA%B0%95",
+        "name": "위키백과: LG생활건강",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1954,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "금강제화 설립",
+    "summary": "구두 회사 금강제화(당시 금강제화공업)가 설립됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EA%B0%95%EC%A0%9C%ED%99%94",
+        "name": "위키백과: 금강제화",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1955,
     "month": 1,
     "date_precision": "month",
@@ -2662,6 +2716,24 @@
       }
     ],
     "confidence": "medium",
+    "wiki_checked": true
+  },
+  {
+    "year": 1955,
+    "month": 5,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "OB 생맥주 시판",
+    "summary": "동양맥주가 OB 생맥주를 시판했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/OB_%EB%A7%A5%EC%A3%BC",
+        "name": "위키백과: OB 맥주",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -4072,6 +4144,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1956,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "신선로표 미원",
+    "summary": "부산의 동아화성공업이 조미료 상표 '미원'을 신선로표로 등록했다. 미원은 조미료의 대명사가 됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%83%81_(%EA%B8%B0%EC%97%85)",
+        "name": "위키백과: 대상 (기업)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1957,
     "month": 5,
     "date_precision": "month",
@@ -4787,6 +4877,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1957,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "한국나이롱(코오롱) 설립",
+    "summary": "나일론을 국내에서 만들기 위한 한국나이롱(코오롱의 전신)이 대구에 세워졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BD%94%EC%98%A4%EB%A1%B1%EA%B7%B8%EB%A3%B9",
+        "name": "위키백과: 코오롱그룹",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7935,6 +8043,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1959,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "금성사 국산 라디오 시판",
+    "summary": "금성사가 설립 이듬해 국산 라디오를 시판했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%84%B1%EC%82%AC",
+        "name": "위키백과: 금성사",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

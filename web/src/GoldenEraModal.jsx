@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import items from "./items.json";
 import itemPhotos from "./item-photos.json";
-import "./golden.css";
+import { Button } from "@astryxdesign/core/Button";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { Sheet, Photo } from "./ui.jsx";
 
-// 세대별 칭호 및 컬러 테마 매핑
+// 세대별 칭호
 const GENERATIONS = [
-  { min: 1950, max: 1959, label: "50년대", title: "전후 재건과 통기타 포크 1세대", color: "#9a3b26", badge: "통기타 낭만" },
-  { min: 1960, max: 1969, label: "60년대", title: "88 서울올림픽 & 대학가요제 황금기 세대", color: "#9a3b26", badge: "호돌이 & 응답하라" },
-  { min: 1970, max: 1979, label: "70년대", title: "X세대 신인류 & 세기말 사이버펑크 주역", color: "#9a3b26", badge: "X세대 & 삐삐" },
-  { min: 1980, max: 1989, label: "80년대", title: "밀레니엄 붉은악마 & 싸이월드 도토리 부자", color: "#9a3b26", badge: "월드컵 & 도토리" },
-  { min: 1990, max: 1999, label: "90년대", title: "스마트폰 혁명 & K-POP 2세대 감성 리더", color: "#9a3b26", badge: "스마트 혁명 & MP3" },
-  { min: 2000, max: 2015, label: "00년대+", title: "알고리즘 숏폼 & 레트로 뉴트로 탐험가", color: "#9a3b26", badge: "숏폼 & 뉴트로" },
+  { min: 1950, max: 1959, label: "50년대", title: "전후 재건과 통기타 포크 1세대", badge: "통기타 낭만" },
+  { min: 1960, max: 1969, label: "60년대", title: "88 서울올림픽 & 대학가요제 황금기 세대", badge: "호돌이 & 응답하라" },
+  { min: 1970, max: 1979, label: "70년대", title: "X세대 신인류 & 세기말 사이버펑크 주역", badge: "X세대 & 삐삐" },
+  { min: 1980, max: 1989, label: "80년대", title: "밀레니엄 붉은악마 & 싸이월드 도토리 부자", badge: "월드컵 & 도토리" },
+  { min: 1990, max: 1999, label: "90년대", title: "스마트폰 혁명 & K-POP 2세대 감성 리더", badge: "스마트 혁명 & MP3" },
+  { min: 2000, max: 2015, label: "00년대+", title: "알고리즘 숏폼 & 레트로 뉴트로 탐험가", badge: "숏폼 & 뉴트로" },
 ];
 
 function getGeneration(birthYear) {
@@ -18,7 +20,6 @@ function getGeneration(birthYear) {
   return (
     GENERATIONS.find((g) => y >= g.min && y <= g.max) || {
       title: "시대를 초월한 시간 여행자",
-      color: "#9a3b26",
       badge: "타임 트래블러",
     }
   );
@@ -116,7 +117,7 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           ageDesc: "약 11~12세",
           item: elemItem,
           photo: elemPhoto,
-          themeColor: "#9a3b26",
+          themeColor: "#bd1f2a",
         },
         {
           id: "mid",
@@ -126,7 +127,7 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           ageDesc: "약 16~17세",
           item: midItem,
           photo: midPhoto,
-          themeColor: "#5f6b3a",
+          themeColor: "#1c4a8f",
         },
         {
           id: "youth",
@@ -136,7 +137,7 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           ageDesc: "약 21~23세",
           item: youthItem,
           photo: youthPhoto,
-          themeColor: "#3e5566",
+          themeColor: "#14191a",
         },
       ],
     };
@@ -183,19 +184,24 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
     };
 
     // 3개 시절의 이미지 병렬 로드
+    // 제목 글꼴이 늦게 오면 기본 글꼴로 그려지므로 같이 기다린다
+    const fontText = `추억 타임머신 년생의 세 시절 ${eraReport.generation.title} ${eraReport.stages.map((st) => `${st.title} ${st.item.title}`).join(" ")}“”`;
+    const font = (document.fonts?.load("40px 'Do Hyeon'", fontText) ?? Promise.resolve()).catch(() => {});
+
     Promise.all([
       loadImage(eraReport.stages[0].photo?.thumb),
       loadImage(eraReport.stages[1].photo?.thumb),
       loadImage(eraReport.stages[2].photo?.thumb),
+      font,
     ]).then(([imgElem, imgMid, imgYouth]) => {
       const stageImgs = [imgElem, imgMid, imgYouth];
 
       // 1. 전체 배경 (빈티지 딥 코스믹 그라디언트)
-      ctx.fillStyle = "#f4efe6";
+      ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, W, H);
 
       // 2. 골드 & 네온 장식 테두리 (인스타 스토리 세이프존 가이드 반영)
-      ctx.strokeStyle = "#231d18";
+      ctx.strokeStyle = "#14191a";
       ctx.lineWidth = 3;
       ctx.strokeRect(40, 60, W - 80, H - 120);
 
@@ -203,13 +209,15 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
       ctx.strokeRect(54, 74, W - 108, H - 148);
 
       
-      // 3. 상단 헤더
+      // 3. 상단 헤더 (일력의 빨간 철끈 띠)
+      ctx.fillStyle = "#bd1f2a";
+      ctx.fillRect(54, 74, W - 108, 124);
       ctx.textAlign = "center";
-      ctx.fillStyle = "#9a3b26";
-      ctx.font = "600 30px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "400 30px 'Do Hyeon', sans-serif";
       ctx.fillText("추억 타임머신", W / 2, 140);
 
-      ctx.fillStyle = "#6b6158";
+      ctx.fillStyle = "#ffffff";
       ctx.font = "500 20px Pretendard, sans-serif";
       ctx.fillText("세 시절 기록", W / 2, 175);
 
@@ -219,20 +227,20 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
       const titleBoxH = 150;
       const titleBoxX = (W - titleBoxW) / 2;
 
-      ctx.fillStyle = "#ebe4d6";
-      ctx.strokeStyle = "#231d18";
+      ctx.fillStyle = "#d9e5df";
+      ctx.strokeStyle = "#14191a";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.rect(titleBoxX, titleBoxY, titleBoxW, titleBoxH);
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#231d18";
-      ctx.font = "700 44px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#14191a";
+      ctx.font = "400 44px 'Do Hyeon', sans-serif";
       ctx.fillText(`${eraReport.birthYear}년생의 세 시절`, W / 2, titleBoxY + 60);
 
-      ctx.fillStyle = "#9a3b26";
-      ctx.font = "600 34px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#bd1f2a";
+      ctx.font = "400 34px 'Do Hyeon', sans-serif";
       ctx.fillText(`“${eraReport.generation.title}”`, W / 2, titleBoxY + 116);
 
       // 4. 3대 황금기 시절 카드 3개 세로 렌더링
@@ -247,8 +255,8 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
         const img = stageImgs[idx];
 
         // 개별 카드 배경
-        ctx.fillStyle = "#f4efe6";
-        ctx.strokeStyle = "#231d18";
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#14191a";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.rect(cardX, curY, cardWidth, cardHeight);
@@ -264,7 +272,7 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
         // 상단 스테이지 뱃지 및 연도 정보
         ctx.textAlign = "left";
         ctx.fillStyle = stage.themeColor;
-        ctx.font = "700 28px 'Noto Serif KR', serif";
+        ctx.font = "400 28px 'Do Hyeon', sans-serif";
         ctx.fillText(`${stage.title} (${stage.ageDesc})`, cardX + 34, curY + 50);
 
         // 연도 뱃지
@@ -275,11 +283,11 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
         const yrX = cardX + cardWidth - yrW - 28;
         const yrY = curY + 23;
 
-        ctx.strokeStyle = "#231d18";
+        ctx.strokeStyle = "#14191a";
         ctx.lineWidth = 1;
         ctx.strokeRect(yrX, yrY, yrW, yrH);
 
-        ctx.fillStyle = "#231d18";
+        ctx.fillStyle = "#14191a";
         ctx.textAlign = "center";
         ctx.fillText(yearBadgeText, yrX + yrW / 2, yrY + 26);
 
@@ -314,7 +322,7 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           ctx.restore();
 
           // 사진 테두리
-          ctx.strokeStyle = "#231d18";
+          ctx.strokeStyle = "#14191a";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.rect(imgBoxX, imgBoxY, imgBoxSize, imgBoxSize);
@@ -326,18 +334,18 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
 
           ctx.textAlign = "left";
           // 카테고리 태그
-          ctx.fillStyle = "#9a3b26";
+          ctx.fillStyle = "#bd1f2a";
           ctx.font = "bold 22px Pretendard, -apple-system, sans-serif";
           ctx.fillText(`[${stage.item.cat || "추억"}]`, textLeft, imgBoxY + 36);
 
           // 아이템 제목
-          ctx.fillStyle = "#231d18";
-          ctx.font = "700 38px 'Noto Serif KR', serif";
+          ctx.fillStyle = "#14191a";
+          ctx.font = "400 38px 'Do Hyeon', sans-serif";
           const title = stage.item.title || "";
           ctx.fillText(title.length > 14 ? title.slice(0, 13) + "…" : title, textLeft, imgBoxY + 82);
 
           // 요약문 (2~3줄 랩핑)
-          ctx.fillStyle = "#4a4038";
+          ctx.fillStyle = "#14191a";
           ctx.font = "400 24px Pretendard, -apple-system, sans-serif";
           const summary = stage.item.summary || stage.sub;
           const words = summary.split("");
@@ -371,8 +379,8 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           const emblemX = cardX + 30;
           const emblemY = contentY + 25;
 
-          ctx.fillStyle = "#ebe4d6";
-          ctx.strokeStyle = "#231d18";
+          ctx.fillStyle = "#d9e5df";
+          ctx.strokeStyle = "#14191a";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.rect(emblemX, emblemY, emblemW, emblemH);
@@ -380,11 +388,11 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           ctx.stroke();
 
           ctx.textAlign = "center";
-          ctx.fillStyle = "#231d18";
-          ctx.font = "700 52px 'Noto Serif KR', serif";
+          ctx.fillStyle = "#14191a";
+          ctx.font = "400 52px 'Do Hyeon', sans-serif";
           ctx.fillText(String(stage.targetYear), emblemX + emblemW / 2, emblemY + 95);
 
-          ctx.fillStyle = "#6b6158";
+          ctx.fillStyle = "#3d4946";
           ctx.font = "500 22px Pretendard, sans-serif";
           ctx.fillText("그 무렵", emblemX + emblemW / 2, emblemY + 140);
 
@@ -393,16 +401,16 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
           const maxTextW = cardWidth - (emblemW + 90);
 
           ctx.textAlign = "left";
-          ctx.fillStyle = "#9a3b26";
+          ctx.fillStyle = "#bd1f2a";
           ctx.font = "bold 22px Pretendard, -apple-system, sans-serif";
           ctx.fillText(`[${stage.item.cat || "추억"}]`, textLeft, emblemY + 36);
 
-          ctx.fillStyle = "#231d18";
-          ctx.font = "700 40px 'Noto Serif KR', serif";
+          ctx.fillStyle = "#14191a";
+          ctx.font = "400 40px 'Do Hyeon', sans-serif";
           const title = stage.item.title || "";
           ctx.fillText(title.length > 15 ? title.slice(0, 14) + "…" : title, textLeft, emblemY + 84);
 
-          ctx.fillStyle = "#4a4038";
+          ctx.fillStyle = "#14191a";
           ctx.font = "400 25px Pretendard, -apple-system, sans-serif";
           const summary = stage.item.summary || stage.sub;
           const words = summary.split("");
@@ -437,22 +445,22 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
       ctx.textAlign = "center";
 
       // 황금 도장 테두리 원
-      ctx.strokeStyle = "#9a3b26";
+      ctx.strokeStyle = "#bd1f2a";
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(W / 2, sealY, 46, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.fillStyle = "#9a3b26";
-      ctx.font = "700 28px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#bd1f2a";
+      ctx.font = "400 28px 'Do Hyeon', sans-serif";
       ctx.fillText("추억", W / 2, sealY + 10);
 
       // 하단 텍스트
-      ctx.fillStyle = "#231d18";
+      ctx.fillStyle = "#14191a";
       ctx.font = "600 26px Pretendard, sans-serif";
       ctx.fillText("chueok-timemachine.pages.dev", W / 2, H - 130);
 
-      ctx.fillStyle = "#6b6158";
+      ctx.fillStyle = "#3d4946";
       ctx.font = "400 22px Pretendard, sans-serif";
       ctx.fillText("연도별로 모아 둔 한국의 생활 기록", W / 2, H - 95);
 
@@ -554,235 +562,79 @@ export default function GoldenEraModal({ onClose, onToast, onSelectYear }) {
     }
   };
 
-  return (
-    <div
-      className="sheet golden-era-sheet"
-      role="dialog"
-      aria-modal="true"
-      aria-label="나의 추억 나이 & 황금기 테스트"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
-      <div className="golden-era-box">
-        {/* 모달 닫기 버튼 */}
-        <button className="golden-modal-close" onClick={onClose} aria-label="닫기">
-          ✕
-        </button>
+  const currentStage = eraReport?.stages[activeStage];
 
-        {/* ──────── 1단계: 출생연도 입력 화면 ──────── */}
+  return (
+    <Sheet label="나의 추억 나이 & 황금기 테스트" className="golden-era-sheet" width={560} onClose={onClose}>
+      <div className="golden-era-box">
+        <Button className="golden-modal-close close-x" variant="ghost" label="닫기" isIconOnly icon={<span aria-hidden="true">✕</span>} onClick={onClose} />
+
+        {/* 1단계: 출생연도 입력 */}
         {step === 1 && (
           <div className="golden-step1">
-            <div className="golden-header">
-              <span className="golden-badge">출생연도로 보는 세 시절</span>
-              <h2 className="golden-title">나의 추억 나이 &amp; 황금기 테스트</h2>
-              <p className="golden-desc">
-                태어난 해를 적어 주세요. <br />
-                초등학교, 중고등학교, 스무 살 무렵에 유행하던 것을 한 장으로 정리해 드려요.
-              </p>
-            </div>
+            <h2 className="golden-title">나의 추억 나이와 황금기 테스트</h2>
+            <p className="note">태어난 해를 적으면 초등학교, 중고등학교, 스무 살 무렵에 유행하던 것을 한 장으로 정리해 드려요.</p>
 
-            <form onSubmit={handleStartAnalysis} className="golden-form">
-              <div className="golden-input-wrap">
-                <input
-                  type="number"
-                  min="1950"
-                  max="2015"
-                  value={inputYear}
-                  onChange={(e) => setInputYear(e.target.value)}
-                  placeholder="예: 1988"
-                  className="golden-year-input"
-                  autoFocus
-                />
-                <span className="golden-input-suffix">년생</span>
-              </div>
-
-              {/* 연대별 빠른 선택 칩 */}
-              <div className="golden-quick-chips">
-                <span className="chips-label">빠른 선택:</span>
+            <form onSubmit={handleStartAnalysis} className="golden-form" noValidate>
+              <TextInput containerClassName="golden-year-input" size="lg" label="태어난 해" inputMode="numeric" placeholder="예: 1988" value={String(inputYear)} onChange={(v) => setInputYear(v.replace(/\D/g, "").slice(0, 4))} hasAutoFocus />
+              <div className="golden-quick-chips" role="group" aria-label="연대로 빠른 선택">
                 {GENERATIONS.map((gen) => {
-                  const sampleYear = gen.min + 5;
                   const isSelected = parseInt(inputYear, 10) >= gen.min && parseInt(inputYear, 10) <= gen.max;
                   return (
-                    <button
-                      key={gen.label}
-                      type="button"
-                      className={`quick-chip ${isSelected ? "active" : ""}`}
-                      onClick={() => handleQuickChip(sampleYear)}
-                      title={`${gen.min}~${gen.max}년`}
-                    >
-                      {gen.label}
-                    </button>
+                    <Button key={gen.label} className="quick-chip" label={gen.label} aria-pressed={isSelected} variant={isSelected ? "primary" : "secondary"} onClick={() => handleQuickChip(gen.min + 5)} />
                   );
                 })}
               </div>
-
-              <button type="submit" className="golden-submit-btn">
-                내 시절 보기
-              </button>
+              <Button type="submit" size="lg" variant="primary" className="golden-submit-btn primary" label="내 시절 보기" />
             </form>
-
-            <div className="golden-feature-points">
-              <div className="point-item">
-                <span className="point-icon"></span>
-                <div>
-                  <strong>초등학교 시절</strong>
-                  <p>골목길 놀이 &amp; 문방구 과자</p>
-                </div>
-              </div>
-              <div className="point-item">
-                <span className="point-icon"></span>
-                <div>
-                  <strong>중고등학교 시절</strong>
-                  <p>감성 가요 &amp; 유행 드라마</p>
-                </div>
-              </div>
-              <div className="point-item">
-                <span className="point-icon"></span>
-                <div>
-                  <strong>청춘 20대 시절</strong>
-                  <p>사회를 뒤흔든 히트 트렌드</p>
-                </div>
-              </div>
-            </div>
           </div>
         )}
 
-        {/* ──────── 2단계: 황금기 분석 리포트 카드 화면 ──────── */}
+        {/* 2단계: 세 시절 결과 */}
         {step === 2 && (
           <div className="golden-step2">
-            <div className="golden-report-header">
-              <div className="report-badge-row">
-                <span className="report-gen-tag" style={{ borderColor: eraReport.generation.color }}>
-                  {eraReport.birthYear}년생
-                </span>
-                <span className="report-badge-pill">{eraReport.generation.badge}</span>
-              </div>
-              <h2 className="report-gen-title">“{eraReport.generation.title}”</h2>
-              <p className="report-sub">시절을 고르면 그때 유행하던 것이 나옵니다.</p>
-            </div>
+            <p className="note">{eraReport.birthYear}년생, {eraReport.generation.badge}</p>
+            <h2 className="report-gen-title">{eraReport.generation.title}</h2>
 
-            {/* 3대 시절 선택 탭 버튼 */}
-            <div className="stage-tab-row">
+            <div className="stage-tab-row" role="group" aria-label="시절 고르기">
               {eraReport.stages.map((stg, i) => (
-                <button
-                  key={stg.id}
-                  className={`stage-tab-btn ${activeStage === i ? "active" : ""}`}
-                  style={{ "--theme-color": stg.themeColor }}
-                  onClick={() => setActiveStage(i)}
-                >
+                <button key={stg.id} type="button" className={`stage-tab-btn ${activeStage === i ? "active" : ""}`} aria-pressed={activeStage === i} onClick={() => setActiveStage(i)}>
                   <span className="tab-title">{stg.title.split(" ")[0]}</span>
                   <span className="tab-year">{stg.targetYear}년</span>
                 </button>
               ))}
             </div>
 
-            {/* 활성화된 시절 상세 리포트 카드 */}
-            {(() => {
-              const currentStage = eraReport.stages[activeStage];
-              return (
-                <div className="active-stage-card" style={{ borderColor: currentStage.themeColor }}>
-                  <div className="stage-card-head">
-                    <div>
-                      <span className="stage-age-pill" style={{ background: currentStage.themeColor, color: "#f4efe6", fontWeight: 700 }}>
-                        {currentStage.ageDesc}
-                      </span>
-                      <h3 className="stage-name">{currentStage.title}</h3>
-                      <p className="stage-subtitle">{currentStage.sub}</p>
-                    </div>
-                    <div className="stage-year-emblem">
-                      <span className="yr-num">{currentStage.targetYear}</span>
-                      <span className="yr-text">그 시절</span>
-                    </div>
-                  </div>
-
-                  {/* 대표 킬러 아이템 */}
-                  <div className="stage-item-box">
-                    {currentStage.photo ? (
-                      <div className="item-thumb-box">
-                        <img src={currentStage.photo.thumb} alt={currentStage.item.title} />
-                      </div>
-                    ) : (
-                      <div className="item-thumb-placeholder">
-                        <small>{currentStage.targetYear} MEMORY</small>
-                      </div>
-                    )}
-                    <div className="item-info">
-                      <span className="item-cat-tag">#{currentStage.item.cat || "추억"}</span>
-                      <h4 className="item-title">{currentStage.item.title}</h4>
-                      <p className="item-desc">{currentStage.item.summary || "그 시절 많이들 쓰고 보던 것."}</p>
-                    </div>
-                  </div>
-
-                  {/* 해당 연도로 즉시 시간여행 바로가기 */}
-                  <button
-                    className="teleport-btn"
-                    onClick={() => handleNavigateYear(currentStage.targetYear)}
-                    title={`${currentStage.targetYear}년 전체 추억 아카이브로 이동`}
-                  >
-                    {currentStage.targetYear}년 기록 보러 가기
-                  </button>
+            <div className="active-stage-card">
+              <p className="note">{currentStage.ageDesc}</p>
+              <h3 className="stage-name">{currentStage.title}</h3>
+              <p className="note">{currentStage.sub}</p>
+              <div className="stage-item-box">
+                <Photo src={currentStage.photo?.thumb || undefined} alt={currentStage.item.title} year={currentStage.targetYear} eager />
+                <div>
+                  <p className="note">{currentStage.item.cat || "추억"}</p>
+                  <h4 className="item-title">{currentStage.item.title}</h4>
+                  <p className="item-desc">{currentStage.item.summary || "그 시절 많이들 쓰고 보던 것."}</p>
                 </div>
-              );
-            })()}
-
-            {/* 숨겨진 1080x1920 캔버스 (인스타 스토리용) */}
-            <div className="canvas-container-preview">
-              <div className="canvas-preview-header">
-                <span>인스타 스토리용 이미지</span>
-                <span className="preview-size">1080 × 1920</span>
               </div>
-              <div className="canvas-wrapper">
-                <canvas
-                  ref={canvasRef}
-                  width="1080"
-                  height="1920"
-                  className="story-cert-canvas"
-                  style={{
-                    width: "100%",
-                    maxWidth: "240px",
-                    height: "auto",
-                    aspectRatio: "9/16",
-                    border: "1px solid #231d18",
-                  }}
-                />
-              </div>
+              <Button size="lg" className="teleport-btn" label={`${currentStage.targetYear}년 기록 보러 가기`} onClick={() => handleNavigateYear(currentStage.targetYear)} />
             </div>
 
-            {/* 액션 버튼 그룹 */}
-            <div className="golden-action-group">
-              <div className="action-row-primary">
-                <button
-                  className="action-btn action-insta"
-                  onClick={handleShareStory}
-                  disabled={isRendering}
-                  title="9:16 인스타 스토리 인증서 다운로드 및 공유"
-                >
-                  스토리 이미지 공유
-                </button>
-                <button
-                  className="action-btn action-kakao"
-                  onClick={handleShareKakao}
-                  title="카카오톡 단톡방 친구들에게 테스트 공유"
-                >
-                  카카오톡 공유
-                </button>
-              </div>
+            <div className="cert">
+              <p className="note">인스타 스토리용 이미지 (1080×1920)</p>
+              <canvas ref={canvasRef} width="1080" height="1920" className="story-cert-canvas" role="img" aria-label="세 시절 기록 이미지 미리보기" />
+            </div>
 
-              <div className="action-row-secondary">
-                <button className="action-btn action-download" onClick={handleDownloadCertificate} disabled={isRendering}>
-                  PNG 저장
-                </button>
-                <button className="action-btn action-retry" onClick={() => setStep(1)}>
-                  다른 연도로
-                </button>
-                <button className="action-btn action-close" onClick={onClose}>
-                  닫기
-                </button>
-              </div>
+            <div className="stack">
+              <Button size="lg" variant="primary" className="action-insta primary" label="스토리 이미지 공유" onClick={handleShareStory} isDisabled={isRendering} />
+              <Button size="lg" className="action-kakao" label="카카오톡 공유" onClick={handleShareKakao} />
+              <Button size="lg" className="action-download" label="PNG 저장" onClick={handleDownloadCertificate} isDisabled={isRendering} />
+              <Button size="lg" variant="ghost" className="action-retry" label="다른 연도로" onClick={() => setStep(1)} />
+              <Button size="lg" variant="ghost" className="action-close" label="닫기" onClick={onClose} />
             </div>
           </div>
         )}
       </div>
-
-    </div>
+    </Sheet>
   );
 }

@@ -145,6 +145,42 @@
   },
   {
     "year": 1990,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 스쿠프",
+    "summary": "현대 스쿠프(Hyundai Scoupe)는 현대자동차가 만든 대한민국산 자동차 최초의 쿠페이다. 차명인 스쿠프는 Sports와 Coupe의 합성어로, 특종을 의미하는 scoop와 동음이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8A%A4%EC%BF%A0%ED%94%84",
+        "name": "위키백과: 현대 스쿠프",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1990,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "아시아 록스타",
+    "summary": "아시아 록스타(Asia Rocsta)는 아시아자동차공업의 지프형 스포츠 유틸리티 자동차(SUV)이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%8B%9C%EC%95%84_%EB%A1%9D%EC%8A%A4%ED%83%80",
+        "name": "위키백과: 아시아 록스타",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1990,
     "month": 3,
     "date_precision": "month",
     "category": "TV·영화",
@@ -433,6 +469,24 @@
   },
   {
     "year": 1990,
+    "month": 8,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "왕뚜껑",
+    "summary": "왕뚜껑(영어: Wang Tukong)은 팔도가 생산하는 컵라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%99%95%EB%9A%9C%EA%BB%91",
+        "name": "위키백과: 왕뚜껑",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1990,
     "month": 9,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -681,6 +735,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1990,
+    "month": 10,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "튀김우동",
+    "summary": "튀김 우동은 농심에서 만든 튀김우동 컨셉의 인스턴트 라면이다. 우동 맛이 나는 스프와 튀김 조각이 들어 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8A%80%EA%B9%80%EC%9A%B0%EB%8F%99_(%EB%9D%BC%EB%A9%B4)",
+        "name": "위키백과: 튀김우동 (라면)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1990,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 엘란트라",
+    "summary": "현대 엘란트라(Hyundai Elantra)는 현대자동차의 전륜구동 준중형차이다. 현재 엘란트라는 아반떼와 i30의 수출명으로 사용되고 있으며, 현대자동차의 공식적인 보도 발표에 의하면 아반떼의 전신인 엘란트라가 아반떼의 1세대 모델로 분류되기 시작하여 현대자동차의 전륜구동 준중형차는 7세대까지 구축되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%97%98%EB%9E%80%ED%8A%B8%EB%9D%BC",
+        "name": "위키백과: 현대 엘란트라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -1722,6 +1812,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1990,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "대우 에스페로",
+    "summary": "대우 에스페로(Daewoo Espero)는 대우자동차에서 1990년부터 1997년까지 생산한 전륜구동 준중형 승용차로, 대우자동차의 첫 고유모델이다. 차명인 에스페로는 '희망하다', '기대하다'라는 뜻을 지닌 스페인어 및 에스페란토 낱말이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EC%97%90%EC%8A%A4%ED%8E%98%EB%A1%9C",
+        "name": "위키백과: 대우 에스페로",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1991,
     "month": 1,
     "date_precision": "month",
@@ -1845,6 +1953,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "레쓰비",
+    "summary": "레쓰비(Let's be)는 롯데칠성음료에서 판매하고 있는 커피음료다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A0%88%EC%93%B0%EB%B9%84",
+        "name": "위키백과: 레쓰비",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2011,6 +2137,24 @@
   },
   {
     "year": 1991,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 미니컴보이",
+    "summary": "휴대용 게임기 게임보이가 '미니컴보이'라는 이름으로 현대전자를 통해 국내에 정식 발매됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B2%8C%EC%9E%84%EB%B3%B4%EC%9D%B4",
+        "name": "위키백과: 게임보이",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
     "month": 6,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -2115,6 +2259,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": 8,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 다마스",
+    "summary": "한국GM 다마스(GM Korea Damas)는 한국지엠의 경상용차로, 1991년부터 2021년까지 30년 동안 장수했던 차종이었다. 다마스는 스페인어로 Da는 동사 Dar(주다)의 3인칭으로 '주다, 이득이 된다'의 뜻과 부사 Más(더)가 합쳐져 '더 이득이 된다'의 의미다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%ADGM_%EB%8B%A4%EB%A7%88%EC%8A%A4",
+        "name": "위키백과: 한국GM 다마스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": 8,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 라보",
+    "summary": "한국GM 라보(GM Korea Labo)는 한국지엠의 경상용 트럭으로, 1991년부터 2021년까지 장수했던 차종이었다. 차명 '라보'는 라틴어 laboratorius(laborable, '일할 수 있는')에서 파생된 중세 라틴어 laboratorium 또는 후기 라틴어 laborator(worker, '노동자')에서…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B5%ADGM_%EB%9D%BC%EB%B3%B4",
+        "name": "위키백과: 한국GM 라보",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2299,6 +2479,24 @@
   },
   {
     "year": 1991,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 브로엄",
+    "summary": "대우 브로엄(Daewoo Brougham)는 대우자동차가 1991년 10월에 출시한 준대형 승용차다. 1991년부터 1994년까지는 슈퍼 살롱/슈퍼 살롱 브로엄, 1994년부터 1996년까지는 브로엄과 1996년부터 1999년까지는 뉴 브로엄으로 시판되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%B8%8C%EB%A1%9C%EC%97%84",
+        "name": "위키백과: 대우 브로엄",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
     "month": 11,
     "date_precision": "month",
     "category": "TV·영화",
@@ -2331,6 +2529,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": 11,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '댕기' 창간",
+    "summary": "《댕기》는 육영재단에서 발행하던 대한민국의 격주간 만화 잡지이다. 1991년 11월 30일 창간되어 같은 해 12월 16일 2호, 1992년 1월 1일 3호를 발간했으며 그 해 2월부터 3일과 18일에 발행해 오다가 다음 해 10월부터 9일과 15일에 발행했고 1996년 9월 폐간되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%95%EA%B8%B0_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 댕기 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2385,6 +2601,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "주간 만화잡지 '소년챔프' 창간",
+    "summary": "《코믹챔프》(COMIC CHAMP)는 대원씨아이에서 간행하는 대한민국의 소년 만화 잡지로 단행본 레이블은 〈챔프 코믹스〉(CHAMP COMICS)이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BD%94%EB%AF%B9%EC%B1%94%ED%94%84",
+        "name": "위키백과: 코믹챔프",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -3558,6 +3792,96 @@
     "wiki_checked": true
   },
   {
+    "year": 1991,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "몽쉘",
+    "summary": "몽쉘은 1991년 롯데웰푸드에서 출시한 과자이다. 출시 당시에는 몽쉘통통이었으나, 이후 몽쉘로 명칭을 바꿨다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%AA%BD%EC%89%98",
+        "name": "위키백과: 몽쉘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "열무비빔면",
+    "summary": "열무비빔면은 삼양식품에서 1991년에 출시한 비빔 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%97%B4%EB%AC%B4%EB%B9%84%EB%B9%94%EB%A9%B4",
+        "name": "위키백과: 열무비빔면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "미니쉘",
+    "summary": "미니쉘은 크라운제과에서 만드는 초콜릿 제품이다. 1991년에 최초로 출시된 초콜릿 제품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%8B%88%EC%89%98",
+        "name": "위키백과: 미니쉘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "운지천",
+    "summary": "운지천(雲芝泉)은 대한민국의 광동제약이 1991년부터 1998년까지 제조생산·판매한 음료이자 자양강장제로, 일반의약품이다. 구름버섯(운지버섯)의 효능을 내세운 제품으로 1991년에 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9A%B4%EC%A7%80%EC%B2%9C",
+        "name": "위키백과: 운지천",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1991,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "대우 티코",
+    "summary": "대우 티코(Daewoo Tico)는 대우자동차에서 만든 전륜구동 5인승 경차로, 대한민국 최초의 경차다. 1991년부터 2001년까지 생산했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%ED%8B%B0%EC%BD%94",
+        "name": "위키백과: 대우 티코",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1992,
     "month": 1,
     "date_precision": "month",
@@ -3811,6 +4135,24 @@
   },
   {
     "year": 1992,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 포텐샤",
+    "summary": "기아 포텐샤(Kia Potentia)는 1992년 4월부터 2002년 5월까지 기아에서 생산한 후륜구동 방식의 고급 준대형 세단이다. 차명인 포텐샤는 '잠재적인'을 의미하는 'potential'에서 유래되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%8F%AC%ED%85%90%EC%83%A4",
+        "name": "위키백과: 기아 포텐샤",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1992,
     "month": 5,
     "date_precision": "month",
     "category": "TV·영화",
@@ -3901,6 +4243,24 @@
   },
   {
     "year": 1992,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 타우너",
+    "summary": "기아 타우너(Kia Towner)는 1992년부터 2002년까지 생산된 기아의 경상용차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%83%80%EC%9A%B0%EB%84%88",
+        "name": "위키백과: 기아 타우너",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1992,
     "month": 6,
     "date_precision": "month",
     "category": "TV·영화",
@@ -3973,6 +4333,24 @@
   },
   {
     "year": 1992,
+    "month": 7,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "오징어짬뽕",
+    "summary": "오징어짬뽕 은 농심에서 생산하는 인스턴트 라면 제품이다. 국내 라면회사로는 최초로 스프에 오징어 성분을 40% 가미해 개발했고, 1992년 7월 31일부터 개당 400원에 판매하기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%A7%95%EC%96%B4%EC%A7%AC%EB%BD%95",
+        "name": "위키백과: 오징어짬뽕",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1992,
     "month": 8,
     "date_precision": "month",
     "category": "TV·영화",
@@ -4023,6 +4401,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1992,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 세피아",
+    "summary": "기아 세피아(Kia Sephia)는 대한민국의 대표적인 자동차 제조업체인 기아자동차에서 1992년 9월부터 2000년 5월까지 판매되었던 전륜구동 준중형 승용차다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%84%B8%ED%94%BC%EC%95%84",
+        "name": "위키백과: 기아 세피아",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5390,6 +5786,42 @@
     "wiki_checked": true
   },
   {
+    "year": 1992,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "씨리얼",
+    "summary": "씨리얼은 롯데웰푸드에서 제조판매하는 과자다. 1992년에 출시하였으며, 귀리를 원료로 하고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%94%A8%EB%A6%AC%EC%96%BC_(%EB%A1%AF%EB%8D%B0%EC%9B%B0%ED%91%B8%EB%93%9C)",
+        "name": "위키백과: 씨리얼 (롯데웰푸드)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1992,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "뉴발란스 국내 출시",
+    "summary": "뉴발란스가 국내 업체와 기술 제휴로 한국에 들어왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%89%B4%EB%B0%9C%EB%9E%80%EC%8A%A4",
+        "name": "위키백과: 뉴발란스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1993,
     "month": 1,
     "date_precision": "month",
@@ -5751,6 +6183,24 @@
   },
   {
     "year": 1993,
+    "month": 6,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "감자링",
+    "summary": "감자링은 1993년 6월 21일에 출시된 감자맛의 과자다. 맛은 감자맛이고 광고에서 양파링의 동생이라고 한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%90%EC%9E%90%EB%A7%81",
+        "name": "위키백과: 감자링",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
     "month": 7,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -5783,6 +6233,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": 7,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "진로골드",
+    "summary": "진로골드(眞露 -, Jinro Gold)는 하이트진로에서 생산하는 소주 브랜드이다. 알코올 도수는 15.5도이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EB%A1%9C%EA%B3%A8%EB%93%9C",
+        "name": "위키백과: 진로골드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 스포티지",
+    "summary": "기아 스포티지(Kia Sportage)는 기아의 준중형 스포츠 유틸리티 자동차다. 차 이름으로 사용된 '스포티지(Sportage)'란, '스포츠(Sports)'에 'Mass(대중적)', 'Prestige(명품)'의 합성어이므로.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%8A%A4%ED%8F%AC%ED%8B%B0%EC%A7%80",
+        "name": "위키백과: 기아 스포티지",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5837,6 +6323,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": 8,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '윙크' 창간",
+    "summary": "《윙크》(wink)는 서울미디어코믹스에서 발행하는 대한민국의 순정 만화 잡지이다. 1993년 8월 1일(7월 15일 발행)에 창간되었는데 원래 서울문화사에서 발행했으나 2018년 3월 만화사업부를 서울미디어코믹스로 분사시킴에 따라 현재는 서울미디어코믹스에서 발간 중인데 서울미디어코믹스는 뒷날 카카오가 지분을 대량 인수…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9C%99%ED%81%AC_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 윙크 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7331,6 +7835,78 @@
     "wiki_checked": true
   },
   {
+    "year": 1993,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "비락 식혜",
+    "summary": "비락 식혜(肥樂食醯)는 비락에서 1993년에 시판하여 판매 중인 전통 음료이다. 출시 당시에는 비락에서 생산, 판매를 해 오다가 1997년 한국야쿠르트가 비락의 음료 부문을 완전히 인수하여 한국야쿠르트에서 판매하게 되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B9%84%EB%9D%BD_%EC%8B%9D%ED%98%9C",
+        "name": "위키백과: 비락 식혜",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "한라산",
+    "summary": "한라산은 대한민국 제주특별자치도에서 판매중인 소주 브랜드이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%9D%BC%EC%82%B0_(%EC%88%A0)",
+        "name": "위키백과: 한라산 (술)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "하이트",
+    "summary": "하이트(Hite)는 하이트진로에서 생산, 판매하는 맥주 브랜드이며, 1993년 처음 출시하였다. 2016년 명칭을 하이트 엑스트라 콜드(Hite Extra Cold)로 바꾸었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%98%EC%9D%B4%ED%8A%B8_(%EB%A7%A5%EC%A3%BC)",
+        "name": "위키백과: 하이트 (맥주)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1993,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "쌍용 무쏘",
+    "summary": "KGM 무쏘(KGM Musso)는 1993년부터 2005년까지 쌍용자동차가 생산하였던 후륜구동 기반의 바디 온 프레임 타입 중형 스포츠 유틸리티 자동차이다. 파생 모델로는 2002년부터 2006년까지 생산된 픽업 트럭인 무쏘 스포츠도 있었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EC%9A%A9_%EB%AC%B4%EC%8F%98",
+        "name": "위키백과: 쌍용 무쏘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1994,
     "month": 1,
     "date_precision": "month",
@@ -7422,6 +7998,24 @@
   },
   {
     "year": 1994,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 아벨라",
+    "summary": "기아 아벨라(Kia Avella)는 1994년 3월부터 1999년 11월까지 기아자동차가 생산한 소형차로, 프로젝트명은 WB이다. 현재는 단종되었고 남은 중고차들도 수출로 인해 국내에서 보기는 매우 힘들다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%95%84%EB%B2%A8%EB%9D%BC",
+        "name": "위키백과: 기아 아벨라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
     "month": 4,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -7494,6 +8088,42 @@
   },
   {
     "year": 1994,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "자황",
+    "summary": "《자황력》은 대한민국의 종근당에서 생산된 자양강장제다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%90%ED%99%A9",
+        "name": "위키백과: 자황",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 엑센트",
+    "summary": "현대 엑센트(Hyundai Accent)는 대한민국의 대표적인 자동차 제조업체인 현대자동차의 대표적인 전륜구동 방식의 소형차이다. 차명인 엑센트는 영어로는 '강세', '강조'라는 뜻 외에도 '신기술로 자동차의 신기원을 창조하는 신세대의 자동차(Advanced Compact Car of Epochmaking New Te…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%97%91%EC%84%BC%ED%8A%B8",
+        "name": "위키백과: 현대 엑센트",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
     "month": 5,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -7508,6 +8138,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 씨에로",
+    "summary": "대우 씨에로(Daewoo Cielo)는 대우자동차에서 출시한 르망의 파생형 승용차이다. 세단 타입은 씨에로, 해치백 타입은 넥시아라는 차명으로 판매되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EC%94%A8%EC%97%90%EB%A1%9C",
+        "name": "위키백과: 대우 씨에로",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 5,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "만화잡지 '영챔프' 창간",
+    "summary": "《영챔프》(YOUNG CHAMP)는 대원씨아이에서 간행하는 대한민국의 청소년 만화 잡지이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EC%B1%94%ED%94%84",
+        "name": "위키백과: 영챔프",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7562,6 +8228,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 6,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "카스",
+    "summary": "카스(Cass)는 1994년 6월부터 진로그룹이 제조 및 판매를 시작한 맥주 브랜드이다. 1995년에는 카스가 세계맥주챔피언쉽 한국 최초로 은메달을 수상하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%8A%A4_(%EB%A7%A5%EC%A3%BC)",
+        "name": "위키백과: 카스 (맥주)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7962,6 +8646,42 @@
   },
   {
     "year": 1994,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "나우누리",
+    "summary": "나우누리(Nownuri)는 나우콤에서 1994년 10월부터 서비스를 시작한 PC통신망이었다. 강창훈(1956 ~ 2023.7.17) 전 나우컴 대표가 1994년 3월 북네트(Book-Net)라는 이름의 책 전문 정보 서비스로 시작하였으나, 두 달 후인 5월 종합 PC통신 서비스로 확대했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%82%98%EC%9A%B0%EB%88%84%EB%A6%AC",
+        "name": "위키백과: 나우누리",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "삼성 애니콜",
+    "summary": "삼성전자의 휴대전화 브랜드 '애니콜'이 '한국지형에 강하다'는 광고와 함께 선보였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1_%EC%95%A0%EB%8B%88%EC%BD%9C",
+        "name": "위키백과: 삼성 애니콜",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
     "month": 11,
     "date_precision": "month",
     "category": "TV·영화",
@@ -8048,6 +8768,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": 11,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "참깨라면",
+    "summary": "참깨라면은 대한민국의 식품 회사 오뚜기의 라면이다. 1994년 11월 봉지 라면이 처음 출시되었고, 1995년 3월 컵라면이 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B0%B8%EA%B9%A8%EB%9D%BC%EB%A9%B4",
+        "name": "위키백과: 참깨라면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -9422,6 +10160,132 @@
     "wiki_checked": true
   },
   {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "스윙칩",
+    "summary": "스윙칩은 대한민국의 식품 기업 오리온에서 제조판매하는 감자칩 스낵이다. 오리온의 포카칩과 함께 판매되는 생감자 스낵 브랜드이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8A%A4%EC%9C%99%EC%B9%A9",
+        "name": "위키백과: 스윙칩",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "왕꿈틀이",
+    "summary": "왕꿈틀이는 오리온 사에서 1994년에 출시한 지렁이 모양의 젤리이다. 봉지 안에는 다수의 작은 꿈틀이 젤리와 하나의 큰 대왕꿈틀이 젤리가 들어있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%99%95%EA%BF%88%ED%8B%80%EC%9D%B4",
+        "name": "위키백과: 왕꿈틀이",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "제크",
+    "summary": "제크는 대한민국의 제과 회사 롯데웰푸드에서 제조판매하는 과자다. 1994년에 첫 발매되었으며, 빨간색 바탕으로 된 포장지에 둥근 형태의 크래커이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C%ED%81%AC",
+        "name": "위키백과: 제크",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "뽕따",
+    "summary": "뽕따는 빙그레에서 1994년에 출시한 아이스크림이다. 쭈쭈바의 일종으로, 다른 제품들과 달리 따는 곳에 고리가 있어 '툭' 하고 따진다는 것이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%BD%95%EB%94%B0",
+        "name": "위키백과: 뽕따",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "대우 아카디아",
+    "summary": "대우 아카디아(Daewoo Arcadia)는 대한민국의 종합 자동차 회사인 대우자동차가 만든 전륜구동 대형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EC%95%84%EC%B9%B4%EB%94%94%EC%95%84",
+        "name": "위키백과: 대우 아카디아",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "만도 김치냉장고 딤채",
+    "summary": "만도기계가 김치의 옛말에서 이름을 딴 김치냉장고 '딤채'를 출시했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B9%98%EB%83%89%EC%9E%A5%EA%B3%A0",
+        "name": "위키백과: 김치냉장고",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1994,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "열혈강호",
+    "summary": "《열혈강호》는 대한민국의 만화이다. 1994년 만화잡지 영챔프의 창간과 함께 연재된 후로 현재까지 영챔프에 장기연재중이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%97%B4%ED%98%88%EA%B0%95%ED%98%B8",
+        "name": "위키백과: 열혈강호",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1995,
     "month": 1,
     "date_precision": "month",
@@ -9513,6 +10377,42 @@
   },
   {
     "year": 1995,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 마르샤",
+    "summary": "현대 마르샤(Hyundai Marcia)는 현대자동차의 전륜구동 중형차로, 쏘나타 Ⅱ를 기반으로 만들어져 상당수의 부품이 쏘나타 Ⅱ와 호환된다. 차명인 마르샤는 이탈리아어로 '행진곡'을 의미한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EB%A7%88%EB%A5%B4%EC%83%A4",
+        "name": "위키백과: 현대 마르샤",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 아반떼",
+    "summary": "현대 아반떼(Hyundai Avante)는 현대자동차가 1995년 3월 16일부터 생산하고 있는 전륜구동 준중형차이다. 대한민국 울산광역시 북구 양정동 울산3공장에서 생산한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%95%84%EB%B0%98%EB%96%BC",
+        "name": "위키백과: 현대 아반떼",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
     "month": 4,
     "date_precision": "month",
     "category": "TV·영화",
@@ -9599,6 +10499,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "쌍용 이스타나",
+    "summary": "쌍용 이스타나(Ssangyong Istana)는 쌍용자동차에서 1995년 4월에 출시한 전륜구동 승합차이다. 쌍용자동차가 독일의 브랜드인 메르세데스-벤츠와의 제휴로 개발한 승합차로, 메르세데스-벤츠가 쌍용자동차에 차체 및 디젤 엔진 기술을 주는 대신, 소형 상용차의 OEM 제작 조건을 내걸어 개발하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EC%9A%A9_%EC%9D%B4%EC%8A%A4%ED%83%80%EB%82%98",
+        "name": "위키백과: 쌍용 이스타나",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -9711,6 +10629,24 @@
   },
   {
     "year": 1995,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 크레도스",
+    "summary": "기아 크레도스(Kia Credos)는 기아의 전륜구동 중형 승용차로, 기아 콩코드의 후속 차종이다. 세피아와 스포티지에 이은 기아자동차의 3번째 고유 모델이지만, 세피아 및 스포티지와 달리 마쓰다 크로노스의 전륜구동 플랫폼을 갖고 와서 스킨체인지한 모델이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%81%AC%EB%A0%88%EB%8F%84%EC%8A%A4",
+        "name": "위키백과: 기아 크레도스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
     "month": 7,
     "date_precision": "month",
     "category": "음악",
@@ -9797,6 +10733,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 7,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '밍크' 창간",
+    "summary": "《밍크》(Mink)는 서울문화사에서 발행하는 대한민국의 월간 순정만화 잡지. 1995년 7월 10일에 8월호로 창간되었으며 주독자층은 초,중학생 여자 아이.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B0%8D%ED%81%AC_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 밍크 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -10071,6 +11025,24 @@
   },
   {
     "year": 1995,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 프레지오",
+    "summary": "기아 프레지오(Kia Pregio)는 기아자동차가 1995년 11월에 기아 베스타의 후속으로 출시한 승합차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%94%84%EB%A0%88%EC%A7%80%EC%98%A4",
+        "name": "위키백과: 기아 프레지오",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
     "month": 12,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -10085,6 +11057,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 12,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "생생우동",
+    "summary": "생생우동은 농심이 1995년 12월 2일에 정통우동 맛을 구현한 제품으로 면발은 기름에 튀기지 않은 생면 스타일이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%9D%EC%83%9D%EC%9A%B0%EB%8F%99",
+        "name": "위키백과: 생생우동",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 12,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 싼타모",
+    "summary": "현대 싼타모(Hyundai Santamo)는 옛 현대정공(현대모비스의 전신)이 판매하던 대한민국 최초의 중형 미니밴이다. 차명인 싼타모는 'Safety And Talented Motor'의 약어로, '한 차원 높은 안전도와 다재다능한 기능을 지닌 차'라는 의미를 지니고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8B%BC%ED%83%80%EB%AA%A8",
+        "name": "위키백과: 현대 싼타모",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '이슈' 창간",
+    "summary": "《issue》(이슈)는 대원씨아이에서 발행하는 순정 만화 잡지이다. 1995년 12월 15일에 창간 되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/Issue_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: Issue (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -11468,6 +12494,42 @@
     "wiki_checked": true
   },
   {
+    "year": 1995,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "굿모닝! 티처",
+    "summary": "굿모닝! 티처는 ‘’의 만화로 만화잡지 ‘소년챔프’에 1995년부터 1999년까지 연재된 작품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%8C%ED%99%94_%EA%B5%BF%EB%AA%A8%EB%8B%9D%ED%8B%B0%EC%B3%90",
+        "name": "위키백과: 만화 굿모닝티쳐",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1995,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "만화 '프린세스' 연재",
+    "summary": "《프린세스》는 여성만화가 한승원의 순정만화이다. 1995년부터 만화잡지 이슈에 연재되었으며 현재는 온라인으로 연재되고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%A6%B0%EC%84%B8%EC%8A%A4_(%EB%A7%8C%ED%99%94)",
+        "name": "위키백과: 프린세스 (만화)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1996,
     "month": 1,
     "date_precision": "month",
@@ -11613,6 +12675,24 @@
   },
   {
     "year": 1996,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 티뷰론",
+    "summary": "현대 티뷰론(Hyundai Tiburon)은 현대자동차에서 1996년 4월부터 2001년 9월까지 생산된 스포츠 쿠페이다. 차명인 티뷰론은 스페인어로 상어를 의미하며, 동시에 미국 캘리포니아주의 지명이기도 하다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%ED%8B%B0%EB%B7%B0%EB%A1%A0",
+        "name": "위키백과: 현대 티뷰론",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1996,
     "month": 5,
     "date_precision": "month",
     "category": "음악",
@@ -11645,6 +12725,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1996,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 다이너스티",
+    "summary": "현대 다이너스티(Hyundai Dynasty)는 1996년 5월 6일에 출시되어 2005년 7월에 단종된 현대자동차의 전륜구동 대형 세단 및 리무진이다. 차명인 다이너스티는 영어로 왕족을 뜻한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EB%8B%A4%EC%9D%B4%EB%84%88%EC%8A%A4%ED%8B%B0",
+        "name": "위키백과: 현대 다이너스티",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -11753,6 +12851,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1996,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 엘란",
+    "summary": "",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%97%98%EB%9E%80",
+        "name": "위키백과: 기아 엘란",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -11937,6 +13053,24 @@
   },
   {
     "year": 1996,
+    "month": 10,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "뉴면",
+    "summary": "뉴면은 빙그레에서 판매되었던 라면이다. 1996년 10월 처음 판매되었으며, 한국 최초의 무MSG라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%89%B4%EB%A9%B4",
+        "name": "위키백과: 뉴면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1996,
     "month": 11,
     "date_precision": "month",
     "category": "TV·영화",
@@ -12005,6 +13139,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1996,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 라노스",
+    "summary": "대우 라노스(Daewoo Lanos)는 대우자동차가 1996년 11월부터 2002년 4월까지 생산한 소형 승용차이다. 차명인 라노스는 라틴어로 '즐거운'이라는 의미의 'Latus'와 '우리'라는 의미의 'Nos'의 합성어로, '우리를 즐겁게 해주는 자동차'라는 의미를 갖는다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%9D%BC%EB%85%B8%EC%8A%A4",
+        "name": "위키백과: 대우 라노스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13574,6 +14726,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1996,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "콤비콜라",
+    "summary": "콤비콜라(Combi Cola)는 해태htb에서 1996년에 시판된 콜라다. 미국의 코트 베버리지(Cott Beverages, 현 프리모 워터(Primo Water))에서 콜라 원액을 들여와 만들었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BD%A4%EB%B9%84%EC%BD%9C%EB%9D%BC",
+        "name": "위키백과: 콤비콜라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1997,
     "month": 1,
     "date_precision": "month",
@@ -13643,6 +14813,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 1,
+    "date_precision": "month",
+    "category": "유행어·풍속",
+    "title": "386 세대",
+    "summary": "30대·80년대 학번·60년대생을 묶은 '386 세대'라는 말이 신문에 등장했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/86%EC%84%B8%EB%8C%80",
+        "name": "위키백과: 86세대",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13877,6 +15065,60 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 레간자",
+    "summary": "대우 레간자(Daewoo Leganza)는 대한민국의 자동차 제조사인 대우자동차에서 1997년부터 2002년까지 생산한 중형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%A0%88%EA%B0%84%EC%9E%90",
+        "name": "위키백과: 대우 레간자",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 스타렉스",
+    "summary": "현대 스타렉스(영어: Hyundai Starex)는 현대자동차에서 생산되었던 승용형 승합차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8A%A4%ED%83%80%EB%A0%89%EC%8A%A4",
+        "name": "위키백과: 현대 스타렉스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 엔터프라이즈",
+    "summary": "기아 엔터프라이즈(Kia Enterprise)는 기아자동차가 당시 기술 제휴선에 있었던 일본 마쓰다의 센티아를 베이스로 만든 대형 후륜구동 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%97%94%ED%84%B0%ED%94%84%EB%9D%BC%EC%9D%B4%EC%A6%88",
+        "name": "위키백과: 기아 엔터프라이즈",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -14295,6 +15537,24 @@
   },
   {
     "year": 1997,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "넷츠고",
+    "summary": "넷츠고(NETSGO)는 대한민국의 포털 사이트였다. 1997년 6월 SK텔레콤이 인터넷과 PC통신을 통합한 '인터넷 PC통신 사이트'로 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%84%B7%EC%B8%A0%EA%B3%A0",
+        "name": "위키백과: 넷츠고",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
     "month": 7,
     "date_precision": "month",
     "category": "TV·영화",
@@ -14655,6 +15915,42 @@
   },
   {
     "year": 1997,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 아토스",
+    "summary": "현대 아토스(Hyundai Atoz)는 현대자동차가 1997년에 처음으로 출시한 경차다. 차명인 아토스는 'A to Z(알파벳의 A에서 Z)'를 의미하며, ATOZ라는 영문 표기 때문에 아토즈로도 불리나, 아토스가 공식 차명이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%95%84%ED%86%A0%EC%8A%A4",
+        "name": "위키백과: 현대 아토스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 9,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "안녕 자두야",
+    "summary": "《안녕 자두야》(영어: Hello Jadoo 헬로 자두[*])는 대한민국의 만화가 이빈이 1997년 9월부터 《월간 파티》에 연재한 만화이자 2011년, 2012년, 2015년, 2017년에 투니버스(CJ ENM 방송사업부문), 아툰즈가 프로덕션을, 한국예술종합학교 애니메이션과가 시즌 1의 애니메이션 프리 프로덕션을 …",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%85%95_%EC%9E%90%EB%91%90%EC%95%BC",
+        "name": "위키백과: 안녕 자두야",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
     "month": 10,
     "date_precision": "month",
     "category": "TV·영화",
@@ -14813,6 +16109,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 10,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "딸기콘",
+    "summary": "딸기콘은 농심에서 1997년 10월부터 2001년 2월까지 판매된 과자이다. 과자는 콘 모양으로 딸기와 옥수수콘이 합쳐진것이었고 딸기씨까지 박혀 있었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%94%B8%EA%B8%B0%EC%BD%98_(%EB%86%8D%EC%8B%AC)",
+        "name": "위키백과: 딸기콘 (농심)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "쌍용 체어맨",
+    "summary": "쌍용 체어맨(Ssangyong Chairman)은 KGM에서 1997년부터 2018년까지 생산·판매한 대한민국의 대표적인 대형 세단 및 리무진이었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EC%9A%A9_%EC%B2%B4%EC%96%B4%EB%A7%A8",
+        "name": "위키백과: 쌍용 체어맨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15029,6 +16361,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "만화 '힙합' 연재",
+    "summary": "《힙합》(The Hip Hop)은 김수용이 1997년 12월부터 2004년 6월까지 《아이큐점프》에 연재한 만화이다. 가장 최근의 대한민국 만화 밀리언셀러로 기록된 작품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%9E%99%ED%95%A9_(%EB%A7%8C%ED%99%94)",
+        "name": "위키백과: 힙합 (만화)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -16631,6 +17981,168 @@
     "wiki_checked": true
   },
   {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "롯데 자일리톨",
+    "summary": "롯데 자일리톨(일본어: キシリトール)은 1997년에 롯데(일본)에서부터 한국에는 롯데웰푸드(한국)로 진출해서 판매하고 있는 껌 제품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A1%AF%EB%8D%B0_%EC%9E%90%EC%9D%BC%EB%A6%AC%ED%86%A8",
+        "name": "위키백과: 롯데 자일리톨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "아이시스",
+    "summary": "아이시스는 롯데칠성음료에서 판매하는 대한민국의 생수 제품이며, 1997년 처음 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%8B%9C%EC%8A%A4",
+        "name": "위키백과: 아이시스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "축배사이다",
+    "summary": "축배사이다는 1997년에 해태음료에서 출시한 청량 음료이다. 당시 콤비콜라와 같이 판매되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B6%95%EB%B0%B0%EC%82%AC%EC%9D%B4%EB%8B%A4",
+        "name": "위키백과: 축배사이다",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "뚜레쥬르 1호점",
+    "summary": "베이커리 브랜드 뚜레쥬르가 1호점을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%9A%9C%EB%A0%88%EC%A5%AC%EB%A5%B4",
+        "name": "위키백과: 뚜레쥬르",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "대우 누비라",
+    "summary": "대우 누비라(Daewoo Nubira)는 1997년부터 2002년까지 대한민국의 자동차 회사인 대우자동차에서 생산된 준중형차이다. 국내에 몇 안되는 한글 이름을 가진 차로도 알려졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%88%84%EB%B9%84%EB%9D%BC",
+        "name": "위키백과: 대우 누비라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "LG 싸이언(CION)",
+    "summary": "LG의 휴대전화 브랜드 싸이언(CION)이 쓰이기 시작했다. 2000년 'CYON'으로 이어졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/LG_%EC%8B%B8%EC%9D%B4%EC%96%B8",
+        "name": "위키백과: LG 싸이언",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '파티' 창간",
+    "summary": "《파티》(PARTY)는 학산문화사에서 발행되고 있는 월간 순정만화 잡지이다. 1997년에 창간되었으며 2009년 3월호부터 매월 1일 발행되고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%ED%8B%B0_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 파티 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "천계영 만화 '오디션' 연재",
+    "summary": "《오디션》은 천계영이 1997년부터 2003년까지 《윙크》에 연재한 만화이며, 단행본도 있다. 연재당시 높은 인기를 얻었으며, 2008년에는 이를 원작으로 한 극장판 애니메이션이 개봉되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%94%94%EC%85%98_(%EB%A7%8C%ED%99%94)",
+        "name": "위키백과: 오디션 (만화)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1997,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "'왕따'라는 말",
+    "summary": "집단 따돌림을 뜻하는 '왕따'라는 말이 생겨 언론에 소개됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%91%EB%8B%A8_%EB%94%B0%EB%8F%8C%EB%A6%BC",
+        "name": "위키백과: 집단 따돌림",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1998,
     "month": 1,
     "date_precision": "month",
@@ -16776,6 +18288,24 @@
   },
   {
     "year": 1998,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "네띠앙",
+    "summary": "네띠앙(netian)은 1998년 2월부터 2006년 8월 29일까지 ㈜네띠앙에서 운영했던 대한민국의 포털 사이트이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%84%A4%EB%9D%A0%EC%95%99",
+        "name": "위키백과: 네띠앙",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
     "month": 3,
     "date_precision": "month",
     "category": "음악",
@@ -16902,6 +18432,42 @@
   },
   {
     "year": 1998,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 마티즈",
+    "summary": "GM대우 마티즈(GM Daewoo Matiz)는 대한민국의 자동차 제조사인 대우자동차가 1998년에 출시한 경차이다. 2003년 12월에 기아 비스토가 단종된 뒤 기아 모닝이 2008년 1월부로 경차 승인을 받기 전까지 한동안 대한민국 시장에서 유일한 경차였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/GM%EB%8C%80%EC%9A%B0_%EB%A7%88%ED%8B%B0%EC%A6%88",
+        "name": "위키백과: GM대우 마티즈",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "MP3 플레이어 엠피맨 F10",
+    "summary": "새한정보시스템이 MP3 플레이어 엠피맨 F10을 독일 세빗 박람회에서 공개했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%94%94%EC%A7%80%ED%84%B8_%EC%98%A4%EB%94%94%EC%98%A4_%ED%94%8C%EB%A0%88%EC%9D%B4%EC%96%B4",
+        "name": "위키백과: 디지털 오디오 플레이어",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
     "month": 4,
     "date_precision": "month",
     "category": "TV·영화",
@@ -16952,6 +18518,24 @@
       }
     ],
     "confidence": "medium",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "815콜라",
+    "summary": "콜라독립 815(815 Cola)는 코카콜라를 대한민국에서 라이선스로 만들어 오던 범양식품이 1998년 4월 1일에 출시한 탄산음료다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/815%EC%BD%9C%EB%9D%BC",
+        "name": "위키백과: 815콜라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17078,6 +18662,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 레토나",
+    "summary": "기아 레토나(Kia Retona)는 기아자동차의 지프형 스포츠 유틸리티 자동차(SUV)다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%A0%88%ED%86%A0%EB%82%98",
+        "name": "위키백과: 기아 레토나",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17636,6 +19238,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "만화잡지 '부킹' 창간",
+    "summary": "《부킹》(BOOKING)은 학산문화사에서 간행하는 대한민국의 청소년 만화 잡지이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%ED%82%B9_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 부킹 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -18988,6 +20608,132 @@
     "wiki_checked": true
   },
   {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "델리만쥬",
+    "summary": "델리만쥬(delimanjoo)는 대한민국의 음식업체 델리스의 음식 상표명이다. 카스테라에 커스터드를 넣은 생과자이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8D%B8%EB%A6%AC%EB%A7%8C%EC%A5%AC",
+        "name": "위키백과: 델리만쥬",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "콘도리",
+    "summary": "콘도리는 농심에서 판매했던 과자 중에 하나이다. 지금은 단종된 과자이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BD%98%EB%8F%84%EB%A6%AC_(%EA%B3%BC%EC%9E%90)",
+        "name": "위키백과: 콘도리 (과자)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "제주 삼다수",
+    "summary": "제주 삼다수(영어: Jeju Samdasoo, 중국어 정체자: 濟州三多水)는 제주특별자치도개발공사가 생산하고 광동제약 및 제주특별자치도개발공사가 판매하는 생수제품이다. 대한민국 유일의 화산암반수로 공장은 제주특별자치도 제주시 조천읍 교래리 산70번지 지역에 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC_%EC%82%BC%EB%8B%A4%EC%88%98",
+        "name": "위키백과: 제주 삼다수",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "참이슬",
+    "summary": "참이슬은 하이트진로에서 생산/판매하는 소주의 상품명이다. 원수를 대나무숯으로 다섯 번 걸러 사용하며, 알코올 함량은 참이슬 Fresh 16.0%, 참이슬 CLASSIC이 20.1%이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B0%B8%EC%9D%B4%EC%8A%AC",
+        "name": "위키백과: 참이슬",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "기아 카니발",
+    "summary": "기아 카니발(Kia Carnival)은 기아에서 1998년부터 생산하고 있는 미니밴이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%B9%B4%EB%8B%88%EB%B0%9C",
+        "name": "위키백과: 기아 카니발",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "삼성 SM5",
+    "summary": "르노삼성 SM5(Renault Samsung SM5)는 르노삼성자동차가 1998년에 출시한 전륜구동 방식의 중형 세단이다. 대한민국산 자동차 최초로 차명에 숫자를 붙여 배기량을 나타낸 자동차이기도 하다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A5%B4%EB%85%B8%EC%82%BC%EC%84%B1_SM5",
+        "name": "위키백과: 르노삼성 SM5",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1998,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "선녀강림",
+    "summary": "《선녀강림》은 1998년부터 만화가 유현이 대원씨아이 청소년만화지 영챔프에 연재했던 한국만화이다. 전래동화 선녀와 나무꾼을 현대적으로 묘사하였으며 날개옷이 찢어져서 인간세계에 남게되었던 선녀와 그녀를 보호하는 고등학생 소년의 이야기를 그렸다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%A0%EB%85%80%EA%B0%95%EB%A6%BC",
+        "name": "위키백과: 선녀강림",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1999,
     "month": 1,
     "date_precision": "month",
@@ -19259,6 +21005,24 @@
   },
   {
     "year": 1999,
+    "month": 3,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "시민쾌걸",
+    "summary": "《시민쾌걸》은 김진태의 연재 만화이다. 1999년 3월 11일부터 2004년 10월 9일까지 5년 7개월 동안 스포츠 투데이에 연재되었으며, 학산문화사에서 총 32권의 단행본으로 출간되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8B%9C%EB%AF%BC%EC%BE%8C%EA%B1%B8",
+        "name": "위키백과: 시민쾌걸",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
     "month": 4,
     "date_precision": "month",
     "category": "TV·영화",
@@ -19345,6 +21109,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 에쿠스",
+    "summary": "현대 에쿠스(Hyundai Equus)는 1999년 4월에 출시되어 2015년 12월까지 생산하였던 현대자동차의 플래그십 대형 세단 및 리무진이다. 차명인 에쿠스는 라틴어로 '개선 장군의 말'과 '천마(C馬)'를 의미하며, 영어로는 '세계적으로 독특하고 독창적인 명품 자동차(Excellent, Quality, Uniq…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%97%90%EC%BF%A0%EC%8A%A4",
+        "name": "위키백과: 현대 에쿠스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 비스토",
+    "summary": "기아 비스토(Kia Visto)는 기아자동차에서 반조립했던 경차였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%B9%84%EC%8A%A4%ED%86%A0",
+        "name": "위키백과: 기아 비스토",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -19597,6 +21397,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 베르나",
+    "summary": "현대 베르나(Hyundai Verna)는 현대자동차의 전륜구동 소형 세단이다. 차명인 베르나는 이탈리아어로 청춘, 열정을 의미한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EB%B2%A0%EB%A5%B4%EB%82%98",
+        "name": "위키백과: 현대 베르나",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 카렌스",
+    "summary": "기아 카렌스(Kia Carens)는 1999년 6월에 출시한 기아의 중형 전륜구동 미니밴으로, 현재는 신흥시장에서만 판매하고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%B9%B4%EB%A0%8C%EC%8A%A4",
+        "name": "위키백과: 기아 카렌스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 6,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "세이클럽",
+    "summary": "세이클럽(Sayclub)은 네오위즈가 운영하는 웹 기반 채팅 서비스 사이트이다. 1999년 6월 28일 서비스를 시작하였으며, 아바타 서비스를 중심으로 인기를 얻었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EC%9D%B4%ED%81%B4%EB%9F%BD",
+        "name": "위키백과: 세이클럽",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -19925,6 +21779,24 @@
   },
   {
     "year": 1999,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 트라제 XG",
+    "summary": "현대 트라제 XG(Hyundai Trajet XG)는 현대자동차의 전륜구동 다목적 준대형 미니밴이다. 차명 '트라제'는 프랑스어로 여행, 여정을 의미한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%ED%8A%B8%EB%9D%BC%EC%A0%9C_XG",
+        "name": "위키백과: 현대 트라제 XG",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
     "month": 11,
     "date_precision": "month",
     "category": "TV·영화",
@@ -19957,6 +21829,42 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 11,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "포켓몬빵·띠부띠부씰 열풍",
+    "summary": "포켓몬빵에 든 띠부띠부씰 모으기가 유행했다. 1999년 11월에는 하루 평균 150만 봉이 팔렸다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%9D%A0%EB%B6%80%EC%94%B0",
+        "name": "위키백과: 띠부씰",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 리오",
+    "summary": "기아 리오(Kia Rio)는 기아자동차에서 프라이드와 아벨라의 통합 후속 차종으로 출시한 전륜구동 소형차였다. 대한민국에서 2005년에 단종된 후에는 프라이드의 수출명으로 이용 중이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%A6%AC%EC%98%A4",
+        "name": "위키백과: 기아 리오",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -20011,6 +21919,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 12,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 매그너스",
+    "summary": "GM대우 매그너스(GM Daewoo Magnus)는 대우자동차의 전륜구동 중형차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/GM%EB%8C%80%EC%9A%B0_%EB%A7%A4%EA%B7%B8%EB%84%88%EC%8A%A4",
+        "name": "위키백과: GM대우 매그너스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": 12,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "한게임",
+    "summary": "한게임(Hangame)은 NHN에서 운영하는 온라인 게임 웹사이트로, 1999년 12월에 서비스를 시작했으며 2000년에는 일본에서 서비스를 시작했다. 2006년 7월부터는 미국에서도 이지(ijji)라는 이름으로 서비스되고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B2%8C%EC%9E%84",
+        "name": "위키백과: 한게임",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -21333,6 +23277,168 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "수타면",
+    "summary": "수타면은 삼양식품에서 1999년에 출시한 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%88%98%ED%83%80%EB%A9%B4_(%EB%9D%BC%EB%A9%B4)",
+        "name": "위키백과: 수타면 (라면)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "보글보글 부대찌개면",
+    "summary": "보글보글 부대찌개면은 농심에서 파는 라면이다. 부대찌개를 모체로 하여 만든 라면 중에 하나이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EA%B8%80%EB%B3%B4%EA%B8%80_%EB%B6%80%EB%8C%80%EC%B0%8C%EA%B0%9C%EB%A9%B4",
+        "name": "위키백과: 보글보글 부대찌개면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "쥬시쿨",
+    "summary": "쥬시쿨은 빙그레에서 생산하는 음료수이다. 과일향의 음료이며 1999년에 출시한 제품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A5%AC%EC%8B%9C%EC%BF%A8",
+        "name": "위키백과: 쥬시쿨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "아침햇살",
+    "summary": "아침햇살은 웅진식품에서 출시한 곡식음료이다. 1999년 세계 최초로 출시된 쌀을 이용한 곡물 음료로, 2001년 한국, 미국 등에서 이 음료의 제조에 이용된 쌀음료 기술의 특허가 발효되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%A8%ED%96%87%EC%82%B4_(%EC%9D%8C%EB%A3%8C)",
+        "name": "위키백과: 아침햇살 (음료)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "스타벅스 국내 1호점",
+    "summary": "스타벅스가 이화여자대학교 앞에 국내 첫 매장을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4",
+        "name": "위키백과: 스타벅스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "기아 카스타",
+    "summary": "기아 카스타(Kia Carstar)는 기아자동차가 만들었던 전륜구동 중형 미니밴이다. 차명인 카스타는 영어 'Car'와 'Star'의 합성어로 '자동차 중 으뜸'이라는 의미를 지녔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%B9%B4%EC%8A%A4%ED%83%80",
+        "name": "위키백과: 기아 카스타",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "프리챌",
+    "summary": "프리챌(영어: Freechal)은 대한민국의 옛 포털 사이트이다. 1999년에 서비스를 시작해 2013년 2월 18일에 서비스를 종료했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%A6%AC%EC%B1%8C",
+        "name": "위키백과: 프리챌",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "다정다감",
+    "summary": "《다정다감》은 만화가 박은아가 1999년부터 2007년까지 대원씨아이 순정만화지 이슈에 연재했던 만화이다. 4명의 남녀 고등학생들이 주인공으로 나와서 성장기를 그린 만화로 그들의 학창시절에 관한 내용이 나온다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EC%A0%95%EB%8B%A4%EA%B0%90",
+        "name": "위키백과: 다정다감",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1999,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "DDR 국내 출시",
+    "summary": "발판을 밟는 리듬 게임 DDR이 국내에 정식 출시돼 청소년 사이에서 크게 유행했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%84%EC%8A%A4_%EB%8C%84%EC%8A%A4_%EB%A0%88%EB%B3%BC%EB%A3%A8%EC%85%98",
+        "name": "위키백과: 댄스 댄스 레볼루션",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

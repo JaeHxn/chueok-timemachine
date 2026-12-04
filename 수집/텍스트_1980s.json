@@ -1,6 +1,24 @@
 [
   {
     "year": 1980,
+    "month": 1,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "캪틴큐",
+    "summary": "캪틴큐(Captain Q)는 1980년 1월 롯데주조(현 롯데칠성음료)에서 출시한 럼 브랜드이다. 수입 주류 시장이 개방화가 된 2010년대 이후에 가짜 양주를 제조하는 과정에서 캪틴큐가 사용된다는 여러가지 의혹이 제기되면서, 롯데칠성음료에서 2015년에 생산을 중단했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BA%AA%ED%8B%B4%ED%81%90",
+        "name": "위키백과: 캪틴큐",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1980,
     "month": 3,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -357,6 +375,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1980,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 봉고",
+    "summary": "기아 봉고(Kia Bongo)는 기아의 1980년부터 판매를 하고 있는 상용차 시리즈이며, 현재는 트럭만 생산된다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%B4%89%EA%B3%A0",
+        "name": "위키백과: 기아 봉고",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2528,6 +2564,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1980,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "농심 포테토칩",
+    "summary": "농심 포테토칩은 1980년부터 판매하는 과자로, 대한민국의 감자칩 브랜드이다. 경쟁 제품은 포카칩, 생생칩 등이 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%86%8D%EC%8B%AC_%ED%8F%AC%ED%85%8C%ED%86%A0%EC%B9%A9",
+        "name": "위키백과: 농심 포테토칩",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1980,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "쿨피스",
+    "summary": "쿨피스는 동원F&B에서 만들어서 파는 음료 중에 하나이다. 1980년에 해태유업에서 출시하여 생산했지만 2006년부터 동원F&B에 인수합병된 뒤에 동원F&B에서 현재까지 파는 음료이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BF%A8%ED%94%BC%EC%8A%A4",
+        "name": "위키백과: 쿨피스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1980,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "맥심 커피 도입",
+    "summary": "동서식품이 크래프트 푸즈의 커피 브랜드 '맥심'을 들여왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%84%9C%EC%8B%9D%ED%92%88",
+        "name": "위키백과: 동서식품",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5145,6 +5235,60 @@
     "wiki_checked": true
   },
   {
+    "year": 1981,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "비29",
+    "summary": "비29는 농심에서 1981년에 출시된 카레맛 과자로, 1991년 생산이 중단되었다가 네티즌의 요청으로 2009년에 재생산되었다. 부드러운 조직에 카레맛 분말이 입혀져 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B9%8429",
+        "name": "위키백과: 비29",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1981,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "먼나라 이웃나라",
+    "summary": "《먼나라 이웃나라》는 만화가 이원복(李元馥)의 학습 만화 시리즈이다. 세계 각국의 역사와 문화를 소개하고 있으며, 시즌1은 서유럽·남유럽·동아시아·미국 등을 주제로 하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A8%BC%EB%82%98%EB%9D%BC_%EC%9D%B4%EC%9B%83%EB%82%98%EB%9D%BC",
+        "name": "위키백과: 먼나라 이웃나라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1981,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "프로스펙스 출시",
+    "summary": "국제상사가 국산 스포츠 브랜드 프로스펙스를 만들었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EC%A0%9C%EC%83%81%EC%82%AC",
+        "name": "위키백과: 국제상사",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1982,
     "month": 1,
     "date_precision": "month",
@@ -5444,6 +5588,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 맵시",
+    "summary": "대우 맵시(Daewoo Maepsy) 또는 새한 맵시(Saehan Maepsy)는 1982년에 새한자동차에서 출시되어 1989년까지 생산한 후륜구동 방식의 소형 승용차다. 이름인 '맵시'는 한국어로 '아름답고 보기 좋은 모양새'를 뜻한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%A7%B5%EC%8B%9C",
+        "name": "위키백과: 대우 맵시",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5858,6 +6020,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": 10,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "만화 잡지 '보물섬' 창간",
+    "summary": "《보물섬》은 재단법인 육영재단에서 펴낸 월간 어린이 만화 잡지이다. 1982년 10월에 창간되었고, 1993년 3월 8일자부터 격주간지로 바뀌었는데 9월까지는 매주 8일, 23일에 발행되었으나 그 해 10월부터 매주 10일, 25일에 발간되었으며 다음 해인 1994년 8월 월간지로 되돌아오는 동시에 제호명도 '빅보물섬…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B3%B4%EB%AC%BC%EC%84%AC_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 보물섬 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7792,6 +7972,96 @@
     "wiki_checked": true
   },
   {
+    "year": 1982,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "다이제",
+    "summary": "다이제는 오리온에서 제조생산하는 통밀과자이다. 원래 영국 맥비티사의 통밀과자인 다이제스티브를 독자적으로 리메이크한 과자이며 1997년부터 다이제로 이름을 변경하고 이후 닥터유 다이제로 변경되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8B%A4%EC%9D%B4%EC%A0%9C",
+        "name": "위키백과: 다이제",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "뻥이요",
+    "summary": "뻥이요는 서울식품에서 제조판매하는 과자이다. 모태는 뻥튀기 과자를 본땄으며 1982년에 첫 출시하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%BB%A5%EC%9D%B4%EC%9A%94",
+        "name": "위키백과: 뻥이요",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "해피라면",
+    "summary": "해피라면은 농심에서 제조판매하는 라면이다. 본래 1982년에 출시하였던 라면이었으나(당시 100원) 1990년대 초반에 단종되었다가 29년만인 2019년에 재발매하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%B4%ED%94%BC%EB%9D%BC%EB%A9%B4",
+        "name": "위키백과: 해피라면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "부루마불",
+    "summary": "《부루마불》(영어: Blue Marble 블루 마블[*])은 1982년 씨앗사에서 출시한 보드게임이자 카드게임이다. 8세 이상의 2 ~ 4인이 2개의 주사위를 굴려 도착한 곳에 주권국의 땅을 사고 건물을 짓는 재산증식형 게임이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EB%A3%A8%EB%A7%88%EB%B6%88",
+        "name": "위키백과: 부루마불",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1982,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "미미 인형",
+    "summary": "국내 패션 인형 '미미'가 태어났다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EB%AF%B8%EC%9B%94%EB%93%9C",
+        "name": "위키백과: 미미월드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1983,
     "month": 1,
     "date_precision": "month",
@@ -8098,6 +8368,24 @@
   },
   {
     "year": 1983,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 스텔라",
+    "summary": "현대 스텔라 (Hyundai Stellar)는 1983년 5월부터 1997년 1월까지 현대자동차에서 생산된 후륜구동 방식의 중형 승용차이다. 차명인 스텔라는 라틴어 'stellaris'에서 유래한 것으로 '별의', '중요한', '우수한', '일류의' 등이란 뜻이 있으며, 참신한 이미지와 세련된 품위, 뛰어난 기능을 지…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8A%A4%ED%85%94%EB%9D%BC",
+        "name": "위키백과: 현대 스텔라",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
     "month": 6,
     "date_precision": "month",
     "category": "음악",
@@ -8292,6 +8580,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": 8,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "자갈치",
+    "summary": "자갈치는 대한민국의 식품 회사 농심에서 제조/판매하는 과자이며, 1983년 8월 출시되었다. 동사의 바나나킥, 벌집핏자, 새우깡, 양파링, 포스틱 등과 함께 '국민과자'로 꾸준한 인기를 누려 왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%90%EA%B0%88%EC%B9%98_(%EA%B3%BC%EC%9E%90)",
+        "name": "위키백과: 자갈치 (과자)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -10890,6 +11196,168 @@
     "wiki_checked": true
   },
   {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "꼬깔콘",
+    "summary": "꼬깔콘은 롯데웰푸드에서 1983년에 출시한 옥수수로 만든 과자이다. 고소한 맛, 군옥수수 맛, 매콤달콤한 맛 등이 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%BC%AC%EA%B9%94%EC%BD%98",
+        "name": "위키백과: 꼬깔콘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "던킨 도넛 국내 개점",
+    "summary": "미국 도넛 브랜드 던킨이 국내에 매장을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8D%98%ED%82%A8",
+        "name": "위키백과: 던킨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "기아 세레스",
+    "summary": "기아 세레스(Kia Ceres)는 기아산업이 1983년에 1세대 봉고 트럭을 기반으로 개발한 농업용 고상형 1톤 트럭으로, 대표적인 고상형 4륜구동 트럭이었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%84%B8%EB%A0%88%EC%8A%A4",
+        "name": "위키백과: 기아 세레스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "삼성 SPC-1000",
+    "summary": "SPC-1000은 삼성전자 종합연구소 제8연구팀에서 1982년 개발, 1983년에 보급한 개인용 컴퓨터이다. 처음에 교육용으로 문교부에 납품되어, 많은 학교에서 교육용으로 사용되었다 (모델 SPC-1100).",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/SPC-1000",
+        "name": "위키백과: SPC-1000",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "금성 패미콤",
+    "summary": "패미콤은 금성사(현 LG전자)에서 개발한 8비트 개인용 컴퓨터 시리즈이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%88%EC%84%B1_%ED%8C%A8%EB%AF%B8%EC%BD%A4",
+        "name": "위키백과: 금성 패미콤",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "삐삐(무선호출) 서비스 시작",
+    "summary": "국내에서 무선호출 서비스가 시작됐다. 호출번호는 012, 015 등으로 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%AC%B4%EC%84%A0%ED%98%B8%EC%B6%9C%EA%B8%B0",
+        "name": "위키백과: 무선호출기",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "맹꽁이서당",
+    "summary": "맹꽁이서당은 만화가 윤승운이 창작한 역사명랑만화이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%B9%EA%BD%81%EC%9D%B4%EC%84%9C%EB%8B%B9",
+        "name": "위키백과: 맹꽁이서당",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "리바이스 청바지 국내 도입",
+    "summary": "국제그룹 계열 조광무역이 리바이스 청바지를 처음 국내에 들여왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A6%AC%EB%B0%94%EC%9D%B4%EC%8A%A4",
+        "name": "위키백과: 리바이스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1983,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "갤럭시 남성복 출범",
+    "summary": "제일모직의 남성 정장 브랜드 갤럭시가 출범했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%A4%EB%9F%AD%EC%8B%9C_(%EB%B8%8C%EB%9E%9C%EB%93%9C)",
+        "name": "위키백과: 갤럭시 (브랜드)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1984,
     "month": 1,
     "date_precision": "month",
@@ -11012,6 +11480,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1984,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "고래밥",
+    "summary": "고래밥은 1984년 3월에 대한민국의 식품 기업 오리온이 출시한 과자로 빼빼로, 초코송이처럼 일본의 과자를 참고한 것이다. 2016년 중국에서는 好多魚라는 이름으로 수출되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EB%9E%98%EB%B0%A5",
+        "name": "위키백과: 고래밥",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13422,6 +13908,78 @@
     "wiki_checked": true
   },
   {
+    "year": 1984,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "칸쵸",
+    "summary": "칸쵸(영어: Kancho)는 롯데웰푸드(구 롯데제과)에서 1984년에 출시한 대한민국의 대표적인 장수 과자이다. 동그란 구 형태의 속이 빈 비스킷 안에 달콤한 초콜릿 크림을 채워 넣은 것이 특징으로, 출시 이후 어린이들을 중심으로 꾸준한 사랑을 받으며 국민 과자 중 하나로 자리매김했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B9%B8%EC%B5%B8",
+        "name": "위키백과: 칸쵸",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1984,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "오예스",
+    "summary": "오예스는 1984년 해태 제과에서 출시한 초콜릿 과자이다. 식품의 유형은 비스킷과 파이이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%98%88%EC%8A%A4",
+        "name": "위키백과: 오예스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1984,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "KFC 국내 1호점",
+    "summary": "켄터키 프라이드 치킨이 두산그룹과 합작해 서울 종로에 첫 매장을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/KFC",
+        "name": "위키백과: KFC",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1984,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "프로월드컵 운동화",
+    "summary": "국산 운동화 브랜드 프로월드컵이 나왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%84%EB%A1%9C%EC%9B%94%EB%93%9C%EC%BB%B5",
+        "name": "위키백과: 프로월드컵",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1985,
     "month": 1,
     "date_precision": "month",
@@ -13459,6 +14017,24 @@
   },
   {
     "year": 1985,
+    "month": 1,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "요정 핑크",
+    "summary": "《요정 핑크》(妖精 핑크)는 만화가 김동화가 육영재단의 월간 만화잡지 보물섬에 연재했던 만화이다. 1985년 보물섬 1월호에 첫 연재를 하였고 1991년에 애니메이션으로 제작되어 MBC에서 방송되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9A%94%EC%A0%95_%ED%95%91%ED%81%AC",
+        "name": "위키백과: 요정 핑크",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
     "month": 2,
     "date_precision": "month",
     "category": "TV·영화",
@@ -13472,6 +14048,42 @@
       }
     ],
     "confidence": "high",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": 2,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "피자헛 국내 1호점",
+    "summary": "피자헛이 서울 이태원에 국내 첫 점포를 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%BC%EC%9E%90%ED%97%9B",
+        "name": "위키백과: 피자헛",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 포니 엑셀",
+    "summary": "포니의 이름을 이은 전륜구동 소형차 포니 엑셀이 출시됐다. 1986년부터 '엑셀'로 미국에 수출됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%97%91%EC%85%80",
+        "name": "위키백과: 현대 엑셀",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13580,6 +14192,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": 4,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "짜짜로니",
+    "summary": "짜짜로니는 삼양식품에서 1985년 4월부터 시판한 짜장라면이다. 이름은 짜장면과 마카로니의 합성어이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%9C%EC%A7%9C%EB%A1%9C%EB%8B%88",
+        "name": "위키백과: 짜짜로니",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13742,6 +14372,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 프레스토",
+    "summary": "현대 프레스토(Hyundai Presto)는 현대자동차의 전륜구동 소형차이다. 프레스토는 음악 용어로 매우 빠르게(quick or rapid tempo)를 의미한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%ED%94%84%EB%A0%88%EC%8A%A4%ED%86%A0",
+        "name": "위키백과: 현대 프레스토",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -13980,6 +14628,24 @@
   },
   {
     "year": 1985,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 쏘나타",
+    "summary": "현대 쏘나타(Hyundai Sonata)는 대한민국의 현대자동차에서 1985년에 출시한 이후 현재까지 판매되고 있는 전륜구동 중형차이다. 차명인 쏘나타는 고도의 연주 기술이 요구되는 4악장 형식의 악곡인 소나타에서 따온 것으로 혁신적인 성능, 기술, 가격을 지닌 종합 예술 승용차라는 의미이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8F%98%EB%82%98%ED%83%80",
+        "name": "위키백과: 현대 쏘나타",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
     "month": 12,
     "date_precision": "month",
     "category": "TV·영화",
@@ -14012,6 +14678,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "바른손팬시 설립",
+    "summary": "바른손팬시가 설립돼 캐릭터 문구 사업을 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A1%B8%EC%8A%A4",
+        "name": "위키백과: 졸스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15224,6 +15908,150 @@
     "wiki_checked": true
   },
   {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "구구 시리즈",
+    "summary": "구구 시리즈(영어: Goo Goo Series)는 미국 테네시주 내슈빌에 위치한 스탠더드 캔디 사에서 라이센스를 받아 1985년에 롯데삼강에서 출시한 아이스크림류 브랜드명이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EA%B5%AC_%EC%8B%9C%EB%A6%AC%EC%A6%88",
+        "name": "위키백과: 구구 시리즈",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "천연사이다",
+    "summary": "천연사이다는 1986년 7월 일화에 인수됐다가 1991년 1월 일화에 흡수합병됐던 초정약수에서 1985년에 출시된 청량음료인데 칠성사이다에 밀려 충청권에서만 인지도가 높으며 청주 천안 대전 대구 등 일부 지역에서는 90%의 시장 점유율을 달성하기도 했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EC%97%B0%EC%82%AC%EC%9D%B4%EB%8B%A4",
+        "name": "위키백과: 천연사이다",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "영비천",
+    "summary": "영비천(靈祕泉)은 일양약품에서 1985년에 출시한 영지버섯 엑기스를 주재료로 벌꿀 등을 넣어 만든 건강 음료이다. 쌉쌀한 맛을 표방하고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%81%EB%B9%84%EC%B2%9C",
+        "name": "위키백과: 영비천",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "쿨씨",
+    "summary": "쿨씨는 동양유업에서 생산하는 음료이다. 1985년에 출시되어 1990년 단종되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%BF%A8%EC%94%A8",
+        "name": "위키백과: 쿨씨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "세븐업 국내 판매",
+    "summary": "레몬라임 탄산음료 세븐업이 국내에 들어왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EB%B8%90%EC%97%85",
+        "name": "위키백과: 세븐업",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "배스킨라빈스 국내 진출",
+    "summary": "비알코리아가 배스킨라빈스 본사와 합작 계약을 맺고 국내 아이스크림 사업을 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B0%B0%EC%8A%A4%ED%82%A8%EB%9D%BC%EB%B9%88%EC%8A%A4",
+        "name": "위키백과: 배스킨라빈스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "재믹스",
+    "summary": "재믹스(영어: Zemmix)는 대한민국의 전자제품 제조회사인 대우전자에서 만든 가정용 게임기로, MSX를 기반으로 한다. MSX는 게임 롬팩(롬 카트리지라고도 함)을 꽂으면 일반적으로 조이스틱 이외에 다른 입출력 장치가 필요없는 것에 착안해서, 입력장치 등을 간소화해 게임기 형태로 개발한 것이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EB%AF%B9%EC%8A%A4",
+        "name": "위키백과: 재믹스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1985,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "달려라 하니 만화 연재",
+    "summary": "이진주의 만화 '달려라 하니'가 만화잡지 『보물섬』에 연재되기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8B%AC%EB%A0%A4%EB%9D%BC_%ED%95%98%EB%8B%88",
+        "name": "위키백과: 달려라 하니",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1986,
     "month": 1,
     "date_precision": "month",
@@ -15284,6 +16112,24 @@
   },
   {
     "year": 1986,
+    "month": 2,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "재미나콘",
+    "summary": "재미나콘은 1986년 2월에 출시되었던 해태제과의 아이스크림으로, 얼마 못가서 단종되었다(당시 한 개에 100원).",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9E%AC%EB%AF%B8%EB%82%98%EC%BD%98",
+        "name": "위키백과: 재미나콘",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
     "month": 3,
     "date_precision": "month",
     "category": "TV·영화",
@@ -15298,6 +16144,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "수박바",
+    "summary": "수박바는 롯데웰푸드에서 1986년 3월 출시한 아이스크림이다. 출시 30년째였던 2016년 3월 기준 누적 매출 4000억 원, 판매량 13억 개를 기록하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%88%98%EB%B0%95%EB%B0%94",
+        "name": "위키백과: 수박바",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 베스타",
+    "summary": "기아 베스타(Kia Besta)는 기아자동차가 1986년 3월에 봉고 코치의 후속 모델로 출시한 승합차이다. 베이스 모델은 트럭인 봉고 2세대처럼 마쓰다의 봉고 3세대 & 봉고 브로니 1세대 모델이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%B2%A0%EC%8A%A4%ED%83%80",
+        "name": "위키백과: 기아 베스타",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15496,6 +16378,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 르망",
+    "summary": "대우 르망(Daewoo LeMans)은 1986년 7월 26일에 출시된 대우자동차의 첫 전륜구동 방식 승용차다. 오펠 카데트 E를 베이스로 하였으며, 차명인 르망은 르망 24시로 유명한 프랑스 서부의 작은 공업 도시 이름인 르망에서 유래되었는데 르망이라는 차명에는 르망 24시의 경주용 차처럼 내구성과 성능이 우수한 차…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EB%A5%B4%EB%A7%9D",
+        "name": "위키백과: 대우 르망",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": 7,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 그랜저",
+    "summary": "현대 그랜저는 현대자동차가 생산하는 전륜구동 준대형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EA%B7%B8%EB%9E%9C%EC%A0%80",
+        "name": "위키백과: 현대 그랜저",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15849,6 +16767,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": 12,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 그레이스",
+    "summary": "현대 그레이스(Hyundai Grace)는 현대자동차가 1986년 12월에 출시한 승합차이다. 차명인 '그레이스'는 '우아함'을 의미한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4",
+        "name": "위키백과: 현대 그레이스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17096,6 +18032,78 @@
     "wiki_checked": true
   },
   {
+    "year": 1986,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "월드콘",
+    "summary": "월드콘은 롯데웰푸드에서 1986년부터 생산하는 아이스크림콘이다. 데코레이션과 콘 아래의 뾰족한 부분을 초콜릿으로 채워 넣어서 만들기 때문에 아이스크림과 초콜릿의 두 가지 맛을 맛볼 수 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9B%94%EB%93%9C%EC%BD%98_(%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC)",
+        "name": "위키백과: 월드콘 (아이스크림)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "아르미안의 네딸들",
+    "summary": "《아르미안의 네딸들》은 신일숙이 쓴 한국의 장편 연재 만화이다. 1986년 도서출판 프린스에서 첫 연재를 시작하여 1995년 도서출판 아트맨에서 재간, 1996년 대원씨아이에서 다시 재간, 완결하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%A5%B4%EB%AF%B8%EC%95%88%EC%9D%98_%EB%84%A4%EB%94%B8%EB%93%A4",
+        "name": "위키백과: 아르미안의 네딸들",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "공포의 외인구단 서점판 출간",
+    "summary": "이현세의 야구 만화 『공포의 외인구단』이 6권짜리 서점용 단행본으로 처음 나왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B3%B5%ED%8F%AC%EC%9D%98_%EC%99%B8%EC%9D%B8%EA%B5%AC%EB%8B%A8",
+        "name": "위키백과: 공포의 외인구단",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1986,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "르까프 론칭",
+    "summary": "나이키 코리아 설립에 맞서 국산 스포츠 브랜드 르까프가 나왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A5%B4%EA%B9%8C%ED%94%84",
+        "name": "위키백과: 르까프",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1987,
     "month": 1,
     "date_precision": "month",
@@ -17224,6 +18232,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1987,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 프라이드",
+    "summary": "기아 프라이드(Kia Pride)는 기아자동차가 1987년부터 2017년까지 생산한 전륜구동 방식의 소형차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%94%84%EB%9D%BC%EC%9D%B4%EB%93%9C",
+        "name": "위키백과: 기아 프라이드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17667,6 +18693,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1987,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 콩코드",
+    "summary": "기아 콩코드(Kia Concord)는 1987년 10월부터 1995년 6월까지 기아자동차가 생산한 전륜구동 중형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%BD%A9%EC%BD%94%EB%93%9C",
+        "name": "위키백과: 기아 콩코드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -19004,6 +20048,78 @@
     "wiki_checked": true
   },
   {
+    "year": 1987,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "게토레이 국내 출시",
+    "summary": "스포츠음료 게토레이가 국내에 출시됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B2%8C%ED%86%A0%EB%A0%88%EC%9D%B4",
+        "name": "위키백과: 게토레이",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1987,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "대우 슈퍼 살롱",
+    "summary": "대우 슈퍼 살롱(Daewoo Super Salon)은 1987년에 출시되었던 대우자동차(한국GM의 전신)의 고급 대형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EC%8A%88%ED%8D%BC_%EC%82%B4%EB%A1%B1",
+        "name": "위키백과: 대우 슈퍼 살롱",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1987,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "꾸러기와 맹자",
+    "summary": "《꾸러기와 맹자》는 만화가 '윤준환'이 1987년부터 1991년까지 육영재단 만화잡지 보물섬에 연재했던 명랑만화이다. 1980년 소년조선일보에 연재한 말썽천재 꾸러기를 모태로 하였으며 보물섬 1991년 5월호를 끝으로 연재가 종료되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%BE%B8%EB%9F%AC%EA%B8%B0%EC%99%80_%EB%A7%B9%EC%9E%90",
+        "name": "위키백과: 꾸러기와 맹자",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1987,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "트라이 속옷 출시",
+    "summary": "쌍방울이 속옷 브랜드 '트라이'를 출시했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EB%B0%A9%EC%9A%B8",
+        "name": "위키백과: 쌍방울",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1988,
     "month": 1,
     "date_precision": "month",
@@ -19109,6 +20225,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": 2,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "사리곰탕면",
+    "summary": "사리곰탕면은 농심에서 개발한 대한민국의 라면으로 1988년 2월에 출시되어 국민들로부터 선풍적인 인기를 끌었다. 여느 라면과 달리 하얀 국물이 특징이고 사골 곰탕 맛이 일품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%AC%EB%A6%AC%EA%B3%B0%ED%83%95%EB%A9%B4",
+        "name": "위키백과: 사리곰탕면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -19748,6 +20882,24 @@
   },
   {
     "year": 1988,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "쌍용 코란도 훼미리",
+    "summary": "KGM 코란도 훼미리(KGM Korando Family)는 KGM이 생산하였던 4륜구동 방식의 지프형 스포츠 유틸리티 자동차(SUV)이다. 이스즈 트루퍼(1세대)의 플랫폼을 기반으로 쌍용차가 자체적으로 디자인한 차종으로, 지프 CJ 시리즈에 기반을 둔 1세대 코란도와는 차명과 엔진만 동일할 뿐 기타 연관성은 없다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EC%9A%A9_%EC%BD%94%EB%9E%80%EB%8F%84_%ED%9B%BC%EB%AF%B8%EB%A6%AC",
+        "name": "위키백과: 쌍용 코란도 훼미리",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
     "month": 12,
     "date_precision": "month",
     "category": "TV·영화",
@@ -19780,6 +20932,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": 12,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "주간 만화잡지 '아이큐점프' 창간",
+    "summary": "《아이큐점프》(IQ JUMP)는 서울미디어코믹스에서 간행하는 대한민국의 소년 만화 잡지인데 원래 서울문화사에서 발행했으나 서울문화사가 2018년 3월 만화사업부를 서울미디어코믹스로 분사시킴에 따라 현재는 서울미디어코믹스에서 간행 중인데 서울미디어코믹스는 뒷날 카카오에서 지분을 대량 인수했다. 단행본 레이블은 〈아이큐점…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%ED%81%90%EC%A0%90%ED%94%84",
+        "name": "위키백과: 아이큐점프",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -20982,6 +22152,114 @@
     "wiki_checked": true
   },
   {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "목캔디",
+    "summary": "목캔디는 롯데웰푸드에서 1988년부터 생산하는 사탕이다. 독특한 향이 특징이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%AA%A9%EC%BA%94%EB%94%94",
+        "name": "위키백과: 목캔디",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "치토스 국내 출시",
+    "summary": "미국 스낵 치토스가 국내에 나왔다. 봉지 속 따조로도 기억된다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B9%98%ED%86%A0%EC%8A%A4",
+        "name": "위키백과: 치토스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "맥도날드 국내 1호점",
+    "summary": "맥도날드 한국법인이 설립되고 서울 압구정동에 첫 매장이 생겼다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%A5%EB%8F%84%EB%82%A0%EB%93%9C",
+        "name": "위키백과: 맥도날드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "파리바게뜨 출범",
+    "summary": "베이커리 브랜드 파리바게뜨가 출범했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EB%A6%AC%ED%81%AC%EB%9D%BC%EC%83%81",
+        "name": "위키백과: 파리크라상",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "하나 워드프로세서",
+    "summary": "하나 워드프로세서는 금성소프트웨어주식회사에서 개발한 도스용 워드 프로세서로, 행정전산망용 워드 프로세서로 사용되었다. 하지만 윈도우 95 출시, 한/글 97등 윈도우용 워드 프로세서의 등장으로 역사속으로 사라졌다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%98%EB%82%98_%EC%9B%8C%EB%93%9C%ED%94%84%EB%A1%9C%EC%84%B8%EC%84%9C",
+        "name": "위키백과: 하나 워드프로세서",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1988,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "순정만화 잡지 '르네상스' 창간",
+    "summary": "《르네상스》는 서화에서 발행하던 대한민국의 월간 만화 잡지이다. 대한민국 최초의 순정 만화 전문 잡지이며, 1988년에 창간되어 1994년에 폐간되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A5%B4%EB%84%A4%EC%83%81%EC%8A%A4_(%EC%9E%A1%EC%A7%80)",
+        "name": "위키백과: 르네상스 (잡지)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1989,
     "month": 1,
     "date_precision": "month",
@@ -21072,6 +22350,24 @@
   },
   {
     "year": 1989,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "대우 임페리얼",
+    "summary": "대우 임페리얼(Daewoo Imperial)은 대우자동차가 1989년 2월에 출시한 후륜구동 고급 대형 세단이다. 대한민국 중형차 시장과 대형차 시장을 석권한 로얄 시리즈가 현대 그랜저(L)와 현대 쏘나타(Y2)의 등장으로 크게 밀려 이를 만회하고자 대우자동차가 슈퍼 살롱을 기반으로, 1989년 2월에 출시한 최고급 …",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%EC%9A%B0_%EC%9E%84%ED%8E%98%EB%A6%AC%EC%96%BC",
+        "name": "위키백과: 대우 임페리얼",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
     "month": 3,
     "date_precision": "month",
     "category": "음악",
@@ -21140,6 +22436,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "크리미",
+    "summary": "크리미(Creamy)는 1989년 3월부터 시판된 해태음료의 우유 청량 음료이다. 코카콜라의 암바사, 롯데칠성의 밀키스에 이어 3번째로 출시된 상품이지만, 암바사와 밀키스에 밀려나서 단종되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%81%AC%EB%A6%AC%EB%AF%B8",
+        "name": "위키백과: 크리미",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 캐피탈",
+    "summary": "기아 캐피탈(Kia Capital)은 1989년 3월부터 1996년 12월까지 기아자동차에서 콩코드의 차체를 활용하여 개발한 대한민국의 전륜구동 준중형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EC%BA%90%ED%94%BC%ED%83%88",
+        "name": "위키백과: 기아 캐피탈",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -21230,6 +22562,42 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "아래아한글",
+    "summary": "한/글 또는 아래아 한글은 한컴(HANCOM)에서 개발된 워드 프로세서 프로그램이다. 제품 이름은 현대 한국어에서 쓰이지 않는 ‘ㆍ’를 쓴 ‘ᄒᆞᆫ글’로 표기하였고, ‘HWP(Hangul(Hancom) Word Processor의 준말)’ 또는 ‘아래아 한글 또는 한/글’ 로도 표기한다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%95%9C/%EA%B8%80",
+        "name": "위키백과: 한/글",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "삼성 겜보이",
+    "summary": "삼성이 세가 마크 III를 '겜보이'라는 이름으로 국내에 출시했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EA%B0%80_%EB%A7%88%EC%8A%A4%ED%84%B0_%EC%8B%9C%EC%8A%A4%ED%85%9C",
+        "name": "위키백과: 세가 마스터 시스템",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -22869,6 +24237,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "더위사냥",
+    "summary": "더위사냥은 빙그레에서 생산된 커피맛 아이스크림으로, 1989년에 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8D%94%EC%9C%84%EC%82%AC%EB%83%A5",
+        "name": "위키백과: 더위사냥",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "소세지 짜장면",
+    "summary": "소세지 짜장면은 1989년부터 1995년 사이에 대한민국의 기업 농심에서 생산 및 시판하여 출시된 짜장 라면이었다. 1990년부터는 방송 광고에도 등장하기 시작했으며 1995년 절판되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%86%8C%EC%84%B8%EC%A7%80_%EC%A7%9C%EC%9E%A5%EB%A9%B4",
+        "name": "위키백과: 소세지 짜장면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1989,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "빈폴 출시",
+    "summary": "캐주얼 의류 브랜드 빈폴이 시작됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B9%88%ED%8F%B4",
+        "name": "위키백과: 빈폴",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

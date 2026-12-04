@@ -24,9 +24,9 @@ try {
   assert(post.open && post.title === '실패 검사 제목' && post.content === '실패 검사 내용' && post.toast?.includes('저장하지 못'), `post ${JSON.stringify(post)}`);
 
   js(`document.querySelector('.post-btn-row .ghost').click();document.querySelector('.comment-toggle-btn').click();return 1`); await wait();
-  js(`const input=document.querySelector('.comment-textarea');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(input,'보존할 댓글');input.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait();
+  js(`const input=document.querySelector('.comment-textarea textarea');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(input,'보존할 댓글');input.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait();
   js(`document.querySelector('.comment-form').requestSubmit();return 1`); await wait();
-  const comment = js(`return {content:document.querySelector('.comment-textarea')?.value,toast:document.querySelector('.toast')?.textContent}`);
+  const comment = js(`return {content:document.querySelector('.comment-textarea textarea')?.value,toast:document.querySelector('.toast')?.textContent}`);
   assert(comment.content === '보존할 댓글' && comment.toast?.includes('저장하지 못'), `comment ${JSON.stringify(comment)}`);
 
   const pressedBefore = js(`return document.querySelector('.like-button').getAttribute('aria-pressed')`);

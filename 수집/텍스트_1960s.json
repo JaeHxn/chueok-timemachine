@@ -3157,6 +3157,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1961,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "박카스",
+    "summary": "박카스는 1961년부터 판매되고 있는 에너지 음료로 동아제약에서 제조한다. 일시적인 피로 해소와 각성 효과가 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%B9%B4%EC%8A%A4",
+        "name": "위키백과: 박카스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1962,
     "month": 1,
     "date_precision": "month",
@@ -3226,6 +3244,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1962,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "새나라자동차",
+    "summary": "새나라 자동차는 1962년 8월 경기도 부평(현재 인천광역시 부평구)에 재설립된 자동차 회사였다. 현재 한국지엠의 전신 중 하나다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%EB%82%98%EB%9D%BC%EC%9E%90%EB%8F%99%EC%B0%A8",
+        "name": "위키백과: 새나라자동차",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7372,6 +7408,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1963,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "구론산바몬드",
+    "summary": "영진 구론산바몬드(Glonsan Vermont)는 대한민국의 음료회사인 해태HTB가 생산하는 피로회복 자양강장제이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EB%A1%A0%EC%82%B0%EB%B0%94%EB%AA%AC%EB%93%9C",
+        "name": "위키백과: 구론산바몬드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1964,
     "month": 5,
     "date_precision": "month",
@@ -9637,6 +9691,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1964,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "삼립 크림빵",
+    "summary": "삼립식품이 크림빵을 내놓았다. 빵 사이에 크림을 넣은 대표적인 간식빵이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%81%AC%EB%A6%BC%EB%B9%B5",
+        "name": "위키백과: 크림빵",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1965,
     "month": 1,
     "date_precision": "month",
@@ -11868,6 +11940,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1966,
+    "month": 3,
+    "date_precision": "month",
+    "category": "유행어·풍속",
+    "title": "'꼰대'라는 말",
+    "summary": "1966년 3월 동아일보 연재소설에서 '꼰대'가 나이 많은 남자를 가리키는 말로 쓰였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%BC%B0%EB%8C%80",
+        "name": "위키백과: 꼰대",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -14233,6 +14323,24 @@
   },
   {
     "year": 1967,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "신진 퍼블리카",
+    "summary": "신진 퍼블리카(Shinjin Publica)는 대한민국의 자동차 회사인 신진자동차공업이 일본의 토요타가 만든 퍼블리카를 대한민국에 도입, 라이선스 생산한 차종이다. 1967년 11월부터 생산이 시작된 퍼블리카는 오너 드라이버들의 증가에 기여했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%A7%84_%ED%8D%BC%EB%B8%94%EB%A6%AC%EC%B9%B4",
+        "name": "위키백과: 신진 퍼블리카",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1967,
     "month": 12,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -16344,6 +16452,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1967,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "기아 T-2000 삼륜 화물차",
+    "summary": "기아 T2000은 1967년 동양공업 (현 마쓰다)와 기술제휴하여 반조립형태로 생산한 삼륜화물차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_T-2000",
+        "name": "위키백과: 기아 T-2000",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1968,
     "month": 1,
     "date_precision": "month",
@@ -16531,6 +16657,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1968,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 코티나",
+    "summary": "현대자동차가 포드와 제휴해 코티나를 생산하기 시작했다. 현대자동차의 첫 차다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EB%93%9C_%EC%BD%94%ED%8B%B0%EB%82%98",
+        "name": "위키백과: 포드 코티나",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -18637,6 +18781,24 @@
   },
   {
     "year": 1969,
+    "month": 1,
+    "date_precision": "month",
+    "category": "놀이·문구",
+    "title": "어린이 잡지 '소년중앙' 창간",
+    "summary": "《소년중앙》은 한국의 중앙일보사에서 1969년 1월에 창간하여 1994년 9월에 폐간하기 전까지 매달 발행한 어린이 잡지로, 《어깨동무》, 《새소년》과 트로이카를 이루었는데 1993년 8월호를 끝으로 잠정 휴간을 맞으면서 만화부록이 없어졌으며 같은 해 11월호부터 부록 만화잡지를 제외한 교양지로 부활되기도 했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%86%8C%EB%85%84%EC%A4%91%EC%95%99",
+        "name": "위키백과: 소년중앙",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
     "month": 4,
     "date_precision": "month",
     "category": "TV·영화",
@@ -18669,6 +18831,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": 5,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "오뚜기 분말 카레",
+    "summary": "오뚜기의 전신 풍림상사가 분말 카레를 생산해 팔기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%9A%9C%EA%B8%B0",
+        "name": "위키백과: 오뚜기",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 포드 20M",
+    "summary": "포드 20M(Ford 20M)은 1968년 2월에 현대자동차가 포드와 기술 제휴 및 조립 계약을 맺고, 1969년 5월부터 1973년 6월까지 생산한 자동차이다. 최고 출력 106마력, 최고 속도 160km/h를 발휘한 V6 2.0ℓ 엔진을 얹었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EB%93%9C_20M",
+        "name": "위키백과: 포드 20M",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": 5,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "금성사 국산 세탁기",
+    "summary": "금성사(현 LG전자)가 최초의 국산 세탁기를 개발해 팔기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%ED%83%81%EA%B8%B0",
+        "name": "위키백과: 세탁기",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -20913,6 +21129,60 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "기아 T-600 삼륜 화물차",
+    "summary": "기아 T-600은 1969년 기아산업이 동양공업(현 마쓰다)와 기술 제휴로 대한민국에 생산된 마지막 삼륜 화물차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_T-600",
+        "name": "위키백과: 기아 T-600",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "아카데미과학 설립",
+    "summary": "프라모델과 장난감을 만든 아카데미가 서울 돈암동에서 문을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8%EA%B3%BC%ED%95%99",
+        "name": "위키백과: 아카데미과학",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1969,
+    "month": null,
+    "date_precision": "year",
+    "category": "사건·생활상",
+    "title": "고등학교·대학 교련 실시",
+    "summary": "1968년 1·21 사태 뒤 학교에 군사훈련 과목 '교련'이 지정됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B5%90%EB%A0%A8",
+        "name": "위키백과: 교련",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

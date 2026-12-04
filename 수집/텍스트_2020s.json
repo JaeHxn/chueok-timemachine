@@ -145,6 +145,24 @@
   },
   {
     "year": 2020,
+    "month": 2,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "삼성 갤럭시 Z 플립",
+    "summary": "삼성 갤럭시 Z 플립(Samsung Galaxy Z Flip)은 삼성전자가 개발한 안드로이드 기반 폴더블 스마트폰이다. 2020년 2월 11일 (한국시간 2020년 2월 12일 오전4시) 갤럭시 언팩 행사에서 갤럭시 S20과 함께 공개되었으며 2020년 2월 14일 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_Z_%ED%94%8C%EB%A6%BD",
+        "name": "위키백과: 삼성 갤럭시 Z 플립",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2020,
     "month": 3,
     "date_precision": "month",
     "category": "사건·생활상",
@@ -321,6 +339,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 2020,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "진비빔면",
+    "summary": "진비빔면은 오뚜기에서 2020년 3월 23일에 출시한 비빔 라면이다. 태양초의 매운맛에 사과와 타마린드 양념소스를 더해 시원하면서 새콤한 맛을 냈으며, 비빔면 한 개로는 부족하다는 소비자 목소리를 반영해 중량을 20% 늘리는 등 차별점을 둔게 특징이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%84%EB%B9%84%EB%B9%94%EB%A9%B4",
+        "name": "위키백과: 진비빔면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -753,6 +789,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2020,
+    "month": 7,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "첵스 파맛",
+    "summary": "첵스 파맛, 통칭 파맛 첵스는 2020년 7월 1일 농심켈로그가 대한민국에서 발매한 한정판 파맛 시리얼이다. 2004년 첵스 시리얼의 마스코트 홍보를 위해 열었던 '선거' 이벤트에서 유래하였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B2%B5%EC%8A%A4_%ED%8C%8C%EB%A7%9B",
+        "name": "위키백과: 첵스 파맛",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2196,6 +2250,24 @@
     "wiki_checked": true
   },
   {
+    "year": 2020,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "짜파구리",
+    "summary": "짜파구리는 너구리 라면과 짜파게티를 섞은 요리, 또는 둘의 중간으로 섞어서 만든 농심의 제품이다. 아빠!",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%A7%9C%ED%8C%8C%EA%B5%AC%EB%A6%AC",
+        "name": "위키백과: 짜파구리",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 2021,
     "month": 1,
     "date_precision": "month",
@@ -2733,6 +2805,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2021,
+    "month": 5,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "삼양비빔면",
+    "summary": "삼양비빔면은 삼양식품에서 2021년 5월 6일에 출시한 비빔 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%96%91%EB%B9%84%EB%B9%94%EB%A9%B4",
+        "name": "위키백과: 삼양비빔면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -3291,6 +3381,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2021,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 캐스퍼",
+    "summary": "현대 캐스퍼(Hyundai Casper)는 현대자동차의 전륜구동 경형(내연기관) 및 소형(전기) 엔트리 해치백이다. 차명인 캐스퍼는 스케이트보드를 뒤집어서 착지하는 캐스퍼 기술에서 영감을 받았다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%BA%90%EC%8A%A4%ED%8D%BC",
+        "name": "위키백과: 현대 캐스퍼",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -4353,6 +4461,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2021,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "현대 아이오닉 5",
+    "summary": "아이오닉 5(영어: Ioniq 5, IONIQ 5로 표기)는 현대자동차의 컴팩트 크로스오버 SUV 형태의 해치백이다. 현대자동차의 EV 브랜드인 아이오닉 브랜드의 첫번째 순수 전기차량이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%98%A4%EB%8B%89_5",
+        "name": "위키백과: 아이오닉 5",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 2021,
+    "month": null,
+    "date_precision": "year",
+    "category": "가전·기술",
+    "title": "현대 스타리아",
+    "summary": "현대 스타리아(STARIA)는 현대자동차가 2021년에 출시한 전륜구동 승합차이다. 스타렉스의 후속 모델으로, 차명 '스타리아'는 별 '스타'(Star)와 물결(RIA)의 합성어이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_%EC%8A%A4%ED%83%80%EB%A6%AC%EC%95%84",
+        "name": "위키백과: 현대 스타리아",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5703,6 +5847,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2022,
+    "month": 9,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 아이오닉 6",
+    "summary": "아이오닉 6는 현대자동차가 출시한 전기 중형 세단이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%98%A4%EB%8B%89_6",
+        "name": "위키백과: 아이오닉 6",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7665,6 +7827,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 2023,
+    "month": 8,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "맵탱",
+    "summary": "맵탱은 식료품 회사 삼양식품이 2023년 8월부터 시판하고 있는 라면이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%B5%ED%83%B1",
+        "name": "위키백과: 맵탱",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {

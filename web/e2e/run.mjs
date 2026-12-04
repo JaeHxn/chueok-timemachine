@@ -109,7 +109,7 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
   });
 
   await test(P + "분류 필터 → 해당 분류만", async () => {
-    const c = js(`const b=document.querySelectorAll('.cats button')[1];b.click();return b.firstChild.textContent.trim()`); await wait(200);
+    const c = js(`const b=document.querySelectorAll('.cats button')[1];b.click();return b.dataset.cat`); await wait(200);
     const r = js(`return [...document.querySelectorAll('.card .meta .tag:nth-child(2)')].map(t=>t.textContent)`);
     assert(r.length > 0 && r.every((t) => t === c), `${c} ${JSON.stringify(r)}`);
     return `${c} ${r.length}개`;
@@ -142,11 +142,11 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
   });
 
   await test(P + "검색 '라면' → 결과 → 클릭 이동", async () => {
-    js(`const i=document.querySelector('.search');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
+    js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
     const n = js(`return document.querySelectorAll('.result-list a').length`);
     assert(n > 0, "결과 0건");
     const href = js(`const a=document.querySelector('.result-list a');a.click();return a.getAttribute('href')`); await wait(300);
-    const r = js(`return {hash:location.hash,search:document.querySelector('.search').value}`);
+    const r = js(`return {hash:location.hash,search:document.querySelector('.search input').value}`);
     assert(r.hash === href && r.search === "", JSON.stringify(r));
     return `${n}건`;
   });
@@ -180,10 +180,10 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
 
   await test(P + "커뮤니티: 이모지 선택과 댓글에서 상세가 열리지 않음", async () => {
     await nav("#/1974");
-    js(`const c=document.querySelector('.card-community'); c.click(); c.querySelector('[aria-label="이모지 반응 추가"]').click(); return 1`); await wait(200);
-    const r = js(`const c=document.querySelector('.card-community'); return {picker:!!c.querySelector('[aria-label="이모지 반응 선택"]'), detail:!!document.querySelector('.detail-dialog'), like:!!c.querySelector('.like-button')}`);
+    js(`const c=document.querySelector('.card-community'); c.click(); c.querySelector('[aria-label="반응 추가"]').click(); return 1`); await wait(200);
+    const r = js(`const c=document.querySelector('.card-community'); return {picker:!!c.querySelector('[aria-label="반응 선택"]'), detail:!!document.querySelector('.detail-dialog'), like:!!c.querySelector('.like-button')}`);
     assert(r.picker && r.like && !r.detail, JSON.stringify(r));
-    js(`const c=document.querySelector('.card-community'); c.querySelector('[aria-label="아 이거!"]').click(); c.querySelector('.comment-toggle-btn').click(); return 1`); await wait(200);
+    js(`const c=document.querySelector('.card-community'); [...c.querySelectorAll('.reaction-picker button')].find(b=>b.textContent.trim()==='아 이거').click(); c.querySelector('.comment-toggle-btn').click(); return 1`); await wait(200);
     const selected = js(`const c=document.querySelector('.card-community'); c.querySelector('.comments-section').click(); return {comments:!!c.querySelector('.comments-section'), detail:!!document.querySelector('.detail-dialog')}`);
     assert(selected.comments && !selected.detail, JSON.stringify(selected));
   });
@@ -215,17 +215,17 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
 
   await test(P + "클린 URL /search?q=라면 직접 접속 → 검색 결과", async () => {
     ab("open", new URL("search?q=" + encodeURIComponent("라면"), BASE).toString()); await wait(500);
-    const r = js(`return {h:document.querySelector('.results .sec-h')?.textContent, items:document.querySelectorAll('.result-list li').length, val:document.querySelector('.search')?.value}`);
+    const r = js(`return {h:document.querySelector('.results .sec-h')?.textContent, items:document.querySelectorAll('.result-list li').length, val:document.querySelector('.search input')?.value}`);
     assert(r.h && r.h.includes("라면") && r.items > 0 && r.val === "라면", JSON.stringify(r));
     return `${r.items}건`;
   });
 
   await test(P + "다중 키워드 검색 '1963 라면' → 결과 표시", async () => {
     ab("open", BASE + "#/"); await wait(400);
-    js(`const i=document.querySelector('.search');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'1963 라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
+    js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'1963 라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
     const r = js(`return {items:document.querySelectorAll('.result-list li').length}`);
     assert(r.items >= 2, JSON.stringify(r));
-    js(`const i=document.querySelector('.search');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(200);
+    js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(200);
     return `${r.items}건`;
   });
 

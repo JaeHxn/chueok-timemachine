@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { editorial } from "./editorial.js";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TabList, Tab } from "@astryxdesign/core/TabList";
+import { useToast } from "@astryxdesign/core/Toast";
+import { Sheet, Photo, Leaf } from "./ui.jsx";
 import items from "./items.json";
 import itemPhotos from "./item-photos.json";
 import InstagramCardModal from "./InstagramCardModal.jsx";
@@ -10,15 +17,15 @@ import GoldenEraModal from "./GoldenEraModal.jsx";
 const YEARS = Array.from({ length: 77 }, (_, i) => 1950 + i); // 1950~2026
 const CATS = ["음악", "TV·영화", "먹거리", "패션", "놀이·문구", "가전·기술", "사건·생활상", "유행어·풍속"];
 const ERAS = [
-  { to: 1959, name: "전후 잿더미와 희망", color: "#a08060" },
-  { to: 1969, name: "흑백 재건과 근대화", color: "#8a8f99" },
-  { to: 1979, name: "청년 문화와 통기타", color: "#3e4f9a" },
-  { to: 1989, name: "컬러 혁명과 호돌이", color: "#d4a62a" },
-  { to: 1994, name: "아날로그 여명", color: "#c96a2a" },
-  { to: 1999, name: "사이버 펑크", color: "#d02a8a" },
-  { to: 2009, name: "밀레니엄 붉은 함성", color: "#c0c4cc" },
-  { to: 2019, name: "스마트 초연결", color: "#39b6d8" },
-  { to: 2026, name: "네오 숏폼 & 메타", color: "#8a5cf6" },
+  { to: 1959, name: "전후 잿더미와 희망" },
+  { to: 1969, name: "흑백 재건과 근대화" },
+  { to: 1979, name: "청년 문화와 통기타" },
+  { to: 1989, name: "컬러 혁명과 호돌이" },
+  { to: 1994, name: "아날로그 여명" },
+  { to: 1999, name: "삐삐와 PC통신" },
+  { to: 2009, name: "밀레니엄 붉은 함성" },
+  { to: 2019, name: "스마트 초연결" },
+  { to: 2026, name: "숏폼의 시대" },
 ];
 const eraOf = (y) => ERAS.find((e) => y <= e.to);
 const BY_YEAR = items.reduce((m, it) => ((m[it.year] ||= []).push(it), m), {});
@@ -93,13 +100,12 @@ const nearestWithData = (y) =>
 const SHOWCASE_TITLES = [
   "현대 포니, 토리노 모터쇼 공개",
   "삼양라면 출시",
-  "새우깡",
-  "포카칩",
-  "무선호출기 (삐삐)",
   "다마고치",
+  "무선호출기 (삐삐)",
+  "새우깡",
   "싸이월드 미니홈피",
   "아이폰 3GS 국내 출시",
-  "허니버터칩",
+  "포카칩",
 ];
 const SHOWCASE_ITEMS = SHOWCASE_TITLES.map((t) => items.find((i) => i.title === t)).filter(Boolean);
 
@@ -121,7 +127,9 @@ export default function App() {
   const [reduceMotion, setReduceMotion] = useState(readReduce);
   const [hyodo, setHyodo] = useState(readHyodo);
   const [share, setShare] = useState(null);
-  const [toast, setToast] = useState("");
+  const showToast = useToast();
+  const setToast = useCallback((message) => { showToast({ body: <span className="toast">{message}</span>, uniqueID: "app", autoHideDuration: 2600 }); }, [showToast]);
+  const [birth, setBirth] = useState("");
   const [cheerOpen, setCheerOpen] = useState(false);
   const [adminView, setAdminView] = useState(location.hash.startsWith("#/admin"));
   const [goldenEraOpen, setGoldenEraOpen] = useState(false);
@@ -178,27 +186,24 @@ export default function App() {
 
   const handleReportPost = async (p) => {
     try {
-      await fetch("/api/posts", {
+      const response = await fetch("/api/posts", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ action: "report", id: p.id }),
       });
-    } catch {}
-    setToast("신고가 접수되었습니다. 관리자 검토를 통해 신속히 조치하겠습니다.");
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error();
+      setToast("신고가 접수되었습니다.");
+    } catch {
+      setToast("신고를 접수하지 못했습니다. 다시 시도해 주세요.");
+    }
   };
 
   const [detail, setDetail] = useState(null);
-  const detailRef = useRef(null);
   const barRef = useRef(null);
-  const monthBarRef = useRef(null);
-  useEffect(() => {
-    if (detail) {
-      if (!detailRef.current?.open) detailRef.current?.showModal();
-    }
-  }, [detail]);
-
   useEffect(() => {
     try { localStorage.setItem("hyodo", hyodo ? "1" : "0"); } catch {}
+    document.documentElement.classList.toggle("big-type", hyodo); // rem 기준 전체(창 포함)를 키운다
   }, [hyodo]);
 
   // 딥링크 아이템 자동 열기
@@ -226,7 +231,6 @@ export default function App() {
 
   const closeDetail = () => {
     setDetail(null);
-    if (detailRef.current?.open) detailRef.current.close();
     if (year) {
       const base = hashOf(year, month);
       if (location.hash !== base) {
@@ -333,19 +337,13 @@ export default function App() {
   useEffect(() => {
     const bar = barRef.current;
     const center = () => {
-      const selected = bar?.querySelector(".sel");
+      const selected = bar?.querySelector(".sel") || bar?.querySelector('[data-year="1988"]');
       if (selected) bar.scrollTo({ left: selected.offsetLeft - bar.clientWidth / 2 + selected.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
     };
     center();
     addEventListener("resize", center);
     return () => removeEventListener("resize", center);
   }, [year, reduceMotion]);
-
-  useEffect(() => {
-    const bar = monthBarRef.current;
-    const selected = bar?.querySelector('[aria-current="page"]');
-    if (selected) bar.scrollTo({ left: selected.offsetLeft - bar.clientWidth / 2 + selected.offsetWidth / 2, behavior: reduceMotion ? "auto" : "smooth" });
-  }, [year, month, reduceMotion]);
 
   // ←/→ 키로 연도 이동 (입력 중엔 무시)
   useEffect(() => {
@@ -357,12 +355,6 @@ export default function App() {
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [year]);
-
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(""), 1800);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   const onBarWheel = (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) barRef.current.scrollLeft += e.deltaY; };
   const nudge = (dir) => barRef.current.scrollBy({ left: dir * 320, behavior: reduceMotion ? "auto" : "smooth" });
@@ -409,625 +401,379 @@ export default function App() {
     try { await navigator.share(share); setShare(null); } catch { /* 사용자가 취소 */ }
   }
 
-  const birthRef = useRef(null);
   function goBirth(e) {
     e.preventDefault();
-    const y = Number(birthRef.current.value);
+    const y = Number(e.currentTarget.querySelector("input").value);
     if (!YEARS.includes(y)) { setToast("1950~2026 사이 연도를 입력해 주세요."); return; }
     go(y);
   }
+
+  const sharePayload = (it) => ({ title: `${it.title} (${it.year}) · 추억 타임머신`, text: it.summary, url: shareUrl(it) });
+  const community = (it) => ({
+    initialReactions: yearDataCache[it.year]?.reactions?.[`${it.year}_${it.title}`],
+    initialComments: yearDataCache[it.year]?.comments?.[`${it.year}_${it.title}`],
+    onCommunityUpdate: (update) => updateCommunity(it, update),
+    onToast: setToast,
+  });
+  const openFromCard = (it, ph) => (e) => { if (!e.target.closest("button, a, input, textarea, select")) openDetail(it, ph); };
+  const asItem = (p) => ({ ...p, cat: p.category, summary: p.content, sources: [] });
+
+  // 사진 카드와 목차 줄이 같이 쓰는 몸통
+  const itemCard = (it, ph) => {
+    const ok = it.sources.length > 0 && it.confidence !== "low";
+    const payload = sharePayload(it);
+    return (
+      <article className={`card ${ph ? "has-photo" : "no-photo"}`} key={it.title} onClick={openFromCard(it, ph)}>
+        {ph ? (
+          <figure className="card-figure">
+            <Photo src={ph.thumb} alt={ph.title || it.title} year={it.year} />
+            <figcaption>사진: {ph.artist}, {ph.license}, <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
+          </figure>
+        ) : (
+          <span className="card-date" aria-hidden="true"><b>{it.month ?? "?"}</b><span>{it.month ? "월" : "달 모름"}</span></span>
+        )}
+        <div className="card-body">
+          <h3>{it.title}</h3>
+          <div className="meta">
+            <span className="tag">{it.month ? `${it.year}년 ${it.month}월` : `${it.year}년`}</span>
+            <span className="tag">{it.cat}</span>
+            {!ok && <span className="tag warn">출처 확인 중</span>}
+          </div>
+          <p className="card-excerpt">{it.summary}</p>
+          {it.sources.length > 0 && (
+            <div className="src">출처 {it.sources.map((s, k) => <a key={k} href={s.url} target="_blank" rel="noopener">{s.name || "링크"}</a>)}</div>
+          )}
+          <div className="card-actions">
+            <Button className="detail-open" label="자세히 보기" onClick={() => openDetail(it, ph)} />
+            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" isIconOnly icon={ShareIcon} onClick={() => setShare(payload)} />
+            <ShareButtons share={payload} onInstagram={() => setInstaModalItem({ item: it, photo: ph })} onToast={setToast} />
+          </div>
+          <CardCommunity item={it} {...community(it)} />
+        </div>
+      </article>
+    );
+  };
+
+  const storyCard = (p) => {
+    const it = asItem(p);
+    const payload = { title: `${p.title} (${p.year}) · 추억 사연`, text: p.content, url: shareUrl(p) };
+    return (
+      <article className="card story" key={p.id} onClick={openFromCard(it, null)}>
+        <div className="card-body">
+          <h3>{p.title}</h3>
+          <div className="meta">
+            <span className="tag">{p.month ? `${p.year}년 ${p.month}월` : `${p.year}년`}</span>
+            <span className="tag">{p.category}</span>
+            <span className="tag">시민 사연</span>
+          </div>
+          <p className="card-excerpt story-text">{p.content}</p>
+          <div className="src">글쓴이 <b>{p.author || "익명의 시간여행자"}</b>, {new Date(p.at).toLocaleDateString("ko-KR")}</div>
+          <div className="card-actions">
+            <Button className="detail-open" label="자세히 보기" onClick={() => openDetail(it, null)} />
+            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" isIconOnly icon={ShareIcon} onClick={() => setShare(payload)} />
+            <ShareButtons share={payload} onInstagram={() => setInstaModalItem({ item: { year: p.year, month: p.month, cat: p.category, title: p.title, summary: p.content }, photo: null })} onToast={setToast} />
+            <Button className="post-report-btn" variant="ghost" label="신고" aria-label="사연 신고" onClick={() => handleReportPost(p)} />
+            <Button className="post-del-btn" variant="ghost" label="삭제" aria-label="사연 삭제" onClick={() => { setDeletingPostId(deletingPostId === p.id ? null : p.id); setPostDelPassword(""); }} />
+          </div>
+          {deletingPostId === p.id && (
+            <form className="post-del-form del-form" onSubmit={(e) => { e.preventDefault(); handleDeletePost(p.id); }}>
+              <TextInput containerClassName="del-pwd-input" type="password" label="사연 삭제용 비밀번호 4자리" isLabelHidden placeholder="비밀번호 4자리" inputMode="numeric" hasAutoFocus value={postDelPassword} onChange={(v) => setPostDelPassword(v.replace(/[^0-9]/g, "").slice(0, 4))} />
+              <Button type="submit" variant="destructive" label="확인" isDisabled={deletingPostBusy} />
+              <Button label="취소" onClick={() => { setDeletingPostId(null); setPostDelPassword(""); }} />
+            </form>
+          )}
+          <CardCommunity item={{ year: p.year, title: p.title }} {...community(p)} />
+        </div>
+      </article>
+    );
+  };
+
+  const resultList = (list, onPick) => (
+    <ul className="result-list">
+      {list.map((it) => (
+        <li key={it.year + it.title}>
+          <a href={hashOf(it.year, it.month)} onClick={onPick}>
+            <span className="r-year">{it.year}{it.month ? `.${it.month}` : ""}</span>
+            <span className="r-title">{it.title}</span>
+            <span className="r-cat">{it.cat}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  const q = query.trim();
+  const unknownCount = yearItems.filter((i) => !i.month).length + customPosts.filter((p) => !p.month).length;
+  const catBase = month ? yearItems.filter((i) => month === "unknown" ? !i.month : i.month === month) : yearItems;
+  const catPosts = month ? customPosts.filter((p) => month === "unknown" ? !p.month : p.month === month) : customPosts;
 
   return (
     <div className={`app ${reduceMotion ? "rm" : ""} ${hyodo ? "hyodo" : ""}`}>
       <header className="top">
         <a className="brand" href="#/">추억 타임머신</a>
-        <div className="top-r">
-          <button
-            className={`ghost hyodo-toggle-btn ${hyodo ? "active" : ""}`}
-            onClick={() => {
-              setHyodo((v) => !v);
-              setToast(!hyodo ? "큰 글씨로 바꿨습니다." : "보통 글씨로 바꿨습니다.");
-            }}
-            aria-pressed={hyodo}
-            title="시니어 및 큰 글씨 모드"
-          >
-            {hyodo ? "보통 글씨" : "큰 글씨 모드"}
-          </button>
-          <button className="ghost golden-era-btn" onClick={() => setGoldenEraOpen(true)} title="나의 추억 나이 & 황금기 테스트">
-            황금기 테스트
-          </button>
-          <button className="write-post-btn" onClick={() => setWritePostOpen(true)}>사연 남기기</button>
-          <button className="ghost cheer-btn" onClick={() => setCheerOpen(true)}>응원 한마디</button>
-          <input
-            className="search"
-            type="search"
-            placeholder="추억 검색 (예: 라면, 통기타)"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label="추억 검색"
-          />
-          <button className="ghost" onClick={() => setReduceMotion((v) => !v)} aria-pressed={reduceMotion}>
-            {reduceMotion ? "효과 켜기" : "효과 줄이기"}
-          </button>
-        </div>
+        <Button
+          className="hyodo-toggle-btn"
+          label={hyodo ? "보통 글씨" : "큰 글씨"}
+          aria-pressed={hyodo}
+          onClick={() => { setHyodo((v) => !v); setToast(!hyodo ? "큰 글씨로 바꿨습니다." : "보통 글씨로 바꿨습니다."); }}
+        />
+        <TextInput containerClassName="search" type="search" label="추억 검색" isLabelHidden startIcon="search" placeholder="추억 검색 (예: 라면, 통기타)" value={query} onChange={setQuery} />
+        <nav className="tools" aria-label="바로 하기">
+          <Button className="golden-era-btn" variant="ghost" label="황금기 테스트" onClick={() => setGoldenEraOpen(true)} />
+          <Button className="write-post-btn" variant="ghost" label="사연 남기기" onClick={() => setWritePostOpen(true)} />
+          <Button className="cheer-btn" variant="ghost" label="응원하기" onClick={() => setCheerOpen(true)} />
+          <Button className="motion-btn" variant="ghost" label={reduceMotion ? "효과 켜기" : "효과 줄이기"} aria-pressed={reduceMotion} onClick={() => setReduceMotion((v) => !v)} />
+        </nav>
       </header>
 
       <div className="dial">
-        <button className="dial-arrow" onClick={() => nudge(-1)} aria-label="이전 연도들">‹</button>
+        <Button className="dial-arrow" variant="ghost" label="이전 연도들" isIconOnly icon={<span aria-hidden="true">‹</span>} onClick={() => nudge(-1)} />
         <nav className="yearbar" ref={barRef} onWheel={onBarWheel} aria-label="연도 선택">
           {YEARS.map((y) => {
-            const has = itemsOf(y).length > 0;
+            const count = itemsOf(y).length;
             const sel = y === year;
-            const decade = y % 10 === 0;
             return (
-              <a
-                key={y}
-                href={hashOf(y)}
-                className={`yb ${sel ? "sel" : ""} ${has ? "has" : ""} ${decade ? "decade" : ""}`}
-                style={{ "--c": eraOf(y).color }}
-                aria-current={sel ? "page" : undefined}
-                aria-label={`${y}년${has ? ` · 자료 ${itemsOf(y).length}개` : " · 준비 중"}`}
-              >
-                <span className="yb-n">{decade || sel ? y : String(y).slice(2)}</span>
-                <span className="yb-tick" />
+              <a key={y} data-year={y} href={hashOf(y)} className={`yb ${sel ? "sel" : ""} ${count ? "has" : ""}`} aria-current={sel ? "page" : undefined} aria-label={`${y}년, ${count ? `자료 ${count}개` : "준비 중"}`}>
+                {y}
               </a>
             );
           })}
         </nav>
-        <button className="dial-arrow" onClick={() => nudge(1)} aria-label="다음 연도들">›</button>
+        <Button className="dial-arrow" variant="ghost" label="다음 연도들" isIconOnly icon={<span aria-hidden="true">›</span>} onClick={() => nudge(1)} />
       </div>
 
-      {adminView && <AdminCheers onToast={setToast} />}
+      <main>
+        {adminView && <AdminCheers onToast={setToast} />}
 
-      {!adminView && query.trim() && (
-        <section className="results" aria-live="polite">
-          <h2 className="sec-h">“{query.trim()}” 검색 결과 {results.length}건</h2>
-          {results.length === 0 && <div className="empty">맞는 추억이 없습니다. 다른 낱말로 찾아보세요.</div>}
-          <ul className="result-list">
-            {results.map((it) => (
-              <li key={it.year + it.title}>
-                <a href={hashOf(it.year, it.month)} onClick={() => setQuery("")}>
-                  <span className="r-year">{it.year}{it.month ? `.${it.month}` : ""}</span>
-                  <span className="r-title">{it.title}</span>
-                  <span className="r-cat">{it.cat}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        {!adminView && q && (
+          <section className="results" aria-live="polite">
+            <h2 className="sec-h">“{q}” 검색 결과 {results.length}건</h2>
+            {results.length === 0 && <div className="empty">맞는 추억이 없습니다. 다른 낱말로 찾아보세요.</div>}
+            {resultList(results, () => setQuery(""))}
+          </section>
+        )}
 
-      {!adminView && !query.trim() && routeCat && !year && (
-        <section className="results" aria-live="polite">
-          <h2 className="sec-h">{routeCat} 추억 모음 ({items.filter((i) => i.cat === routeCat).length}건)</h2>
-          <ul className="result-list">
-            {routeCatItems.map((it) => (
-              <li key={it.year + it.title}>
-                <a href={hashOf(it.year, it.month)}>
-                  <span className="r-year">{it.year}{it.month ? `.${it.month}` : ""}</span>
-                  <span className="r-title">{it.title}</span>
-                  <span className="r-cat">{it.cat}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+        {!adminView && !q && routeCat && !year && (
+          <section className="results" aria-live="polite">
+            <h2 className="sec-h">{routeCat} 추억 모음 ({items.filter((i) => i.cat === routeCat).length}건)</h2>
+            {resultList(routeCatItems)}
+          </section>
+        )}
 
-      {!adminView && !query.trim() && !routeCat && !year && (
-        <section className="home">
-          <div className="home-hero">
-            <div className="home-copy">
-              <h1 className="lead">1950년부터 2026년까지, 해마다 유행한 노래와 과자와 물건</h1>
-              <p className="note">77개 해에 5,600여 개 항목이 있습니다. 위의 연도 막대에서 한 해를 고르거나, 태어난 해를 넣어 보세요.</p>
-              <form className="birth" onSubmit={goBirth}>
-                <label htmlFor="birth">태어난 해</label>
-                <input id="birth" ref={birthRef} type="number" inputMode="numeric" placeholder="1965" />
-                <button className="primary" type="submit">그해로 가기</button>
-              </form>
-              <div className="quick" aria-label="자주 찾는 해">
+        {!adminView && !q && !routeCat && !year && (
+          <section className="home">
+            <div className="home-hero">
+              <h1 className="lead">그해의 노래, 과자, 물건</h1>
+              <Leaf className="birth-leaf" band="1950년부터 2026년까지">
+                <span className={`leaf-num ${birth ? "" : "ghost-num"}`} aria-hidden="true">{birth || "1965"}</span>
+                <form className="birth" onSubmit={goBirth}>
+                  <TextInput id="birth" size="lg" label="태어난 해" inputMode="numeric" placeholder="예: 1965" value={birth} onChange={(v) => setBirth(v.replace(/\D/g, "").slice(0, 4))} />
+                  <Button type="submit" size="lg" variant="primary" className="primary" label="그해로 가기" />
+                </form>
+              </Leaf>
+              <nav className="quick" aria-label="자주 찾는 해">
                 {[1953, 1965, 1974, 1979, 1988, 1997, 2002, 2010, 2020].filter((y) => itemsOf(y).length).map((y) => (
-                  <a key={y} className="chip" href={hashOf(y)}>{y}<small>{itemsOf(y).length}</small></a>
+                  <a key={y} className="chip" href={hashOf(y)}>{y}</a>
                 ))}
-              </div>
-              <p className="home-golden">
-                출생연도로 내 인생의 황금기 세 해를 짚어 보는 <button type="button" className="text-link" onClick={() => setGoldenEraOpen(true)}>황금기 테스트</button>도 있습니다.
-              </p>
-            </div>
-          </div>
-
-          <div className="home-showcase">
-            <h2 className="home-showcase-title">해마다 한 장씩, 그해의 사진</h2>
-            <div className="home-showcase-grid">
-              {SHOWCASE_ITEMS.map((it) => {
-                const ph = photoOf(it);
-                return (
-                  <a
-                    key={it.year + it.title}
-                    href={`${hashOf(it.year, it.month)}/${encodeURIComponent(it.title)}`}
-                    className="showcase-card"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(it.year, it.month);
-                      openDetail(it, ph);
-                    }}
-                  >
-                    {ph && (
-                      <figure className="item-photo">
-                        <img src={ph.thumb} alt={ph.title || it.title} loading="lazy" />
-                      </figure>
-                    )}
-                    <span className="showcase-year">{it.year} · {it.cat}</span>
-                    <h3 className="polaroid-title">{it.title}</h3>
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {!adminView && !query.trim() && year && (
-        <section className="year-view" key={year}>
-          <div className="year-head">
-            <h2 key={year}>{year}</h2>
-            <p className="era" style={{ "--c": eraOf(year).color }}>{eraOf(year).name}</p>
-          </div>
-
-          {yearItems.length === 0 ? (
-            <div className="empty">
-              {year}년 자료는 준비 중입니다.
-              <a className="primary inline" href={hashOf(nearestWithData(year))}>가까운 {nearestWithData(year)}년 보기</a>
-            </div>
-          ) : (
-            <>
-              <nav className="orbit" style={{ "--c": eraOf(year).color }} aria-label={`${year}년 월 선택`}>
-                <a className={`core ${month ? "" : "on"}`} href={hashOf(year)} aria-label={`${year}년 전체 보기`}>
-                  <span>전체</span>
-                </a>
-                <div className="ring" ref={monthBarRef}>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
-                    const n = monthCount(m);
-                    return (
-                      <div key={m} className="sat" style={{ "--d": m }}>
-                        {n ? (
-                          <a className={`moon has ${m === month ? "on" : ""}`} href={hashOf(year, m)} aria-label={`${m}월 · ${n}개`} aria-current={m === month ? "page" : undefined}>
-                            <span className="moon-label">{m}월</span>
-                            <span className="moon-n">{n}</span>
-                          </a>
-                        ) : (
-                          <span className="moon" aria-hidden="true"><span className="moon-label">{m}월</span></span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
               </nav>
-              <a className={`unknown-month ${month === "unknown" ? "on" : ""}`} href={hashOf(year, "unknown")} aria-current={month === "unknown" ? "page" : undefined}>
-                월 미확인 {yearItems.filter((i) => !i.month).length + customPosts.filter((p) => !p.month).length}개
-              </a>
-              <p className="note center">
-                {photoOnly ? `사진 있는 추억 ${shown.filter((it) => photoOf(it)).length}개` : month ? `${month === "unknown" ? "월 미확인" : `${month}월`} 추억 ${shown.length + shownPosts.length}개` : `${year}년 추억 ${yearItems.length + customPosts.length}개`} · 달을 누르면 그달만 볼 수 있어요
-              </p>
+            </div>
 
-              <div className="cats" role="tablist" aria-label="분류">
-                {["전체", ...CATS].map((c) => {
-                  const base = month ? yearItems.filter((i) => month === "unknown" ? !i.month : i.month === month) : yearItems;
-                  const posts = month ? customPosts.filter((p) => month === "unknown" ? !p.month : p.month === month) : customPosts;
-                  const n = c === "전체" ? base.length + posts.length : base.filter((i) => i.cat === c).length + posts.filter((p) => p.category === c).length;
-                  if (c !== "전체" && !n) return null;
+            <div className="home-showcase">
+              <h2 className="sec-h">사진첩에서 꺼낸 것</h2>
+              <div className="album">
+                {SHOWCASE_ITEMS.map((it, i) => {
+                  const ph = photoOf(it);
+                  if (!ph) return null;
                   return (
-                    <button key={c} role="tab" aria-selected={c === cat} className={c === cat ? "on" : ""} onClick={() => setCat(c)}>
-                      {c} <small>{n}</small>
-                    </button>
+                    <figure key={it.year + it.title} className="snap">
+                      <a className="showcase-card" href={`${hashOf(it.year, it.month)}/${encodeURIComponent(it.title)}`} onClick={(e) => { e.preventDefault(); go(it.year, it.month); openDetail(it, ph); }}>
+                        <Photo src={ph.thumb} alt={ph.title || it.title} year={it.year} eager={i < 4} />
+                        <span className="snap-year">{it.year}년</span>
+                        <span className="snap-title">{it.title}</span>
+                      </a>
+                      <figcaption><a href={ph.page} target="_blank" rel="noopener">사진 {ph.artist}, {ph.license}</a></figcaption>
+                    </figure>
                   );
                 })}
               </div>
+            </div>
+          </section>
+        )}
 
-              <div className="section-head-bar">
-                <button type="button" className="photo-filter" aria-pressed={photoOnly} onClick={() => setPhotoOnly((value) => !value)}>
-                  <span>사진 있는 추억만 보기</span>
-                  <span className="photo-filter-count">{yearItems.filter((it) => photoOf(it)).length}</span>
-                </button>
+        {!adminView && !q && year && (
+          <section className="year-view" key={year}>
+            <div className="year-head">
+              {year > YEARS[0] ? <a className="turn" href={hashOf(year - 1)} aria-label={`${year - 1}년으로`}>{year - 1}년</a> : <span />}
+              <Leaf className="year-leaf" band={eraOf(year).name}><h2>{year}</h2></Leaf>
+              {year < YEARS.at(-1) ? <a className="turn" href={hashOf(year + 1)} aria-label={`${year + 1}년으로`}>{year + 1}년</a> : <span />}
+            </div>
+
+            {editorial[year] && (
+              <article className="editorial">
+                <h3>{editorial[year].title}</h3>
+                {editorial[year].paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                <p><a href={editorial[year].url} target="_blank" rel="noopener noreferrer">출처: {editorial[year].source}</a></p>
+              </article>
+            )}
+            {yearItems.length === 0 ? (
+              <div className="empty">
+                {year}년 자료는 준비 중입니다. <a href={hashOf(nearestWithData(year))}>가까운 {nearestWithData(year)}년 보기</a>
               </div>
+            ) : (
+              <>
+                <nav className="months" aria-label={`${year}년 월 선택`}>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
+                    const n = monthCount(m);
+                    return n ? (
+                      <a key={m} className={`moon has ${m === month ? "on" : ""}`} href={hashOf(year, m)} aria-label={`${m}월, ${n}개`} aria-current={m === month ? "page" : undefined}>
+                        <b>{m}월</b><span>{n}개</span>
+                      </a>
+                    ) : (
+                      <span key={m} className="moon" aria-hidden="true"><b>{m}월</b><span>없음</span></span>
+                    );
+                  })}
+                  <a className={`core ${month ? "" : "on"}`} href={hashOf(year)} aria-current={month ? undefined : "page"} aria-label={`${year}년 전체 보기`}>1년 전체</a>
+                  <a className={`unknown-month ${month === "unknown" ? "on" : ""}`} href={hashOf(year, "unknown")} aria-current={month === "unknown" ? "page" : undefined}>월 미확인 {unknownCount}개</a>
+                </nav>
 
-              {/* [구역 1] 그 시절 대표 사진 갤러리 피드 (Polaroid Photo Gallery) */}
-              {photoItems.length > 0 && (
-                <section className="gallery-section" aria-label={`${year}년 사진 갤러리`}>
-                  <div className="gallery-section-header">
-                    <div className="gallery-badge-title">
-                      <span className="section-badge photo-badge">사진첩</span>
-                      <h3 className="section-title">사진으로 남은 것 <small>({photoItems.length}장)</small></h3>
-                    </div>
-                    
-                  </div>
-                  <div className="grid polaroid-grid" key={`photo-${year}-${month}-${cat}`}>
-                    {photoItems.map((it) => {
-                      const ok = it.sources.length > 0 && it.confidence !== "low";
-                      const ph = photoOf(it);
-                      return (
-                        <article className="card has-photo polaroid-card" key={it.title} onClick={(e) => { if (!e.target.closest("button, a, input, textarea, select")) openDetail(it, ph); }}>
-                          <figure className="item-photo polaroid-frame">
-                            <img src={ph.thumb} alt={ph.title} loading="lazy" />
-                            <figcaption>사진: {ph.artist} · {ph.license} · <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
-                          </figure>
-                          <div className="meta">
-                            <span className="tag date-tag">{it.month ? `${it.year}년 ${it.month}월` : `${it.year}년`}</span>
-                            <span className="tag cat-tag">{it.cat}</span>
-                                                        {!ok && <span className="tag warn">출처 확인 중</span>}
-                          </div>
-                          <h3 className="polaroid-title">{it.title}</h3>
-                          <p className="card-excerpt polaroid-caption">{it.summary}</p>
-                          {it.sources.length > 0 && (
-                            <div className="src">
-                              출처 {it.sources.map((s, k) => <a key={k} href={s.url} target="_blank" rel="noopener">{s.name || "링크"}</a>)}
-                            </div>
-                          )}
-                          <div className="card-actions">
-                            <button className="detail-open" onClick={() => openDetail(it, ph)}>자세히 보기</button>
-                            <button className="share-btn share-icon" aria-label="공유하기" title="공유하기" onClick={() => setShare({ title: `${it.title} (${it.year}) · 추억 타임머신`, text: it.summary, url: shareUrl(it) })}>
-                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-                            </button>
-                            <ShareButtons share={{ title: `${it.title} (${it.year}) · 추억 타임머신`, text: it.summary, url: shareUrl(it) }} onInstagram={() => setInstaModalItem({ item: it, photo: ph })} onToast={setToast} />
-                          </div>
-                          <CardCommunity
-                            item={it}
-                            initialReactions={yearDataCache[it.year]?.reactions?.[`${it.year}_${it.title}`]}
-                            initialComments={yearDataCache[it.year]?.comments?.[`${it.year}_${it.title}`]}
-                            onCommunityUpdate={(update) => updateCommunity(it, update)}
-                            onToast={setToast}
-                          />
-                        </article>
-                      );
+                <div className="filters">
+                  <TabList className="cats" size="lg" overflow="scroll" aria-label="분류" value={cat} onChange={setCat}>
+                    {["전체", ...CATS].map((c) => {
+                      const n = c === "전체" ? catBase.length + catPosts.length : catBase.filter((i) => i.cat === c).length + catPosts.filter((p) => p.category === c).length;
+                      if (c !== "전체" && !n) return null;
+                      return <Tab key={c} value={c} label={c} data-cat={c} endContent={<small>{n}</small>} />;
                     })}
-                  </div>
-                </section>
-              )}
-
-              {/* 월 선택 시 사진이 없는 경우: 해당 연도 다른 달의 사진을 추천 안내 */}
-              {month && photoItems.length === 0 && (
-                <div className="month-photo-fallback">
-                  <div className="fallback-banner">
-                    <span className="fallback-icon"></span>
-                    <div>
-                      <strong>{month === "unknown" ? "월 미확인" : `${month}월`}에는 등록된 사진이 아직 없지만,</strong>
-                      <p>{year}년 다른 달의 사진을 먼저 보여 드립니다.</p>
-                    </div>
-                  </div>
-                  <div className="recommend-cards-row">
-                    {yearItems.filter((it) => photoOf(it)).slice(0, 3).map((it) => {
-                      const ph = photoOf(it);
-                      return (
-                        <div key={`rec-${it.title}`} className="recommend-card" onClick={() => openDetail(it, ph)}>
-                          <img src={ph.thumb} alt={ph.title} loading="lazy" />
-                          <div className="recommend-card-info">
-                            <span className="tag">{it.month ? `${it.month}월` : `${it.year}년`}</span>
-                            <h4>{it.title}</h4>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
+                  </TabList>
                 </div>
-              )}
 
-              {/* [구역 2] 이용자가 직접 남긴 추억 사연 (싸이월드 다이어리 감성) */}
-              {!photoOnly && shownPosts.length > 0 && (
-                <section className="stories-section" aria-label="이용자 추억 사연">
-                  <div className="gallery-section-header">
-                    <div className="gallery-badge-title">
-                      <span className="section-badge yellow">사연 모음</span>
-                      <h3 className="section-title">그 시절 우리들의 사연 <small>({shownPosts.length}편)</small></h3>
+                <div className="count-row">
+                  <p className="note">
+                    {photoOnly ? `사진 있는 추억 ${shown.filter((it) => photoOf(it)).length}개` : month ? `${month === "unknown" ? "월 미확인" : `${month}월`} 추억 ${shown.length + shownPosts.length}개` : `${year}년 추억 ${yearItems.length + customPosts.length}개`}
+                  </p>
+                  <Button className="photo-filter" label={`사진만 보기 (${yearItems.filter((it) => photoOf(it)).length})`} aria-pressed={photoOnly} variant={photoOnly ? "primary" : "secondary"} onClick={() => setPhotoOnly((value) => !value)} />
+                </div>
+
+                {photoItems.length > 0 && (
+                  <section className="block" aria-label={`${year}년 사진 갤러리`}>
+                    <h3 className="block-h">사진첩 <small>{photoItems.length}장</small></h3>
+                    <div className="photo-grid">{photoItems.map((it) => itemCard(it, photoOf(it)))}</div>
+                  </section>
+                )}
+
+                {month && photoItems.length === 0 && yearItems.some((it) => photoOf(it)) && (
+                  <section className="block" aria-label={`${year}년 다른 달 사진`}>
+                    <h3 className="block-h">{year}년 다른 달의 사진</h3>
+                    <p className="note">{month === "unknown" ? "월 미확인" : `${month}월`}에는 등록된 사진이 아직 없습니다.</p>
+                    <div className="album small">
+                      {yearItems.filter((it) => photoOf(it)).slice(0, 3).map((it) => (
+                        <button type="button" key={it.title} className="showcase-card" onClick={() => openDetail(it, photoOf(it))}>
+                          <Photo src={photoOf(it).thumb} alt={photoOf(it).title || it.title} year={it.year} />
+                          <span className="snap-year">{it.month ? `${it.month}월` : `${it.year}년`}</span>
+                          <span className="snap-title">{it.title}</span>
+                        </button>
+                      ))}
                     </div>
-                    <button className="ghost write-post-inline-btn" onClick={() => setWritePostOpen(true)}>
-                      나도 사연 남기기
-                    </button>
-                  </div>
-                  <div className="grid stories-grid" key={`stories-${year}-${month}-${cat}`}>
-                    {shownPosts.map((p) => (
-                      <article className="card user-post-card diary-card" key={p.id} onClick={(e) => { if (!e.target.closest("button, a, input, textarea, select")) openDetail({ ...p, cat: p.category, summary: p.content, sources: [] }, null); }}>
-                        <div className="diary-pin" aria-hidden="true"></div>
-                        <div className="meta">
-                          <span className="tag date-tag">{p.month ? `${p.year}년 ${p.month}월` : `${p.year}년`}</span>
-                          <span className="tag cat-tag">{p.category}</span>
-                          <span className="tag story-tag">시민 사연</span>
-                        </div>
-                        <h3>{p.title}</h3>
-                        <p className="card-excerpt diary-excerpt" style={{ whiteSpace: "pre-wrap" }}>{p.content}</p>
-                        <div className="src" style={{ marginTop: "6px" }}>
-                          글쓴이: <b>{p.author || "익명의 시간여행자"}</b> · {new Date(p.at).toLocaleDateString("ko-KR")}
-                        </div>
-                        <div className="card-actions">
-                          <button className="detail-open" onClick={() => openDetail({ ...p, cat: p.category, summary: p.content, sources: [] }, null)}>자세히 보기</button>
-                          <button
-                            className="share-btn share-icon" aria-label="공유하기" title="공유하기"
-                            onClick={() => setShare({ title: `${p.title} (${p.year}) · 추억 사연`, text: p.content, url: shareUrl(p) })}
-                          >
-                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-                          </button>
-                          <ShareButtons share={{ title: `${p.title} (${p.year}) · 추억 사연`, text: p.content, url: shareUrl(p) }} onInstagram={() => setInstaModalItem({ item: { year: p.year, month: p.month, cat: p.category, title: p.title, summary: p.content }, photo: null })} onToast={setToast} />
-                          <button
-                            type="button"
-                            className="post-report-btn"
-                            aria-label="사연 신고"
-                            title="부적절한 사연 신고"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleReportPost(p);
-                            }}
-                          >
-                            신고
-                          </button>
-                          <button
-                            type="button"
-                            className="post-del-btn"
-                            aria-label="사연 삭제"
-                            title="사연 삭제"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (deletingPostId === p.id) {
-                                setDeletingPostId(null);
-                                setPostDelPassword("");
-                              } else {
-                                setDeletingPostId(p.id);
-                                setPostDelPassword("");
-                              }
-                            }}
-                          >
-                            삭제
-                          </button>
-                        </div>
-                        {deletingPostId === p.id && (
-                          <form
-                            className="post-del-form"
-                            onClick={(e) => e.stopPropagation()}
-                            onSubmit={(e) => {
-                              e.preventDefault();
-                              handleDeletePost(p.id);
-                            }}
-                          >
-                            <input
-                              type="password"
-                              className="del-pwd-input"
-                              placeholder="비밀번호 4자리"
-                              maxLength={4}
-                              autoFocus
-                              value={postDelPassword}
-                              onChange={(e) => setPostDelPassword(e.target.value.replace(/[^0-9]/g, ""))}
-                              aria-label="사연 삭제용 비밀번호 4자리"
-                            />
-                            <button
-                              type="submit"
-                              className="del-confirm-btn"
-                              disabled={deletingPostBusy}
-                            >
-                              확인
-                            </button>
-                            <button
-                              type="button"
-                              className="del-cancel-btn"
-                              onClick={() => {
-                                setDeletingPostId(null);
-                                setPostDelPassword("");
-                              }}
-                            >
-                              취소
-                            </button>
-                          </form>
-                        )}
-                        <CardCommunity
-                          item={{ year: p.year, title: p.title }}
-                          initialReactions={yearDataCache[p.year]?.reactions?.[`${p.year}_${p.title}`]}
-                          initialComments={yearDataCache[p.year]?.comments?.[`${p.year}_${p.title}`]}
-                          onCommunityUpdate={(update) => updateCommunity(p, update)}
-                          onToast={setToast}
-                        />
-                      </article>
+                  </section>
+                )}
+
+                {!photoOnly && shownPosts.length > 0 && (
+                  <section className="block" aria-label="이용자 추억 사연">
+                    <div className="block-top">
+                      <h3 className="block-h">우리들의 사연 <small>{shownPosts.length}편</small></h3>
+                      <Button className="write-post-inline-btn" label="나도 사연 남기기" onClick={() => setWritePostOpen(true)} />
+                    </div>
+                    <div className="toc">{shownPosts.map(storyCard)}</div>
+                  </section>
+                )}
+
+                {!photoOnly && textItems.length > 0 && (
+                  <section className="block" aria-label="그 시절 한 줄 아카이브">
+                    <h3 className="block-h">그해 목차 <small>{textItems.length}건</small></h3>
+                    <div className="toc">{textItems.map((it) => itemCard(it, null))}</div>
+                  </section>
+                )}
+
+                {(photoOnly ? photoItems.length === 0 : shown.length === 0 && shownPosts.length === 0) && (
+                  <div className="empty">{photoOnly ? "이 조건에 맞는 사진이 아직 없습니다." : "이 분류에는 자료가 없습니다."}</div>
+                )}
+
+                <section className="block" aria-label={`${year}년 그 시절 한 줄 뉴스와 유행어`}>
+                  <h3 className="block-h">{year}년에 많이 하던 말과 소식</h3>
+                  <div className="words">
+                    {yearItems.filter((it) => it.cat === "유행어·풍속" || it.cat === "사건·생활상" || !photoOf(it)).slice(0, 24).map((it) => (
+                      <button key={it.title} type="button" className="word" onClick={() => openDetail(it, photoOf(it))}>{it.title}</button>
                     ))}
                   </div>
                 </section>
-              )}
 
-              {/* [구역 3] 그 시절 한 줄 뉴스 & 타임라인 아카이브 (Compact Archive) */}
-              {!photoOnly && textItems.length > 0 && (
-                <section className="archive-section" aria-label="그 시절 한 줄 아카이브">
-                  <div className="gallery-section-header">
-                    <div className="gallery-badge-title">
-                      <span className="section-badge blue">그해 기록</span>
-                      <h3 className="section-title">그 시절 한 줄 뉴스 & 타임라인 <small>({textItems.length}건)</small></h3>
-                    </div>
-                    <span className="gallery-sub">사진은 없지만 생생히 기록된 그 시절의 사건·노래·문화 이야기입니다.</span>
-                  </div>
-                  <div className="grid archive-grid" key={`archive-${year}-${month}-${cat}`}>
-                    {textItems.map((it) => {
-                      const ok = it.sources.length > 0 && it.confidence !== "low";
-                      return (
-                        <article className="card no-photo archive-ticket-card" data-cat={it.cat} key={it.title} onClick={(e) => { if (!e.target.closest("button, a, input, textarea, select")) openDetail(it, null); }}>
-                          <div className="meta">
-                            <span className="tag date-tag">{it.month ? `${it.year}년 ${it.month}월` : `${it.year}년`}</span>
-                            <span className="tag cat-tag">{it.cat}</span>
-                            {!ok && <span className="tag warn">출처 확인 중</span>}
-                          </div>
-                          <h3>{it.title}</h3>
-                          <p className="card-excerpt">{it.summary}</p>
-                          {it.sources.length > 0 && (
-                            <div className="src">
-                              출처 {it.sources.map((s, k) => <a key={k} href={s.url} target="_blank" rel="noopener">{s.name || "링크"}</a>)}
-                            </div>
-                          )}
-                          <div className="card-actions">
-                            <button className="detail-open" onClick={() => openDetail(it, null)}>자세히 보기</button>
-                            <button className="share-btn share-icon" aria-label="공유하기" title="공유하기" onClick={() => setShare({ title: `${it.title} (${it.year}) · 추억 타임머신`, text: it.summary, url: shareUrl(it) })}>
-                              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-                            </button>
-                            <ShareButtons share={{ title: `${it.title} (${it.year}) · 추억 타임머신`, text: it.summary, url: shareUrl(it) }} onInstagram={() => setInstaModalItem({ item: it, photo: null })} onToast={setToast} />
-                          </div>
-                          <CardCommunity
-                            item={it}
-                            initialReactions={yearDataCache[it.year]?.reactions?.[`${it.year}_${it.title}`]}
-                            initialComments={yearDataCache[it.year]?.comments?.[`${it.year}_${it.title}`]}
-                            onCommunityUpdate={(update) => updateCommunity(it, update)}
-                            onToast={setToast}
-                          />
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-
-              {/* 빈 상태 메시지 */}
-              {(photoOnly ? photoItems.length === 0 : shown.length === 0 && shownPosts.length === 0) && (
-                <div className="empty">
-                  {photoOnly ? "이 조건에 맞는 사진이 아직 없어요." : "이 분류에는 자료가 없습니다."}
-                </div>
-              )}
-
-              {/* 하단 그 시절 한 줄 헤드라인 & 유행어 전광판 티커 바 */}
-              {yearItems.length > 0 && (
-                <section className="retro-ticker-section" aria-label={`${year}년 그 시절 한 줄 뉴스 & 유행어`}>
-                  <div className="retro-ticker-head">
-                    <span>{year}년 그 시절 한 줄 헤드라인 & 유행어</span>
-                    <small>클릭하면 자세히 볼 수 있어요</small>
-                  </div>
-                  <div className="retro-ticker-scroll">
-                    {yearItems
-                      .filter((it) => it.cat === "유행어·풍속" || it.cat === "사건·생활상" || !photoOf(it))
-                      .slice(0, 24)
-                      .map((it) => (
-                        <button
-                          key={`ticker-${it.title}`}
-                          type="button"
-                          className="ticker-btn"
-                          onClick={() => openDetail(it, photoOf(it))}
-                        >
-                          <span className="ticker-badge">{it.cat}</span>
-                          <span>{it.title}</span>
-                        </button>
+                {month && month !== "unknown" && shown.length < 5 && (
+                  <section className="block" aria-label={`${year}년 연중 대표 추억`}>
+                    <h3 className="block-h">{year}년의 다른 추억</h3>
+                    <div className="words">
+                      {yearItems.filter((it) => !it.month || it.month !== month).slice(0, 4).map((it) => (
+                        <button key={it.title} type="button" className="word" onClick={() => openDetail(it, photoOf(it))}>{it.title}</button>
                       ))}
-                  </div>
-                </section>
-              )}
-
-              {/* 특정 월 선택 시 연계되는 해당 연도 대표 추억 스마트 연계 섹션 */}
-              {month && month !== "unknown" && shown.length < 5 && (
-                <section className="month-fallback-section" aria-label={`${year}년 연중 대표 추억`}>
-                  <h3 className="fallback-title">{year}년 대표 추억도 함께 둘러보세요</h3>
-                  <div className="fallback-grid">
-                    {yearItems.filter((it) => !it.month || it.month !== month).slice(0, 4).map((it) => {
-                      const ph = photoOf(it);
-                      return (
-                        <div
-                          key={`fb-${it.title}`}
-                          className="fallback-card"
-                          onClick={() => openDetail(it, ph)}
-                        >
-                          <div className="meta">
-                            <span className="tag">{it.cat}</span>
-                            {ph && <span className="tag ok">사진 있음</span>}
-                          </div>
-                          <h4 style={{ margin: "4px 0 2px", fontSize: "1rem" }}>{it.title}</h4>
-                          <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--ink-3)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{it.summary}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </section>
-              )}
-            </>
-          )}
-        </section>
-      )}
+                    </div>
+                  </section>
+                )}
+              </>
+            )}
+          </section>
+        )}
+      </main>
 
       {detail && (
-        <dialog className="detail-dialog" ref={detailRef} aria-labelledby="detail-title" onClose={closeDetail}>
-          
-          <button className="detail-close" onClick={closeDetail} aria-label="상세 닫기">✕</button>
+        <Sheet className="detail-dialog" label={detail.item.title} width={560} onClose={closeDetail}>
+          <Button className="close-x" variant="ghost" label="상세 닫기" isIconOnly icon={<span aria-hidden="true">✕</span>} onClick={closeDetail} />
           {detail.photo && (
             <figure className="detail-photo">
-              <img src={detail.photo.thumb} alt={detail.photo.title || detail.item.title} />
-              <figcaption>사진: {detail.photo.artist} · {detail.photo.license} · <a href={detail.photo.page} target="_blank" rel="noopener">원본 사료</a></figcaption>
+              <Photo src={detail.photo.thumb} alt={detail.photo.title || detail.item.title} year={detail.item.year} eager />
+              <figcaption>사진: {detail.photo.artist}, {detail.photo.license}, <a href={detail.photo.page} target="_blank" rel="noopener">원본 사료</a></figcaption>
             </figure>
           )}
-          <div className="detail-header-tags">
-            <span className="tag date-tag">{detail.item.year}년 {detail.item.month ? `${detail.item.month}월` : "· 월 미확인"}</span>
-            <span className="tag cat-tag">{detail.item.cat}</span>
-            {detail.photo && <span className="tag photo-tag">사진 수록</span>}
-            {detail.item.sources?.length > 0 && <span className="tag ok">공식 출처 인증</span>}
-          </div>
           <h2 id="detail-title">{detail.item.title}</h2>
+          <div className="meta">
+            <span className="tag">{detail.item.year}년 {detail.item.month ? `${detail.item.month}월` : "(월 미확인)"}</span>
+            <span className="tag">{detail.item.cat}</span>
+          </div>
           <p className="detail-summary">{detail.item.summary}</p>
           {detail.item.sources?.length > 0 && (
-            <div className="detail-sources">
-              <span className="src-label">공식 사료 출처:</span>
-              <div className="src-links">
-                {detail.item.sources.map((s, k) => (
-                  <a key={k} href={s.url} target="_blank" rel="noopener" className="src-pill">
-                    {s.name || "출처 문서"}
-                  </a>
-                ))}
-              </div>
-            </div>
+            <div className="src">출처 {detail.item.sources.map((s, k) => <a key={k} href={s.url} target="_blank" rel="noopener">{s.name || "출처 문서"}</a>)}</div>
           )}
-          <div className="detail-modal-actions">
-            <button
-              className="primary modal-share-btn"
+          <div className="stack">
+            <Button
+              variant="primary" size="lg" className="primary modal-share-btn" label="단톡방에 보내기"
               onClick={() => {
-                closeDetail(); // <dialog>는 최상위 층이라 열어 둔 채면 공유 시트가 뒤에 깔린다
-                setShare({
-                  title: `${detail.item.title} (${detail.item.year}) · 추억 타임머신`,
-                  text: detail.item.summary,
-                  url: shareUrl(detail.item),
-                  item: detail.item,
-                  photo: detail.photo,
-                });
+                closeDetail(); // 상세를 먼저 닫아 공유 창 하나만 남긴다
+                setShare({ ...sharePayload(detail.item), item: detail.item, photo: detail.photo });
               }}
-            >
-              단톡방에 추억 소환하기
-            </button>
-            <button
-              className="ghost modal-insta-btn"
-              onClick={() => {
-                closeDetail();
-                setInstaModalItem({ item: detail.item, photo: detail.photo });
-              }}
-            >
-              인스타 카드뉴스 만들기
-            </button>
+            />
+            <Button size="lg" className="modal-insta-btn" label="인스타 카드 만들기" onClick={() => { closeDetail(); setInstaModalItem({ item: detail.item, photo: detail.photo }); }} />
           </div>
-        </dialog>
+        </Sheet>
       )}
+
       {share && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label="공유" onClick={(e) => e.target === e.currentTarget && setShare(null)}
-          onKeyDown={(e) => e.key === "Escape" && setShare(null)}>
-          <div className="box">
-            <b>{share.title}</b>
-            <p className="note" style={{ margin: "4px 0 12px", fontSize: "0.875rem" }}>야 너 이거 기억나? ㅋㅋㅋ 단톡방에 보내 보세요.</p>
-            {typeof navigator.share === "function" && <button onClick={nativeShare} autoFocus>기기 공유 (카톡·인스타 등)</button>}
-            <button onClick={() => copy(share.url, "링크를 복사했어요")}>링크 복사</button>
-            <button onClick={() => copy(`야 너 이거 기억나? ㅋㅋㅋ ${share.title}\n\n${share.text}\n\n지금 바로 보기:\n${share.url}`, "공유 글을 복사했어요. 인스타·블로그에 붙여 넣으세요")}>공유 글 복사</button>
-            <button onClick={() => setShare(null)}>닫기</button>
+        <Sheet label="공유" className="share-sheet" width={400} onClose={() => setShare(null)}>
+          <h2>{share.title}</h2>
+          <p className="note">야 너 이거 기억나? ㅋㅋㅋ 단톡방에 보내 보세요.</p>
+          <div className="stack">
+            {typeof navigator.share === "function" && <Button size="lg" variant="primary" label="기기 공유 (카톡·인스타 등)" onClick={nativeShare} data-autofocus="" />}
+            <Button size="lg" label="링크 복사" onClick={() => copy(share.url, "링크를 복사했어요")} />
+            <Button size="lg" label="공유 글 복사" onClick={() => copy(`야 너 이거 기억나? ㅋㅋㅋ ${share.title}\n\n${share.text}\n\n지금 바로 보기:\n${share.url}`, "공유 글을 복사했어요. 인스타·블로그에 붙여 넣으세요")} />
+            <Button size="lg" variant="ghost" label="닫기" onClick={() => setShare(null)} />
           </div>
-        </div>
+        </Sheet>
       )}
 
       {cheerOpen && <CheerSheet onClose={() => setCheerOpen(false)} onToast={setToast} />}
 
       {instaModalItem && (
-        <InstagramCardModal
-          item={instaModalItem.item}
-          photo={instaModalItem.photo}
-          onClose={() => setInstaModalItem(null)}
-          onToast={setToast}
-        />
+        <InstagramCardModal item={instaModalItem.item} photo={instaModalItem.photo} onClose={() => setInstaModalItem(null)} onToast={setToast} />
       )}
 
       {goldenEraOpen && (
-        <GoldenEraModal
-          onClose={() => setGoldenEraOpen(false)}
-          onToast={setToast}
-          onSelectYear={(y) => go(y)}
-        />
+        <GoldenEraModal onClose={() => setGoldenEraOpen(false)} onToast={setToast} onSelectYear={(y) => go(y)} />
       )}
 
       {writePostOpen && (
@@ -1042,14 +788,16 @@ export default function App() {
         />
       )}
 
-      {toast && <div className="toast" role="status">{toast}</div>}
-
       <footer className="foot">
-        자료는 위키백과·공공기관 등 공개 출처를 요약했습니다. 사진은 공개 라이선스 사진만 쓰고 작가·라이선스를 표시합니다.
+        자료는 위키백과·공공기관 등 공개 출처를 요약했습니다. 사진의 출처와 라이선스를 표시합니다. <a href="/privacy.html">개인정보처리방침</a>
       </footer>
     </div>
   );
 }
+
+const ShareIcon = (
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 16V3m-5 5 5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+);
 
 // 응원 한마디 작성 창: 누구나 쓸 수 있고, 읽기는 관리자만
 function CheerSheet({ onClose, onToast }) {
@@ -1072,18 +820,15 @@ function CheerSheet({ onClose, onToast }) {
     }
   }
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="개발자에게 응원 한마디" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <form className="box cheer-form" onSubmit={submit}>
-        <b>개발자에게 응원 한마디</b>
+    <Sheet label="개발자에게 응원 한마디" onClose={onClose}>
+      <form className="cheer-form stack" onSubmit={submit}>
+        <h2>개발자에게 응원 한마디</h2>
         <p className="note">익명으로 남긴 글은 관리자만 볼 수 있어요.</p>
-        <textarea value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={5} placeholder="예: 1974년 보다가 울컥했어요. 고마워요!" aria-label="응원 내용" autoFocus />
-        <div className="cheer-row">
-          <small>{message.length}/500</small>
-        </div>
-        <button className="primary" type="submit" disabled={sending}>{sending ? "보내는 중…" : "보내기"}</button>
-        <button type="button" onClick={onClose}>닫기</button>
+        <TextArea label="응원 내용" isLabelHidden value={message} onChange={setMessage} maxLength={500} rows={5} placeholder="예: 1974년 보다가 울컥했어요. 고마워요" hasAutoFocus />
+        <Button type="submit" size="lg" variant="primary" className="primary" label={sending ? "보내는 중…" : "보내기"} isDisabled={sending} />
+        <Button size="lg" variant="ghost" label="닫기" onClick={onClose} />
       </form>
-    </div>
+    </Sheet>
   );
 }
 
@@ -1128,23 +873,23 @@ function AdminCheers({ onToast }) {
       <h2 className="sec-h">응원 한마디 (관리자)</h2>
       {!rows ? (
         <form className="birth" onSubmit={(e) => { e.preventDefault(); load(); }}>
-          <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="관리자 비밀번호" aria-label="관리자 비밀번호" autoComplete="current-password" style={{ width: 260 }} />
-          <button className="primary" type="submit" disabled={loading || !key}>{loading ? "불러오는 중…" : "열기"}</button>
+          <TextInput type="password" label="관리자 비밀번호" value={key} onChange={setKey} autoComplete="current-password" />
+          <Button type="submit" variant="primary" label={loading ? "불러오는 중…" : "열기"} isDisabled={loading || !key} />
         </form>
       ) : (
         <>
-          <p className="note">불러온 {rows.length}개 · <button className="link" onClick={() => load()}>새로고침</button></p>
+          <p className="note">불러온 {rows.length}개 <Button variant="ghost" label="새로고침" onClick={() => load()} /></p>
           {rows.length === 0 && <div className="empty">아직 응원 글이 없습니다.</div>}
           <ul className="result-list">
             {rows.map((r) => (
               <li key={r.id} className="cheer-item">
                 <div><b>익명</b> <span className="r-cat">{new Date(r.at).toLocaleString("ko-KR")}</span></div>
                 <p>{r.message}</p>
-                <button className="link" onClick={() => remove(r.id)}>삭제</button>
+                <Button variant="ghost" label="삭제" onClick={() => remove(r.id)} />
               </li>
             ))}
           </ul>
-          {hasMore && <button className="ghost" type="button" disabled={loading} onClick={() => load(true)}>{loading ? "불러오는 중…" : "더 보기"}</button>}
+          {hasMore && <Button label={loading ? "불러오는 중…" : "더 보기"} isDisabled={loading} onClick={() => load(true)} />}
         </>
       )}
     </section>

@@ -195,6 +195,24 @@
   },
   {
     "year": 1970,
+    "month": 6,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "맥스웰하우스 인스턴트 커피",
+    "summary": "동서식품이 미국 제너럴 푸즈와 제휴해 맥스웰 하우스 인스턴트 커피를 국내에서 생산·판매하기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%84%9C%EC%8B%9D%ED%92%88",
+        "name": "위키백과: 동서식품",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1970,
     "month": 7,
     "date_precision": "month",
     "category": "가전·기술·교통",
@@ -383,6 +401,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1970,
+    "month": 10,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "쇠고기면",
+    "summary": "쇠고기면은 삼양식품에서 생산하는 라면이다. 1970년 10월 30일부터 판매 중이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%87%A0%EA%B3%A0%EA%B8%B0%EB%A9%B4",
+        "name": "위키백과: 쇠고기면",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -2544,6 +2580,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1970,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "뱅뱅 청바지",
+    "summary": "동대문 평화시장의 제일피복이 상호를 뱅뱅으로 바꾸고 청바지를 만들어 팔기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B1%85%EB%B1%85_(%EA%B8%B0%EC%97%85)",
+        "name": "위키백과: 뱅뱅 (기업)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1971,
     "month": 1,
     "date_precision": "month",
@@ -2875,6 +2929,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1971,
+    "month": 11,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 타이탄",
+    "summary": "기아 타이탄(Kia Titan)은 기아자동차가 1971년 11월부터 소하리 공장에서 최초로 만들었던 4륜 트럭이다. 출시 당시 차명은 E2000이었으며, 마쓰다의 마쓰다 타이탄 제 1세대 모델을 라이선스 생산했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%ED%83%80%EC%9D%B4%ED%83%84",
+        "name": "위키백과: 기아 타이탄",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -5110,6 +5182,42 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1971,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "오란씨",
+    "summary": "오란씨는 동아오츠카에서 생산·판매하고 있는 과일향 청량음료이다. 1971년 출시했으며, 과즙을 1% 함유하고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%98%A4%EB%9E%80%EC%94%A8",
+        "name": "위키백과: 오란씨",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1971,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "원비디",
+    "summary": "원비디(元肥·D, Wonbi·D)는 대한민국의 일양약품이 생산·판매한 인삼 드링크 및 자양강장제이다. 인삼, 구기자를 첨가하여 내세운 제품으로, 1971년에 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9B%90%EB%B9%84%EB%94%94",
+        "name": "위키백과: 원비디",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7551,6 +7659,42 @@
     "wiki_checked": true
   },
   {
+    "year": 1972,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "이브껌",
+    "summary": "《이브껌》은 롯데웰푸드에서 1972년경부터 생산하는 장미향의 무설탕 껌 제품이다. 총 용량은 17g이며, 출시 당시의 가격은 50원이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B8%8C%EA%BB%8C",
+        "name": "위키백과: 이브껌",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "medium",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1972,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "새소년 클로버문고",
+    "summary": "《새소년 클로버문고》는 대한민국의 만화 단행본 전집이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%EC%86%8C%EB%85%84_%ED%81%B4%EB%A1%9C%EB%B2%84%EB%AC%B8%EA%B3%A0",
+        "name": "위키백과: 새소년 클로버문고",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1973,
     "month": 1,
     "date_precision": "month",
@@ -7582,6 +7726,24 @@
       }
     ],
     "confidence": "medium",
+    "wiki_checked": true
+  },
+  {
+    "year": 1973,
+    "month": 1,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "새한 레코드",
+    "summary": "새한 레코드(Saehan Rekord)는 GM코리아(한국GM의 전신)가 1973년 1월에 출시한 고급 세단이다. 1972년 9월 19일에 웨스트 조선호텔에서 쉐보레 1700과 함께 국내 최초의 신차 발표회를 가졌고, 레코드는 엔진과 바디 등 주요 부품을 오펠에서 모두 수입해 만들었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%ED%95%9C_%EB%A0%88%EC%BD%94%EB%93%9C",
+        "name": "위키백과: 새한 레코드",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7658,6 +7820,24 @@
       }
     ],
     "confidence": "medium",
+    "wiki_checked": true
+  },
+  {
+    "year": 1973,
+    "month": 3,
+    "date_precision": "month",
+    "category": "패션",
+    "title": "랜드로바 캐주얼 구두",
+    "summary": "금강제화 계열 대양이 캐주얼 신발 브랜드 랜드로바를 선보였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%9E%9C%EB%93%9C%EB%A1%9C%EB%B0%94",
+        "name": "위키백과: 랜드로바",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -7811,6 +7991,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1973,
+    "month": 8,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "기아 브리사",
+    "summary": "기아 브리사(Kia Brisa)는 기아산업(현 기아)이 그 동안의 노하우 축적을 통해 갖고 있던 자동차 기술로 만들어진 기아산업(현 기아) 최초의 후륜구동 승용차이자, 소하리 공장의 첫 양산 차종이다. 차명인 브리사(Brisa)는 스페인어로 '미풍', '산들바람' 또는 '무역풍'을 뜻하며, S-1000은 소하리 공장과…",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%95%84_%EB%B8%8C%EB%A6%AC%EC%82%AC",
+        "name": "위키백과: 기아 브리사",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -10084,6 +10282,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1974,
+    "month": 1,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "투게더 아이스크림",
+    "summary": "대일유업(현 빙그레)이 가정용 아이스크림 '투게더'를 출시했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B9%99%EA%B7%B8%EB%A0%88",
+        "name": "위키백과: 빙그레",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -12681,6 +12897,24 @@
     "wiki_checked": true
   },
   {
+    "year": 1974,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "누가바",
+    "summary": "누가바는 1974년부터 빙그레에서 생산하기 시작한 아이스크림이다. 초창기에는 '누가쵸코바'라는 이름으로 생산하였지만, 현재는 누가바라는 이름으로 생산되고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%88%84%EA%B0%80%EB%B0%94",
+        "name": "위키백과: 누가바",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1975,
     "month": 1,
     "date_precision": "month",
@@ -15064,6 +15298,60 @@
     "wiki_checked": true
   },
   {
+    "year": 1975,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "써니텐",
+    "summary": "써니텐은 1975년 출시된 상품으로 해태htb에서 생산/판매하고 있는 과일향 청량 음료다. 현재 LG생활건강이 인수했으며, 현재 한국 코카-콜라가 상표권을 인수하면서 생산했지만 중단이 되면서 다시 해태htb에서 생산이 되고 있다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8D%A8%EB%8B%88%ED%85%90",
+        "name": "위키백과: 써니텐",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1975,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "가나 초콜릿",
+    "summary": "롯데제과의 가나 초콜릿이 국내에 출시됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EA%B0%80%EB%82%98_%EC%B4%88%EC%BD%9C%EB%A6%BF",
+        "name": "위키백과: 가나 초콜릿",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1975,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "고우영 만화 '일지매' 연재",
+    "summary": "《일지매》는 만화가 고우영이 스포츠신문 일간스포츠에서 1975년부터 1977년까지 연재했고, 이후 단행본으로 출간된 창작 사극 만화이다. 조선 후기의 의적 일지매를 소재로, 병자호란 직전의 조선을 무대로 펼치는 일지매의 의적 활동을 그려내었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EC%A7%80%EB%A7%A4_(%EB%A7%8C%ED%99%94)",
+        "name": "위키백과: 일지매 (만화)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1976,
     "month": 1,
     "date_precision": "month",
@@ -15161,6 +15449,24 @@
     ],
     "confidence": "high",
     "collected_by": "curated-culture",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": 3,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "인디안밥",
+    "summary": "인디안밥은 농심에서 생산하는 과자로 1976년 3월에 출시되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EB%94%94%EC%95%88%EB%B0%A5",
+        "name": "위키백과: 인디안밥",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15267,6 +15573,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "새한 카미나",
+    "summary": "1976년 4월 지엠코리아에서 시보레 1700의 후속작으로 카미나가 시판된다. 카미나는 시보레1700의 1.5L 1,492cc 다운사이징 엔진을 얹은 모델이다 카미나는 시보레1700의 엔진의 실린더내경을 5.5mm 줄이고 배기량을 206cc를 줄인 1,492cc의 배기량으로 최고출력 66마력 11.2kgm의 성능을 냈다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%ED%95%9C_%EC%B9%B4%EB%AF%B8%EB%82%98",
+        "name": "위키백과: 새한 카미나",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -15520,6 +15844,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": 12,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "동서식품 커피믹스",
+    "summary": "동서식품이 커피·크리머·설탕을 한 봉에 담은 커피믹스를 개발했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%84%9C%EC%8B%9D%ED%92%88",
+        "name": "위키백과: 동서식품",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17621,6 +17963,78 @@
     "wiki_checked": true
   },
   {
+    "year": 1976,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "킨사이다",
+    "summary": "킨사이다는 대한민국의 한국코카콜라에서 1976년에 출시된 청량 음료다. 코카콜라 글로벌상품이 아닌 대한민국 전용으로 나온 상품이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%82%A8%EC%82%AC%EC%9D%B4%EB%8B%A4",
+        "name": "위키백과: 킨사이다",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "나폴레온",
+    "summary": "나폴레온(Napoleon)은 1976년 해태주조(이후 국순당L&B)에서 출시한 브랜디로, 포도를 이용하여 만든 알콜 함량이 적은 술이다. 나폴레온이 처음 출시되었을 당시 1병당 2000원 안쪽의 저가형 양주로서 같은 시기 롯데에서 출시한 캡틴큐와 치열한 쟁탈전을 벌였다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%82%98%ED%8F%B4%EB%A0%88%EC%98%A8_(%EC%96%91%EC%A3%BC)",
+        "name": "위키백과: 나폴레온 (양주)",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "철인 캉타우",
+    "summary": "〈철인 캉타우〉는 만화가 이정문이 1976년 어린이 잡지 <소년생활>에 연재한 SF 만화로서, 서로 적대시하는 외계인들 사이의 전쟁과 이에 말려든 지구인들의 모험을 그리고 있다. 거대한 로봇들의 전투 액션이 극의 주된 내용을 이루고 있으며, 당시 만화로서는 드물게 환경 보호에 대한 고찰이 담겨 있는 것이 특징이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%B2%A0%EC%9D%B8_%EC%BA%89%ED%83%80%EC%9A%B0",
+        "name": "위키백과: 철인 캉타우",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1976,
+    "month": null,
+    "date_precision": "year",
+    "category": "유행어·풍속",
+    "title": "정례 반상회의 날",
+    "summary": "정부가 매월 25일을 정례 반상회 날로 정해 전국에서 반상회가 열렸다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%83%81%ED%9A%8C",
+        "name": "위키백과: 반상회",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
     "year": 1977,
     "month": 1,
     "date_precision": "month",
@@ -17659,6 +18073,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1977,
+    "month": 3,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 HD 1000",
+    "summary": "현대자동차가 트럭과 미니버스로 나온 HD 1000을 생산하기 시작했다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%98%84%EB%8C%80_HD_1000",
+        "name": "위키백과: 현대 HD 1000",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -17766,6 +18198,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1977,
+    "month": 5,
+    "date_precision": "month",
+    "category": "먹거리",
+    "title": "마주앙",
+    "summary": "마주앙(Majuang)은 1977년 5월 경에 출시된 대한민국 두번째의 와인이다.(최초는 1974년 해태주조의 노블와인)",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%A3%BC%EC%95%99",
+        "name": "위키백과: 마주앙",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -18025,6 +18475,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1977,
+    "month": 12,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "새한 제미니",
+    "summary": "새한 제미니(Saehan Gemini)는 1977년 12월에 새한자동차에서 출시된 소형차이다. 기존의 카미나를 대체하는 후속 차종으로, 현대 포니와 기아 브리사가 속한 소형차 시장에 새한자동차는 오펠 카데트 C를 이스즈 자동차에서 개량한 제미니를 내놓았다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%ED%95%9C_%EC%A0%9C%EB%AF%B8%EB%8B%88",
+        "name": "위키백과: 새한 제미니",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -20306,6 +20774,24 @@
   },
   {
     "year": 1978,
+    "month": 10,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "현대 그라나다",
+    "summary": "포드 그라나다(Ford Granada) 또는 현대 그라나다(Hyundai Granada)는 최고급 승용차를 원하는 수요층을 위해 1978년 10월 현대자동차가 독일 포드에서 2세대 모델을 들여와 조립 생산한 유럽 정통 스타일의 후륜구동 준대형 고급 승용차이다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%8F%AC%EB%93%9C_%EA%B7%B8%EB%9D%BC%EB%82%98%EB%8B%A4",
+        "name": "위키백과: 포드 그라나다",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1978,
     "month": 11,
     "date_precision": "month",
     "category": "TV·영화",
@@ -22397,6 +22883,24 @@
   },
   {
     "year": 1979,
+    "month": 4,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "피아트 132",
+    "summary": "피아트 132(Fiat 132)는 피아트와 아시아자동차에서 생산한 후륜구동 승용차이다. 대한민국에서는 소형차 시장에서 브리사의 성공으로 자신감을 얻은 기아자동차가 중형차 시장으로 눈을 돌려 당시 피아트의 최고급 차종인 132를 들여왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%ED%94%BC%EC%95%84%ED%8A%B8_132",
+        "name": "위키백과: 피아트 132",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
     "month": 5,
     "date_precision": "month",
     "category": "TV·영화",
@@ -22595,6 +23099,24 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
+    "month": 8,
+    "date_precision": "month",
+    "category": "가전·기술",
+    "title": "새한 맥스",
+    "summary": "새한 맥스는 1979년 8월에 새한 새마을 트럭의 후속으로 출시한 0.85톤 픽업 트럭으로 1982년에 새한 제미니가 대우 맵시로 페이스 리프트를 거치면서 맥스도 1983년 1월에 뉴 맥스로 페이스 리프트를 거쳤다. 1988년에 배출 가스 규제를 충족시키지 못하여 후속 차종 없이 단종되었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%83%88%ED%95%9C_%EB%A7%A5%EC%8A%A4",
+        "name": "위키백과: 새한 맥스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   },
   {
@@ -24581,6 +25103,78 @@
     ],
     "confidence": "high",
     "collected_by": "wiki-category",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "쌍쌍바",
+    "summary": "쌍쌍바는 빙그레에서 생산하는 아이스크림이다. 1979년에 출시됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EC%8C%8D%EC%8C%8D%EB%B0%94",
+        "name": "위키백과: 쌍쌍바",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
+    "month": null,
+    "date_precision": "year",
+    "category": "먹거리",
+    "title": "롯데리아 영업 시작",
+    "summary": "햄버거 프랜차이즈 롯데리아가 국내에서 문을 열었다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A1%AF%EB%8D%B0%EB%A6%AC%EC%95%84",
+        "name": "위키백과: 롯데리아",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
+    "month": null,
+    "date_precision": "year",
+    "category": "놀이·문구",
+    "title": "로봇 찌빠 연재",
+    "summary": "신문수의 어린이 만화 '로봇 찌빠'가 『소년중앙』에 연재됐다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%B4%87_%EC%B0%8C%EB%B9%A0",
+        "name": "위키백과: 로봇 찌빠",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
+    "wiki_checked": true
+  },
+  {
+    "year": 1979,
+    "month": null,
+    "date_precision": "year",
+    "category": "패션",
+    "title": "로가디스 출시",
+    "summary": "국내 남성 정장 브랜드 로가디스가 나왔다.",
+    "sources": [
+      {
+        "url": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EA%B0%80%EB%94%94%EC%8A%A4",
+        "name": "위키백과: 로가디스",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "confidence": "high",
+    "collected_by": "living-20261204",
     "wiki_checked": true
   }
 ]

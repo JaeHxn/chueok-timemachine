@@ -1,17 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { Sheet } from "./ui.jsx";
 
 export default function InstagramCardModal({ item, photo, onClose, onToast }) {
   const canvasRef = useRef(null);
   const [rendering, setRendering] = useState(true);
   const [dataUrl, setDataUrl] = useState("");
-
-  const eraColor = "#d4a62a"; // 기본 골드 톤
-
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") onClose(); };
-    addEventListener("keydown", onKey);
-    return () => removeEventListener("keydown", onKey);
-  }, [onClose]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -21,26 +15,28 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
     const H = 1080;
 
     // 1. 배경 (빈티지 다크 코스믹 그라디언트)
-    ctx.fillStyle = "#f4efe6";
+    ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, W, H);
 
     // 은은한 외곽 골드 프레임 테두리
-    ctx.strokeStyle = "#231d18";
+    ctx.strokeStyle = "#14191a";
     ctx.lineWidth = 2;
     ctx.strokeRect(36, 36, W - 72, H - 72);
 
 
-    // 2. 상단 헤더
+    // 2. 상단 헤더 (일력의 빨간 철끈 띠)
+    ctx.fillStyle = "#bd1f2a";
+    ctx.fillRect(36, 36, W - 72, 112);
     ctx.textAlign = "center";
-    ctx.fillStyle = "#231d18";
-    ctx.font = "bold 34px 'Noto Serif KR', serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "400 34px 'Do Hyeon', sans-serif";
     ctx.fillText("추억 타임머신", W / 2, 120);
 
 
     // 시대 & 카테고리 태그 칩
     const tagText = `${item.year}년 ${item.month ? item.month + "월" : ""}  ·  ${item.cat}`;
-    ctx.fillStyle = "#fbf8f2";
-    ctx.strokeStyle = "#9a3b26";
+    ctx.fillStyle = "#f3f7f5";
+    ctx.strokeStyle = "#bd1f2a";
     ctx.lineWidth = 2;
     const tagWidth = 360;
     const tagHeight = 44;
@@ -51,7 +47,7 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = "#9a3b26";
+    ctx.fillStyle = "#bd1f2a";
     ctx.font = "bold 22px Pretendard, sans-serif";
     ctx.fillText(tagText, W / 2, tagY + 30);
 
@@ -64,9 +60,9 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
 
       if (img) {
         // 폴라로이드 스타일 프레임
-        ctx.fillStyle = "#fbf8f2";
+        ctx.fillStyle = "#f3f7f5";
         ctx.fillRect(boxX, boxY, boxW, boxH);
-        ctx.strokeStyle = "rgba(35, 29, 24, 0.25)";
+        ctx.strokeStyle = "rgba(20, 25, 26, 0.25)";
         ctx.lineWidth = 1;
         ctx.strokeRect(boxX, boxY, boxW, boxH);
 
@@ -100,42 +96,42 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
         ctx.restore();
 
         // 폴라로이드 하단 캡션
-        ctx.fillStyle = "#6e6157";
+        ctx.fillStyle = "#3d4946";
         ctx.font = "16px Pretendard, sans-serif";
         ctx.textAlign = "right";
         ctx.fillText(`photo: ${photo.artist || "자유 라이선스 사료"}`, boxX + boxW - 24, boxY + boxH - 10);
       } else {
         // 사진이 없을 때: 레트로 엠블럼 박스
-        ctx.fillStyle = "#fbf8f2";
-        ctx.strokeStyle = "rgba(35, 29, 24, 0.25)";
+        ctx.fillStyle = "#f3f7f5";
+        ctx.strokeStyle = "rgba(20, 25, 26, 0.25)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.roundRect(boxX, boxY, boxW, boxH, 4);
         ctx.fill();
         ctx.stroke();
 
-        ctx.fillStyle = "rgba(154, 59, 38, 0.35)";
-        ctx.font = "bold 140px 'Noto Serif KR', serif";
+        ctx.fillStyle = "rgba(189, 31, 42, 0.35)";
+        ctx.font = "400 140px 'Do Hyeon', sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(String(item.year), W / 2, boxY + 240);
 
-        ctx.fillStyle = "#231d18";
-        ctx.font = "bold 36px 'Noto Serif KR', serif";
+        ctx.fillStyle = "#14191a";
+        ctx.font = "400 36px 'Do Hyeon', sans-serif";
         ctx.fillText(`${item.year}년의 기록`, W / 2, boxY + 310);
 
-        ctx.fillStyle = "#6e6157";
+        ctx.fillStyle = "#3d4946";
         ctx.font = "22px Pretendard, sans-serif";
         ctx.fillText(`“${item.title}”의 기억`, W / 2, boxY + 360);
       }
 
       // 4. 제목 (Title)
       ctx.textAlign = "center";
-      ctx.fillStyle = "#231d18";
-      ctx.font = "bold 48px 'Noto Serif KR', serif";
+      ctx.fillStyle = "#14191a";
+      ctx.font = "400 48px 'Do Hyeon', sans-serif";
       ctx.fillText(item.title, W / 2, 770);
 
       // 5. 요약 문구 (Summary 워드랩)
-      ctx.fillStyle = "#3a312a";
+      ctx.fillStyle = "#14191a";
       ctx.font = "26px Pretendard, sans-serif";
       const summaryText = item.summary || `${item.year}년 대한민국을 뜨겁게 달군 그 시절 추억 이야기.`;
 
@@ -167,11 +163,11 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
       });
 
       // 6. 하단 푸터 및 워터마크
-      ctx.fillStyle = "#9a3b26";
+      ctx.fillStyle = "#bd1f2a";
       ctx.font = "bold 20px Pretendard, sans-serif";
       ctx.fillText("chueok-timemachine.pages.dev", W / 2, 990);
 
-      ctx.fillStyle = "#6e6157";
+      ctx.fillStyle = "#3d4946";
       ctx.font = "18px Pretendard, sans-serif";
       ctx.fillText("그 해의 물건과 유행을 연도별로 모은 기록", W / 2, 1020);
 
@@ -179,15 +175,18 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
       setRendering(false);
     };
 
+    // 제목 글꼴이 늦게 오면 기본 글꼴로 그려지므로 먼저 기다린다
+    const withFont = (img) => (document.fonts?.load("40px 'Do Hyeon'", `추억 타임머신 ${item.title} ${item.year}년의 기록 기억“”`) ?? Promise.resolve()).catch(() => {}).then(() => renderContent(img));
+
     // 사진 이미지 로드
     if (photo?.thumb) {
       const img = new Image();
       img.crossOrigin = "anonymous";
-      img.onload = () => renderContent(img);
-      img.onerror = () => renderContent(null);
+      img.onload = () => withFont(img);
+      img.onerror = () => withFont(null);
       img.src = photo.thumb;
     } else {
-      renderContent(null);
+      withFont(null);
     }
   }, [item, photo]);
 
@@ -226,33 +225,17 @@ export default function InstagramCardModal({ item, photo, onClose, onToast }) {
   };
 
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="인스타그램 카드뉴스 만들기" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="box insta-modal-box">
-        <div className="insta-modal-header">
-          <h2>인스타그램 카드 만들기</h2>
-          <p className="note">1080×1080 정사각형 이미지예요. 피드와 스토리에 그대로 올릴 수 있어요.</p>
-        </div>
-
-        <div className="canvas-wrap">
-          <canvas ref={canvasRef} width="1080" height="1080" className="insta-canvas" />
-        </div>
-
-        <div className="insta-btn-row">
-          <button className="primary" onClick={shareImage} disabled={rendering}>
-            이미지 공유
-          </button>
-          <p className="note">공유 목록에서 인스타그램을 선택해 주세요. 지원하지 않는 기기는 사진을 저장할 수 있어요.</p>
-          <button className="ghost" onClick={downloadImage} disabled={rendering}>
-            PNG 저장
-          </button>
-          <button className="ghost" onClick={copyInstaText}>
-            캡션 복사
-          </button>
-          <button className="ghost" onClick={onClose}>
-            닫기
-          </button>
-        </div>
+    <Sheet label="인스타그램 카드뉴스 만들기" className="insta-sheet" width={520} onClose={onClose}>
+      <h2>인스타그램 카드 만들기</h2>
+      <p className="note">1080×1080 정사각형 이미지예요. 피드와 스토리에 그대로 올릴 수 있어요.</p>
+      <canvas ref={canvasRef} width="1080" height="1080" className="insta-canvas" role="img" aria-label={`${item.title} 카드 이미지 미리보기`} />
+      <p className="note">공유 목록에서 인스타그램을 선택해 주세요. 지원하지 않는 기기는 사진을 저장할 수 있어요.</p>
+      <div className="stack">
+        <Button size="lg" variant="primary" className="primary" label="이미지 공유" onClick={shareImage} isDisabled={rendering} />
+        <Button size="lg" label="PNG 저장" onClick={downloadImage} isDisabled={rendering} />
+        <Button size="lg" label="캡션 복사" onClick={copyInstaText} />
+        <Button size="lg" variant="ghost" label="닫기" onClick={onClose} />
       </div>
-    </div>
+    </Sheet>
   );
 }
