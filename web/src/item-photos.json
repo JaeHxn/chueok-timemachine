@@ -49,8 +49,8 @@
   },
   "1950|국군 여군 창설": {
     "title": "1950년 여군 창설을 주제로 한 AI 생성 일러스트",
-    "thumb": "/generated/yeogun-1950-refined.png",
-    "page": "/generated/yeogun-1950-refined.png",
+    "thumb": "/generated/yeogun-1950-color.png",
+    "page": "/generated/yeogun-1950-color.png",
     "artist": "Google Gemini",
     "license": "AI 생성 이미지",
     "query": "국군 여군 창설"
