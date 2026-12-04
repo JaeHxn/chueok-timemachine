@@ -48,12 +48,12 @@
     "via": "https://ko.wikipedia.org/wiki/6.25_%EC%A0%84%EC%9F%81"
   },
   "1950|국군 여군 창설": {
-    "title": "Women_in_military_-_Obligation_2024",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Women_in_military_-_Obligation_2024.svg/960px-Women_in_military_-_Obligation_2024.svg.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Women_in_military_-_Obligation_2024.svg",
-    "artist": "Enyavar",
-    "license": "CC BY-SA 4.0",
-    "via": "https://ko.wikipedia.org/wiki/%EC%97%AC%EA%B5%B0"
+    "title": "1950년 여군 창설을 주제로 한 AI 생성 일러스트",
+    "thumb": "/generated/yeogun-1950.png",
+    "page": "/generated/yeogun-1950.png",
+    "artist": "Google Gemini",
+    "license": "AI 생성 이미지",
+    "query": "국군 여군 창설"
   },
   "1953|월간 사상계 창간": {
     "title": "장준하",
