@@ -80,12 +80,12 @@
     "via": "https://ko.wikipedia.org/wiki/CBS_(%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98_%EB%B0%A9%EC%86%A1%EC%82%AC)"
   },
   "1963|삼양라면 출시": {
-    "title": "Samyang_Ramen_20210730_002",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Samyang_Ramen_20210730_002.jpg/960px-Samyang_Ramen_20210730_002.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:Samyang_Ramen_20210730_002.jpg",
-    "artist": "Mobius6",
-    "license": "CC BY-SA 4.0",
-    "via": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%96%91%EB%9D%BC%EB%A9%B4"
+    "title": "삼양라면 출시 AI 생성 일러스트",
+    "thumb": "/generated/batch-a/a01.png",
+    "page": "/generated/batch-a/a01.png",
+    "artist": "Google Gemini",
+    "license": "AI 생성 이미지",
+    "query": "삼양라면 출시"
   },
   "1964|동양방송 텔레비전 개국": {
     "title": "Kbs-annex",
@@ -304,12 +304,12 @@
     "via": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%88%98%EC%B2%A0_(%EA%B0%80%EC%88%98)"
   },
   "1980|카세트테이프": {
-    "title": "CassetteTypes1",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/CassetteTypes1.jpg/960px-CassetteTypes1.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "page": "https://commons.wikimedia.org/wiki/File:CassetteTypes1.jpg",
-    "artist": "작가 미상",
-    "license": "CC BY-SA 3.0",
-    "via": "https://ko.wikipedia.org/wiki/%EC%B9%B4%EC%84%B8%ED%8A%B8_%ED%85%8C%EC%9D%B4%ED%94%84"
+    "title": "카세트테이프 AI 생성 일러스트",
+    "thumb": "/generated/batch-b/cassette.png",
+    "page": "/generated/batch-b/cassette.png",
+    "artist": "Google Gemini",
+    "license": "AI 생성 이미지",
+    "query": "카세트테이프"
   },
   "1982|컵라면": {
     "title": "Cup-Noodles-2",
