@@ -41,6 +41,7 @@ export async function onRequestPost({ request, env }) {
   const password = String(body?.password ?? "").trim().slice(0, 10);
 
   if (!targetId || targetId.length > 300) return json({ ok: false, error: "targetId가 올바르지 않습니다." }, 400);
+  if (!/^\d{4}$/.test(password)) return json({ ok: false, error: "삭제용 4자리 숫자 비밀번호를 입력해 주세요." }, 400);
   if (!Number.isInteger(year) || year < 1950 || year > 2026 || !targetId.startsWith(`${year}_`)) return json({ ok: false, error: "올바른 연도가 필요합니다." }, 400);
   if (!content) return json({ ok: false, error: "댓글 내용을 작성해 주세요." }, 400);
   if (content.length > MAX_MSG) return json({ ok: false, error: `${MAX_MSG}자 이내로 작성해 주세요.` }, 400);
@@ -64,13 +65,7 @@ export async function onRequestPost({ request, env }) {
             "INSERT INTO comments (id, target_id, year, author, content, created_at, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?)"
           ).bind(id, targetId, year, author, content, at, passwordHash).run();
         } catch {
-          try {
-            await env.DB.prepare(
-              "INSERT INTO comments (id, target_id, year, author, content, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-            ).bind(id, targetId, year, author, content, at).run();
-          } catch {
-            return json({ ok: false, error: "댓글을 저장하지 못했습니다." }, 503);
-          }
+          return json({ ok: false, error: "댓글을 저장하지 못했습니다." }, 503);
         }
       } else {
         return json({ ok: false, error: "댓글을 저장하지 못했습니다." }, 503);
@@ -116,24 +111,17 @@ export async function onRequestDelete({ request, env }) {
       "SELECT id, password_hash, year, target_id FROM comments WHERE id = ?"
     ).bind(id).first();
   } catch (err) {
-    try {
-      commentRow = await env.DB.prepare(
-        "SELECT id, year, target_id FROM comments WHERE id = ?"
-      ).bind(id).first();
-    } catch {
-      return json({ ok: false, error: "댓글 조회 중 오류가 발생했습니다." }, 503);
-    }
+    return json({ ok: false, error: "댓글 조회 중 오류가 발생했습니다." }, 503);
   }
 
   if (!commentRow) {
     return json({ ok: false, error: "댓글을 찾을 수 없습니다." }, 404);
   }
 
-  if (commentRow.password_hash) {
-    const inputHash = await hashPassword(password);
-    if (inputHash !== commentRow.password_hash) {
-      return json({ ok: false, error: "비밀번호가 일치하지 않습니다." }, 403);
-    }
+  if (!commentRow.password_hash) return json({ ok: false, error: "삭제용 비밀번호를 확인할 수 없어 삭제할 수 없습니다." }, 403);
+  const inputHash = await hashPassword(password);
+  if (inputHash !== commentRow.password_hash) {
+    return json({ ok: false, error: "비밀번호가 일치하지 않습니다." }, 403);
   }
 
   try {

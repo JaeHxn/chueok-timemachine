@@ -85,6 +85,7 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: "연도 또는 월이 올바르지 않습니다." }, 400);
   }
   if (!title) return json({ ok: false, error: "사연 제목을 입력해 주세요." }, 400);
+  if (!/^\d{4}$/.test(password)) return json({ ok: false, error: "삭제용 4자리 숫자 비밀번호를 입력해 주세요." }, 400);
   if (!content) return json({ ok: false, error: "사연 내용을 작성해 주세요." }, 400);
   if (content.length > MAX_MSG) return json({ ok: false, error: `${MAX_MSG}자 이내로 작성해 주세요.` }, 400);
 
@@ -116,13 +117,7 @@ export async function onRequestPost({ request, env }) {
             "INSERT INTO posts (id, year, month, category, title, content, author, created_at, password_hash, status, reports) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'approved', 0)"
           ).bind(id, year, month, category, title, content, author, at, passwordHash).run();
         } catch {
-          try {
-            await env.DB.prepare(
-              "INSERT INTO posts (id, year, month, category, title, content, author, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
-            ).bind(id, year, month, category, title, content, author, at).run();
-          } catch {
-            return json({ ok: false, error: "사연을 저장하지 못했습니다." }, 503);
-          }
+          return json({ ok: false, error: "사연을 저장하지 못했습니다." }, 503);
         }
       } else {
         return json({ ok: false, error: "사연을 저장하지 못했습니다." }, 503);
@@ -168,24 +163,17 @@ export async function onRequestDelete({ request, env }) {
       "SELECT id, password_hash, year, title FROM posts WHERE id = ?"
     ).bind(id).first();
   } catch (err) {
-    try {
-      postRow = await env.DB.prepare(
-        "SELECT id, year, title FROM posts WHERE id = ?"
-      ).bind(id).first();
-    } catch {
-      return json({ ok: false, error: "사연 조회 중 오류가 발생했습니다." }, 503);
-    }
+    return json({ ok: false, error: "사연 조회 중 오류가 발생했습니다." }, 503);
   }
 
   if (!postRow) {
     return json({ ok: false, error: "사연을 찾을 수 없습니다." }, 404);
   }
 
-  if (postRow.password_hash) {
-    const inputHash = await hashPassword(password);
-    if (inputHash !== postRow.password_hash) {
-      return json({ ok: false, error: "비밀번호가 일치하지 않습니다." }, 403);
-    }
+  if (!postRow.password_hash) return json({ ok: false, error: "삭제용 비밀번호를 확인할 수 없어 삭제할 수 없습니다." }, 403);
+  const inputHash = await hashPassword(password);
+  if (inputHash !== postRow.password_hash) {
+    return json({ ok: false, error: "비밀번호가 일치하지 않습니다." }, 403);
   }
 
   try {

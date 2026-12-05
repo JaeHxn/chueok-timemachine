@@ -18,7 +18,7 @@ test('community endpoints report unavailable database rather than success', asyn
 
 test('database errors do not reveal private details', async () => {
   const env = { ADMIN_KEY: 'test-secret', DB: { prepare() { throw new Error('private database detail'); } } };
-  const response = await post({ request: request({ year: 1974, title: '기억', content: '이야기' }), env });
+  const response = await post({ request: request({ year: 1974, title: '기억', content: '이야기', password: '1234' }), env });
   assert.equal(response.status, 503);
   assert.doesNotMatch(await response.text(), /private database detail/);
 });
@@ -39,10 +39,10 @@ test('public submissions fail closed when rate limit is exceeded', async () => {
 
 test('successful community writes return persisted identity and reaction count', async () => {
   const env = { ADMIN_KEY: 'test-secret', DB: { prepare(query) { return { bind() { return { async first() { return { count: query.includes('cheer_limits') ? 1 : 7 }; }, async run() { return { success: true }; } }; } }; } } };
-  const p = await post({ request: request({ year: 1974, title: '기억', content: '이야기' }), env });
+  const p = await post({ request: request({ year: 1974, title: '기억', content: '이야기', password: '1234' }), env });
   const saved = (await p.json()).post;
   assert.ok(saved.id && saved.at);
-  const c = await comment({ request: request({ year: 1974, targetId: '1974_기억', content: '댓글' }), env });
+  const c = await comment({ request: request({ year: 1974, targetId: '1974_기억', content: '댓글', password: '1234' }), env });
   assert.ok((await c.json()).comment.id);
   const r = await react({ request: request({ year: 1974, targetId: '1974_기억', type: 'like', delta: 1 }), env });
   assert.equal((await r.json()).counts.like, 7);

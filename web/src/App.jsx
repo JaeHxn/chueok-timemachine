@@ -578,6 +578,18 @@ export default function App() {
               </nav>
             </div>
 
+            <section className="editorial" aria-label="시대 이야기">
+              <h2>시대 이야기</h2>
+              <p>기록으로 확인한 사건을 당시의 일상과 함께 살펴봅니다. 각 이야기에서 원문 출처와 관련 추억을 확인할 수 있습니다.</p>
+              {[1963, 1982, 1988, 1997, 2002, 2018].map((y) => (
+                <article key={y}>
+                  <h3><a href={hashOf(y)}>{y}년 · {editorial[y].title}</a></h3>
+                  <p>{editorial[y].paragraphs[0]}</p>
+                  <p><a href={editorial[y].url} target="_blank" rel="noopener noreferrer">출처: {editorial[y].source}</a></p>
+                </article>
+              ))}
+            </section>
+
             <div className="home-showcase">
               <h2 className="sec-h">사진첩에서 꺼낸 것</h2>
               <div className="album">

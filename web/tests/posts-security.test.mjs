@@ -43,6 +43,7 @@ test('posts API blocks bad words submission with 400 status', async () => {
       title: '씨발 진짜 화나네',
       content: '추억 이야기입니다.',
       author: '길동',
+      password: '1234',
     }),
     env,
   });

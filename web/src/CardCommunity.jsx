@@ -111,6 +111,10 @@ export default function CardCommunity({ item, onToast, initialReactions, initial
     e.preventDefault();
     const content = newComment.trim();
     if (!content) return;
+    if (!/^\d{4}$/.test(password)) {
+      onToast("삭제용 4자리 숫자 비밀번호를 입력해 주세요.");
+      return;
+    }
 
     setSubmitting(true);
     const finalAuthor = author.trim() || "익명의 시간여행자";
