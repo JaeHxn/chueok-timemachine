@@ -375,13 +375,22 @@ export default function App() {
     if (q.length < 1) return [];
     const tokens = q.split(/\s+/).filter(Boolean);
     const qCompact = q.replace(/\s+/g, "");
-    return items
-      .filter((i) => {
-        const hay = `${i.year} ${i.cat} ${i.title} ${i.summary}`.toLowerCase();
-        if (tokens.every((t) => hay.includes(t))) return true;
-        return hay.replace(/\s+/g, "").includes(qCompact);
-      })
-      .slice(0, 50);
+    const ranked = items.map((item, index) => {
+      const title = item.title.toLowerCase();
+      const category = item.cat.toLowerCase();
+      const summary = item.summary.toLowerCase();
+      const hay = `${item.year} ${category} ${title} ${summary}`;
+      const matches = tokens.every((token) => hay.includes(token)) || hay.replace(/\s+/g, "").includes(qCompact);
+      const score = title === q ? 4 : title.startsWith(q) ? 3 : title.includes(q) ? 2 : category.includes(q) ? 1 : 0;
+      return { item, index, matches, score };
+    }).filter((entry) => entry.matches).sort((a, b) => b.score - a.score || a.index - b.index);
+    const seen = new Set();
+    return ranked.flatMap(({ item }) => {
+      const key = `${item.year}|${item.month ?? ""}|${item.title.trim().toLowerCase()}`;
+      if (seen.has(key)) return [];
+      seen.add(key);
+      return [item];
+    }).slice(0, 50);
   }, [query]);
 
   const routeCatItems = useMemo(() => {
@@ -427,7 +436,7 @@ export default function App() {
         {ph ? (
           <figure className="card-figure">
             <Photo src={ph.thumb} alt={ph.title || it.title} year={it.year} />
-            <figcaption>사진: {ph.artist}, {ph.license}, <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
+            <figcaption>{ph.thumb?.includes("/generated/") ? "AI 생성 이미지" : "사진"}: {ph.artist}, {ph.license}, <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
           </figure>
         ) : (
           <span className="card-date" aria-hidden="true"><b>{it.month ?? "?"}</b><span>{it.month ? "월" : "달 모름"}</span></span>
@@ -491,11 +500,13 @@ export default function App() {
   const resultList = (list, onPick) => (
     <ul className="result-list">
       {list.map((it) => (
-        <li key={it.year + it.title}>
+        <li key={`${it.year}|${it.month ?? ""}|${it.title}`}>
           <a href={hashOf(it.year, it.month)} onClick={onPick}>
             <span className="r-year">{it.year}{it.month ? `.${it.month}` : ""}</span>
             <span className="r-title">{it.title}</span>
             <span className="r-cat">{it.cat}</span>
+            <span className="r-summary">{it.summary}</span>
+            {photoOf(it) && <img className="r-photo" src={photoOf(it).thumb} alt="" loading="lazy" />}
           </a>
         </li>
       ))}
@@ -547,7 +558,7 @@ export default function App() {
 
         {!adminView && q && (
           <section className="results" aria-live="polite">
-            <h2 className="sec-h">“{q}” 검색 결과 {results.length}건</h2>
+            <h2 className="sec-h">“{q}” 검색 결과 {results.length}{results.length === 50 ? "+" : ""}건 · 제목과 가까운 순</h2>
             {results.length === 0 && <div className="empty">맞는 추억이 없습니다. 다른 낱말로 찾아보세요.</div>}
             {resultList(results, () => setQuery(""))}
           </section>
