@@ -13,6 +13,7 @@ import ShareButtons from "./ShareButtons.jsx";
 import WritePostModal from "./WritePostModal.jsx";
 import CardCommunity from "./CardCommunity.jsx";
 import GoldenEraModal from "./GoldenEraModal.jsx";
+import VisitorAnalytics from "./VisitorAnalytics.jsx";
 
 const YEARS = Array.from({ length: 77 }, (_, i) => 1950 + i); // 1950~2026
 const CATS = ["음악", "TV·영화", "먹거리", "패션", "놀이·문구", "가전·기술", "사건·생활상", "유행어·풍속"];
@@ -131,7 +132,7 @@ export default function App() {
   const setToast = useCallback((message) => { showToast({ body: <span className="toast">{message}</span>, uniqueID: "app", autoHideDuration: 2600 }); }, [showToast]);
   const [birth, setBirth] = useState("");
   const [cheerOpen, setCheerOpen] = useState(false);
-  const [adminView, setAdminView] = useState(location.hash.startsWith("#/admin"));
+  const [adminView, setAdminView] = useState(location.hash.startsWith("#/admin") || location.pathname === "/admin");
   const [goldenEraOpen, setGoldenEraOpen] = useState(false);
   const [instaModalItem, setInstaModalItem] = useState(null);
   const [writePostOpen, setWritePostOpen] = useState(false);
@@ -140,6 +141,12 @@ export default function App() {
   const [deletingPostId, setDeletingPostId] = useState(null);
   const [postDelPassword, setPostDelPassword] = useState("");
   const [deletingPostBusy, setDeletingPostBusy] = useState(false);
+
+  // Track public site visits once per page load. The server deduplicates by IP per KST day.
+  useEffect(() => {
+    if (location.hash.startsWith("#/admin") || location.pathname === "/admin") return;
+    fetch("/api/visits", { method: "POST", keepalive: true }).catch(() => {});
+  }, []);
 
   const handleDeletePost = async (postId) => {
     if (deletingPostBusy) return;
@@ -935,9 +942,10 @@ function AdminCheers({ onToast }) {
           <nav aria-label="관리자 메뉴" className="card-actions">
             <Button variant={activeTab === "posts" ? "primary" : "ghost"} label={`사연 검토 (${posts?.length ?? "…"})`} aria-pressed={activeTab === "posts"} onClick={() => setActiveTab("posts")} />
             <Button variant={activeTab === "cheers" ? "primary" : "ghost"} label={`응원 한마디 (${rows.length})`} aria-pressed={activeTab === "cheers"} onClick={() => setActiveTab("cheers")} />
+            <Button variant={activeTab === "visits" ? "primary" : "ghost"} label="방문 통계" aria-pressed={activeTab === "visits"} onClick={() => setActiveTab("visits")} />
             <Button variant="ghost" label="새로고침" onClick={() => load()} isDisabled={loading} />
           </nav>
-          {activeTab === "posts" ? (
+          {activeTab === "visits" ? <VisitorAnalytics adminKey={key} /> : activeTab === "posts" ? (
             <>
               {posts === null && <p className="note">검토 대기 사연을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</p>}
               {posts?.length === 0 && <div className="empty">검토할 사연이 없습니다.</div>}

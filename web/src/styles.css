@@ -219,6 +219,55 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height
 .admin form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
 .cheer-item { border-top: 1px solid var(--line); padding: 0.5rem 0; white-space: pre-line; }
 
+/* 방문 통계: 잉크와 종이 위에 방문 흐름만 붉은 선으로 강조 */
+.visitor-analytics { display: grid; gap: 1rem; margin-top: 1rem; min-width: 0; }
+.visitor-analytics-head, .visitor-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.visitor-analytics-head h2 { font-size: 1.5rem; }
+.visitor-analytics-head p, .visitor-panel-head p, .visitor-privacy-note { color: var(--ink-2); font-size: 0.875rem; }
+.visitor-period { display: inline-flex; flex: none; gap: 0.125rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--paper-2); }
+.visitor-period button { min-width: 3.25rem; min-height: 2.25rem; padding: 0 0.625rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; }
+.visitor-period button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px #14191a20; }
+.visitor-period button:active { transform: scale(0.98); }
+.visitor-summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 7rem; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--paper); }
+.visitor-summary > div:first-child { display: grid; gap: 0.125rem; }
+.visitor-summary span, .visitor-summary small { color: var(--ink-2); font-size: 0.875rem; }
+.visitor-summary strong { color: var(--red); font-size: clamp(2rem, 6vw, 3rem); font-weight: 600; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.visitor-summary-note { align-self: end; color: var(--ink-2); font-size: 0.8125rem; }
+.visitor-chart-panel, .visitor-rank { min-width: 0; border: 1px solid var(--line); border-radius: 0.875rem; background: var(--paper); }
+.visitor-chart-panel { padding: 1.25rem 1.5rem 0.75rem; }
+.visitor-panel-head h3, .visitor-rank h3 { font-size: 1.125rem; }
+.visitor-loading { color: var(--ink-2); font-size: 0.8125rem; }
+.visitor-chart { margin: 1.25rem 0 0; min-width: 0; }
+.visitor-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.visitor-chart-grid line { stroke: var(--line); stroke-width: 1; }
+.visitor-chart-grid text, .visitor-chart-date { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
+.visitor-chart-area { fill: var(--red); opacity: 0.1; }
+.visitor-chart-line { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.visitor-chart-point { fill: var(--paper); stroke: var(--red); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.visitor-chart-empty { display: grid; place-items: center; min-height: 13rem; margin-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 0.9375rem; text-align: center; }
+.visitor-rank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.visitor-rank { padding: 1.25rem 1.5rem; }
+.visitor-rank ol { display: grid; gap: 0.875rem; margin: 1rem 0 0; list-style: none; }
+.visitor-rank li { display: grid; gap: 0.375rem; min-width: 0; }
+.visitor-rank-label { display: flex; justify-content: space-between; gap: 0.75rem; min-width: 0; font-size: 0.875rem; }
+.visitor-rank-label span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.visitor-rank-label b { flex: none; font-variant-numeric: tabular-nums; font-weight: 500; }
+.visitor-rank-track { height: 0.375rem; overflow: hidden; border-radius: 99px; background: var(--paper-2); }
+.visitor-rank-track span { display: block; height: 100%; border-radius: inherit; background: var(--red); }
+.visitor-empty-small { margin-top: 1rem; color: var(--ink-2); font-size: 0.875rem; }
+.visitor-error { padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 0.625rem; color: var(--ink); background: var(--paper-2); }
+.visitor-privacy-note { padding: 0 0.25rem; }
+@media (max-width: 38rem) {
+  .visitor-analytics-head { align-items: flex-start; flex-direction: column; }
+  .visitor-period { width: 100%; }
+  .visitor-period button { flex: 1; }
+  .visitor-summary { align-items: flex-start; flex-direction: column; min-height: auto; padding: 1rem; }
+  .visitor-summary-note { align-self: auto; }
+  .visitor-chart-panel, .visitor-rank { padding-inline: 1rem; }
+  .visitor-rank-grid { grid-template-columns: minmax(0, 1fr); }
+  .visitor-chart-grid text, .visitor-chart-date { font-size: 13px; }
+}
+
 .foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--ink-2); }
 
 .yb:active, .chip:active, .word:active, .stage-tab-btn:active, .months a:active { transform: translateY(1px); }
