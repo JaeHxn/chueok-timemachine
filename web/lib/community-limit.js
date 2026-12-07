@@ -6,14 +6,16 @@ export async function communityLimit(request, env, action) {
     const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${salt}\0${action}\0${ip}`));
     const key = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
     const now = Math.floor(Date.now() / 1000);
+    const windowSeconds = action === 'post' ? 3600 : 60;
+    const windowStart = now - windowSeconds;
     const row = await env.DB.prepare(`INSERT INTO cheer_limits (key, window_start, count) VALUES (?, ?, 1)
       ON CONFLICT(key) DO UPDATE SET window_start = CASE WHEN window_start <= ? THEN excluded.window_start ELSE window_start END,
         count = CASE WHEN window_start <= ? THEN 1 ELSE count + 1 END
-      WHERE window_start <= ? OR count < ? RETURNING count`).bind(key, now, now - 60, now - 60, now - 60, action === 'reaction' ? 30 : 5).first();
+      WHERE window_start <= ? OR count < ? RETURNING count`).bind(key, now, windowStart, windowStart, windowStart, action === 'reaction' || action === 'post_admin' ? 30 : action === 'post' ? 3 : 5).first();
     return !!row;
   } catch (err) {
-    // If rate limit table is not created or DB temporary failure, fail open for normal user experience
-    return true;
+    // Let each endpoint return its standard 503 when rate limiting is unavailable.
+    throw err;
   }
 }
 

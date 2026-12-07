@@ -49,14 +49,14 @@ export async function onRequestPost({ request, env }) {
 
     try {
       await env.DB.prepare(
-        "UPDATE posts SET reports = COALESCE(reports, 0) + 1, status = CASE WHEN COALESCE(reports, 0) + 1 >= 3 THEN 'reported' ELSE status END WHERE id = ?"
+        "UPDATE posts SET reports = COALESCE(reports, 0) + 1 WHERE id = ?"
       ).bind(reportTargetId).run();
       return json({ ok: true, message: "신고가 접수되었습니다. 관리자 검토를 통해 신속히 조치하겠습니다." });
     } catch (err) {
       try {
         try { await env.DB.prepare("ALTER TABLE posts ADD COLUMN reports INTEGER DEFAULT 0").run(); } catch {}
         try { await env.DB.prepare("ALTER TABLE posts ADD COLUMN status TEXT DEFAULT 'approved'").run(); } catch {}
-        await env.DB.prepare("UPDATE posts SET reports = 1 WHERE id = ?").bind(reportTargetId).run();
+        await env.DB.prepare("UPDATE posts SET reports = COALESCE(reports, 0) + 1 WHERE id = ?").bind(reportTargetId).run();
         return json({ ok: true, message: "신고가 접수되었습니다. 관리자 검토를 통해 신속히 조치하겠습니다." });
       } catch {
         return json({ ok: false, error: "신고 처리에 실패했습니다." }, 503);
@@ -98,12 +98,12 @@ export async function onRequestPost({ request, env }) {
   const at = new Date().toISOString();
   const id = `post_${year}_${Date.now()}_${crypto.randomUUID().slice(0, 6)}`;
   const passwordHash = password ? await hashPassword(password) : null;
-  const post = { id, year, month, category, title, content, author, at, hasPassword: !!passwordHash, status: "approved" };
+  const post = { id, year, month, category, title, content, author, at, hasPassword: !!passwordHash, status: "pending" };
 
   if (env?.DB) {
     try {
       await env.DB.prepare(
-        "INSERT INTO posts (id, year, month, category, title, content, author, created_at, password_hash, status, reports) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'approved', 0)"
+        "INSERT INTO posts (id, year, month, category, title, content, author, created_at, password_hash, status, reports) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0)"
       ).bind(id, year, month, category, title, content, author, at, passwordHash).run();
     } catch (err) {
       const msg = String(err?.message || "");
@@ -114,7 +114,7 @@ export async function onRequestPost({ request, env }) {
           try { await env.DB.prepare("ALTER TABLE posts ADD COLUMN reports INTEGER DEFAULT 0").run(); } catch {}
 
           await env.DB.prepare(
-            "INSERT INTO posts (id, year, month, category, title, content, author, created_at, password_hash, status, reports) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'approved', 0)"
+            "INSERT INTO posts (id, year, month, category, title, content, author, created_at, password_hash, status, reports) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0)"
           ).bind(id, year, month, category, title, content, author, at, passwordHash).run();
         } catch {
           return json({ ok: false, error: "사연을 저장하지 못했습니다." }, 503);
@@ -128,10 +128,61 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, post });
 }
 
+async function authorizeAdmin(request, env) {
+  const key = request.headers.get("x-admin-key") || "";
+  if (!key || key.length > 512 || !env?.ADMIN_KEY) return false;
+  const digest = (value) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  const [actual, expected] = await Promise.all([digest(key), digest(env.ADMIN_KEY)]);
+  const a = new Uint8Array(actual);
+  const b = new Uint8Array(expected);
+  let difference = 0;
+  for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i];
+  return difference === 0;
+}
+
+async function requirePostAdmin(request, env) {
+  if (!env?.DB || !env?.ADMIN_KEY) return json({ ok: false, error: "관리자 기능이 설정되지 않았습니다." }, 503);
+  if (!await communityLimit(request, env, "post_admin")) return json({ ok: false, error: "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요." }, 429);
+  if (!await authorizeAdmin(request, env)) return json({ ok: false, error: "관리자 비밀번호가 올바르지 않습니다." }, 401);
+  return null;
+}
+
+export async function onRequestGet({ request, env }) {
+  try {
+    const blocked = await requirePostAdmin(request, env);
+    if (blocked) return blocked;
+    const { results } = await env.DB.prepare(
+      "SELECT id, year, month, category, title, content, author, created_at AS at, status, reports FROM posts WHERE status IN ('pending', 'reported') OR (status = 'approved' AND COALESCE(reports, 0) > 0) ORDER BY created_at ASC LIMIT 200"
+    ).all();
+    return json({ ok: true, posts: results || [] });
+  } catch {
+    return json({ ok: false, error: "검토 대기 사연을 불러오지 못했습니다." }, 503);
+  }
+}
+
+export async function onRequestPatch({ request, env }) {
+  try {
+    const blocked = await requirePostAdmin(request, env);
+    if (blocked) return blocked;
+    const body = await readCommunityBody(request);
+    const id = String(body?.id || "").trim();
+    const status = body?.action === "approve" ? "approved" : body?.action === "reject" ? "rejected" : "";
+    if (!id || !status) return json({ ok: false, error: "사연과 처리 항목을 확인해 주세요." }, 400);
+
+    const result = await env.DB.prepare(
+      "UPDATE posts SET status = ?, reports = 0 WHERE id = ? AND (status = 'pending' OR status = 'reported' OR (status = 'approved' AND COALESCE(reports, 0) > 0))"
+    ).bind(status, id).run();
+    if (!result.meta?.changes) return json({ ok: false, error: "이미 처리됐거나 사연을 찾을 수 없습니다." }, 404);
+    return json({ ok: true, status });
+  } catch {
+    return json({ ok: false, error: "사연 검토를 저장하지 못했습니다." }, 503);
+  }
+}
+
 export async function onRequestDelete({ request, env }) {
   if (!env?.DB) return json({ ok: false, error: "저장소를 사용할 수 없습니다." }, 503);
   try {
-    if (!await communityLimit(request, env, 'post')) {
+    if (!await communityLimit(request, env, 'post_delete')) {
       return json({ ok: false, error: "요청이 너무 많거나 서비스 설정이 완료되지 않았습니다." }, 429);
     }
   } catch {

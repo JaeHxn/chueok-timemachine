@@ -84,17 +84,8 @@ export default function WritePostModal({ defaultYear, onClose, onToast, onPostCr
         throw new Error(result?.error || "사연을 저장하지 못했습니다.");
       }
 
-      // 로컬 스토리지에 즉시 보존
-      try {
-        const saved = JSON.parse(localStorage.getItem("chueok_user_posts") || "[]");
-        localStorage.setItem(
-          "chueok_user_posts",
-          JSON.stringify([result.post, ...saved.filter((p) => p.id !== result.post.id)])
-        );
-      } catch {}
-
       onPostCreated?.(result.post);
-      onToast("사연을 등록했어요. 고맙습니다.");
+      onToast("사연을 접수했어요. 관리자 승인 후 공개됩니다.");
       onClose();
     } catch (err) {
       onToast(err.message || "사연을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.");
@@ -107,7 +98,7 @@ export default function WritePostModal({ defaultYear, onClose, onToast, onPostCr
     <Sheet label="추억 사연 남기기" width={560} onClose={onClose}>
       <form className="post-form-box" onSubmit={handleSubmit} noValidate>
         <h2>나의 추억 사연 남기기</h2>
-        <p className="note">내가 겪었던 그 시절 물건, 유행, 동네 이야기를 들려주세요. 욕설, 광고, 연락처가 담긴 글은 등록되지 않아요.</p>
+        <p className="note">사연은 관리자 검토 후 승인되면 해당 연도 페이지에 공개됩니다. 욕설, 광고, 연락처가 담긴 글은 등록되지 않아요.</p>
         <div className="form-grid">
           <TextInput label="연도 (1950~2026)" inputMode="numeric" value={String(year)} onChange={(v) => setYear(v.replace(/\D/g, "").slice(0, 4))} isRequired />
           <Selector label="월 (선택)" value={String(month || "0")} onChange={(v) => setMonth(v === "0" ? "" : v)} options={[{ value: "0", label: "연도 전체" }, ...Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: `${i + 1}월` }))]} />

@@ -149,7 +149,7 @@ export default function App() {
     }
     setDeletingPostBusy(true);
     try {
-      const response = await fetch(`/api/posts?id=${encodeURIComponent(postId)}&password=${encodeURIComponent(postDelPassword)}`, {
+      const response = await fetch(`/api/posts?id=${encodeURIComponent(postId)}`, {
         method: "DELETE",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ id: postId, password: postDelPassword }),
@@ -275,7 +275,7 @@ export default function App() {
     let localPosts = [];
     try {
       const saved = JSON.parse(localStorage.getItem("chueok_user_posts") || "[]");
-      localPosts = saved.filter((p) => Number(p.year) === year);
+      localPosts = saved.filter((p) => Number(p.year) === year && (!p.status || p.status === "approved"));
     } catch {}
     setCustomPosts(localPosts);
 
@@ -436,7 +436,7 @@ export default function App() {
         {ph ? (
           <figure className="card-figure">
             <Photo src={ph.thumb} alt={ph.title || it.title} year={it.year} />
-            <figcaption>{ph.thumb?.includes("/generated/") ? "AI 생성 이미지" : "사진"}: {ph.artist}, {ph.license}, <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
+            <figcaption>{ph.license === "AI 생성 이미지" ? "AI 생성 이미지" : "출처 사진"}: {ph.artist}, {ph.license}, <a href={ph.page} target="_blank" rel="noopener">원본</a></figcaption>
           </figure>
         ) : (
           <span className="card-date" aria-hidden="true"><b>{it.month ?? "?"}</b><span>{it.month ? "월" : "달 모름"}</span></span>
@@ -444,7 +444,7 @@ export default function App() {
         <div className="card-body">
           <h3>{it.title}</h3>
           <div className="meta">
-            <span className="tag">{it.month ? `${it.year}년 ${it.month}월` : `${it.year}년`}</span>
+            <span className="tag">{it.month ? `${it.year}년 ${it.month}월` : `${it.year}년 · 월 미확인`}</span>
             <span className="tag">{it.cat}</span>
             {!ok && <span className="tag warn">출처 확인 중</span>}
           </div>
@@ -602,7 +602,8 @@ export default function App() {
             </section>
 
             <div className="home-showcase">
-              <h2 className="sec-h">사진첩에서 꺼낸 것</h2>
+              <h2 className="sec-h">사진으로 먼저 구경하기</h2>
+              <p className="note">사진을 누르면 그 시절 이야기와 출처를 함께 볼 수 있어요.</p>
               <div className="album">
                 {SHOWCASE_ITEMS.map((it, i) => {
                   const ph = photoOf(it);
@@ -614,7 +615,7 @@ export default function App() {
                         <span className="snap-year">{it.year}년</span>
                         <span className="snap-title">{it.title}</span>
                       </a>
-                      <figcaption><a href={ph.page} target="_blank" rel="noopener">사진 {ph.artist}, {ph.license}</a></figcaption>
+                      <figcaption><a href={ph.page} target="_blank" rel="noopener">{ph.license === "AI 생성 이미지" ? "AI 생성 이미지" : "출처 사진"} · {ph.artist} · {ph.license}</a></figcaption>
                     </figure>
                   );
                 })}
@@ -751,12 +752,12 @@ export default function App() {
           {detail.photo && (
             <figure className="detail-photo">
               <Photo src={detail.photo.thumb} alt={detail.photo.title || detail.item.title} year={detail.item.year} eager />
-              <figcaption>사진: {detail.photo.artist}, {detail.photo.license}, <a href={detail.photo.page} target="_blank" rel="noopener">원본 사료</a></figcaption>
+              <figcaption>{detail.photo.license === "AI 생성 이미지" ? "AI 생성 이미지" : "출처 사진"}: {detail.photo.artist}, {detail.photo.license}, <a href={detail.photo.page} target="_blank" rel="noopener">원본 사료</a></figcaption>
             </figure>
           )}
           <h2 id="detail-title">{detail.item.title}</h2>
           <div className="meta">
-            <span className="tag">{detail.item.year}년 {detail.item.month ? `${detail.item.month}월` : "(월 미확인)"}</span>
+            <span className="tag">{detail.item.year}년 · {detail.item.month ? `${detail.item.month}월` : "월 미확인"}</span>
             <span className="tag">{detail.item.cat}</span>
           </div>
           <p className="detail-summary">{detail.item.summary}</p>
@@ -805,6 +806,7 @@ export default function App() {
           onClose={() => setWritePostOpen(false)}
           onToast={setToast}
           onPostCreated={(newPost) => {
+            if (newPost.status !== "approved") return;
             setYearDataCache((prev) => prev[newPost.year] ? { ...prev, [newPost.year]: { ...prev[newPost.year], posts: [newPost, ...(prev[newPost.year].posts || [])] } } : prev);
             if (newPost.year === year) setCustomPosts((prev) => [newPost, ...prev]);
           }}
@@ -859,6 +861,8 @@ function CheerSheet({ onClose, onToast }) {
 function AdminCheers({ onToast }) {
   const [key, setKey] = useState("");
   const [rows, setRows] = useState(null);
+  const [posts, setPosts] = useState(null);
+  const [activeTab, setActiveTab] = useState("posts");
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(false);
   const [cursor, setCursor] = useState(null);
@@ -872,11 +876,38 @@ function AdminCheers({ onToast }) {
       setRows((current) => more ? [...current, ...result.rows.filter((row) => !current.some((existing) => existing.id === row.id))] : result.rows);
       setCursor(result.rows.at(-1) || (more ? cursor : null));
       setHasMore(result.hasMore === true);
+      if (!more) await loadPosts();
     } catch {
       if (!more) setRows(null);
       onToast("응원 목록을 불러오지 못했습니다. 비밀번호와 연결을 확인해 주세요.");
     } finally {
       setLoading(false);
+    }
+  }
+  async function loadPosts() {
+    try {
+      const response = await fetch("/api/posts", { headers: { "x-admin-key": key }, cache: "no-store" });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok || !Array.isArray(result.posts)) throw new Error();
+      setPosts(result.posts);
+    } catch {
+      setPosts(null);
+      onToast("검토 대기 사연을 불러오지 못했습니다. 비밀번호와 연결을 확인해 주세요.");
+    }
+  }
+  async function moderate(id, action) {
+    try {
+      const response = await fetch("/api/posts", {
+        method: "PATCH",
+        headers: { "content-type": "application/json", "x-admin-key": key },
+        body: JSON.stringify({ id, action }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) throw new Error(result.error || "처리하지 못했습니다.");
+      setPosts((current) => current.filter((post) => post.id !== id));
+      onToast(action === "approve" ? "사연을 승인해 공개했습니다." : "사연을 반려했습니다.");
+    } catch (err) {
+      onToast(err.message || "사연 검토를 저장하지 못했습니다.");
     }
   }
   async function remove(id) {
@@ -893,7 +924,7 @@ function AdminCheers({ onToast }) {
   }
   return (
     <section className="admin">
-      <h2 className="sec-h">응원 한마디 (관리자)</h2>
+      <h2 className="sec-h">사용자 사연 검토 및 응원 관리</h2>
       {!rows ? (
         <form className="birth" onSubmit={(e) => { e.preventDefault(); load(); }}>
           <TextInput type="password" label="관리자 비밀번호" value={key} onChange={setKey} autoComplete="current-password" />
@@ -901,18 +932,45 @@ function AdminCheers({ onToast }) {
         </form>
       ) : (
         <>
-          <p className="note">불러온 {rows.length}개 <Button variant="ghost" label="새로고침" onClick={() => load()} /></p>
-          {rows.length === 0 && <div className="empty">아직 응원 글이 없습니다.</div>}
-          <ul className="result-list">
-            {rows.map((r) => (
-              <li key={r.id} className="cheer-item">
-                <div><b>익명</b> <span className="r-cat">{new Date(r.at).toLocaleString("ko-KR")}</span></div>
-                <p>{r.message}</p>
-                <Button variant="ghost" label="삭제" onClick={() => remove(r.id)} />
-              </li>
-            ))}
-          </ul>
-          {hasMore && <Button label={loading ? "불러오는 중…" : "더 보기"} isDisabled={loading} onClick={() => load(true)} />}
+          <nav aria-label="관리자 메뉴" className="card-actions">
+            <Button variant={activeTab === "posts" ? "primary" : "ghost"} label={`사연 검토 (${posts?.length ?? "…"})`} aria-pressed={activeTab === "posts"} onClick={() => setActiveTab("posts")} />
+            <Button variant={activeTab === "cheers" ? "primary" : "ghost"} label={`응원 한마디 (${rows.length})`} aria-pressed={activeTab === "cheers"} onClick={() => setActiveTab("cheers")} />
+            <Button variant="ghost" label="새로고침" onClick={() => load()} isDisabled={loading} />
+          </nav>
+          {activeTab === "posts" ? (
+            <>
+              {posts === null && <p className="note">검토 대기 사연을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</p>}
+              {posts?.length === 0 && <div className="empty">검토할 사연이 없습니다.</div>}
+              <ul className="result-list">
+                {posts?.map((post) => (
+                  <li key={post.id} className="cheer-item">
+                    <div><b>{post.year}년{post.month ? ` ${post.month}월` : ""} · {post.category}</b> <span className="r-cat">{new Date(post.at).toLocaleString("ko-KR")}</span></div>
+                    <h3>{post.title}</h3>
+                    <p className="story-text">{post.content}</p>
+                    <p className="note">작성자: {post.author} · 신고 {post.reports || 0}회{post.status === "reported" ? " · 신고 검토" : ""}</p>
+                    <div className="card-actions">
+                      <Button variant="primary" label="승인하고 공개" onClick={() => moderate(post.id, "approve")} />
+                      <Button variant="destructive" label="반려" onClick={() => moderate(post.id, "reject")} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <>
+              {rows.length === 0 && <div className="empty">아직 응원 글이 없습니다.</div>}
+              <ul className="result-list">
+                {rows.map((r) => (
+                  <li key={r.id} className="cheer-item">
+                    <div><b>익명</b> <span className="r-cat">{new Date(r.at).toLocaleString("ko-KR")}</span></div>
+                    <p>{r.message}</p>
+                    <Button variant="ghost" label="삭제" onClick={() => remove(r.id)} />
+                  </li>
+                ))}
+              </ul>
+              {hasMore && <Button label={loading ? "불러오는 중…" : "더 보기"} isDisabled={loading} onClick={() => load(true)} />}
+            </>
+          )}
         </>
       )}
     </section>

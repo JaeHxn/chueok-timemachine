@@ -13,7 +13,10 @@ async function permitted(request, env, action, limit) {
     ON CONFLICT(key) DO UPDATE SET window_start = CASE WHEN window_start <= ? THEN excluded.window_start ELSE window_start END,
       count = CASE WHEN window_start <= ? THEN 1 ELSE count + 1 END
     WHERE window_start <= ? OR count < ? RETURNING count`).bind(key, now, now - 60, now - 60, now - 60, limit).first();
-  if (Math.random() < 0.01) await env.DB.prepare('DELETE FROM cheer_limits WHERE window_start < ?').bind(now - 86400).run();
+  if (Math.random() < 0.01) {
+    try { await env.DB.prepare('DELETE FROM cheer_limits WHERE window_start < ?').bind(now - 86400).run(); }
+    catch { /* Opportunistic cleanup must not fail an otherwise valid request. */ }
+  }
   return !!row;
 }
 

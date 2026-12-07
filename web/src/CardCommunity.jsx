@@ -149,7 +149,7 @@ export default function CardCommunity({ item, onToast, initialReactions, initial
     setDeletingBusy(true);
 
     try {
-      const response = await fetch(`/api/comments?id=${encodeURIComponent(commentId)}&password=${encodeURIComponent(delPassword)}`, {
+      const response = await fetch(`/api/comments?id=${encodeURIComponent(commentId)}`, {
         method: "DELETE",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ id: commentId, password: delPassword }),
