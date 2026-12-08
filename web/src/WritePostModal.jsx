@@ -100,14 +100,14 @@ export default function WritePostModal({ defaultYear, onClose, onToast, onPostCr
         <h2>나의 추억 사연 남기기</h2>
         <p className="note">사연은 관리자 검토 후 승인되면 해당 연도 페이지에 공개됩니다. 욕설, 광고, 연락처가 담긴 글은 등록되지 않아요.</p>
         <div className="form-grid">
-          <TextInput label="연도 (1950~2026)" inputMode="numeric" value={String(year)} onChange={(v) => setYear(v.replace(/\D/g, "").slice(0, 4))} isRequired />
+          <TextInput label="연도 (필수)" inputMode="numeric" value={String(year)} onChange={(v) => setYear(v.replace(/\D/g, "").slice(0, 4))} aria-required="true" />
           <Selector label="월 (선택)" value={String(month || "0")} onChange={(v) => setMonth(v === "0" ? "" : v)} options={[{ value: "0", label: "연도 전체" }, ...Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: `${i + 1}월` }))]} />
           <Selector label="분류" value={category} onChange={setCategory} options={CATS} />
           <TextInput label="작성자 닉네임" placeholder="예: 90년대키즈" value={author} onChange={(v) => setAuthor(v.slice(0, 20))} />
         </div>
-        <TextInput label="비밀번호 (삭제용 4자리 숫자)" type="password" inputMode="numeric" placeholder="4자리 숫자" value={password} onChange={(v) => setPassword(v.replace(/[^0-9]/g, "").slice(0, 4))} isRequired />
-        <TextInput label="사연 제목" placeholder="예: 초등학교 앞 문방구에서 뽑기 하던 시절" value={title} onChange={(v) => setTitle(v.slice(0, 60))} isRequired />
-        <TextArea label="추억 이야기" rows={5} maxLength={1500} placeholder="그때 어떤 일이 있었나요? 어떤 노래를 듣고 어떤 음식을 먹었는지 적어 주세요." value={content} onChange={(v) => setContent(v.slice(0, 1500))} isRequired />
+        <TextInput label="비밀번호 (필수 · 숫자 4자리)" type="password" inputMode="numeric" placeholder="4자리 숫자" value={password} onChange={(v) => setPassword(v.replace(/[^0-9]/g, "").slice(0, 4))} aria-required="true" />
+        <TextInput label="사연 제목 (필수)" placeholder="예: 초등학교 앞 문방구에서 뽑기 하던 시절" value={title} onChange={(v) => setTitle(v.slice(0, 60))} aria-required="true" />
+        <TextArea label="추억 이야기 (필수)" rows={5} maxLength={1500} placeholder="그때 어떤 일이 있었나요? 어떤 노래를 듣고 어떤 음식을 먹었는지 적어 주세요." value={content} onChange={(v) => setContent(v.slice(0, 1500))} aria-required="true" />
         <div className="post-btn-row">
           <Button type="submit" size="lg" variant="primary" className="primary" label={submitting ? "등록 중..." : "사연 등록"} isDisabled={submitting} />
           <Button size="lg" className="ghost" label="취소" onClick={onClose} />

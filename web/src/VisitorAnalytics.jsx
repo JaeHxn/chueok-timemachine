@@ -16,6 +16,12 @@ function countryLabel(code) {
   try { return regionNames?.of(code) || code; } catch { return code; }
 }
 
+const VERDICTS = { human: "사람 (화면을 만짐)", bot: "봇", suspect: "봇 의심 (데이터센터)", unknown: "판단 불가 (반응 없음)" };
+
+function timeLabel(value) {
+  return new Intl.DateTimeFormat("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Asia/Seoul" }).format(new Date(value));
+}
+
 function AnalyticsChart({ daily }) {
   const width = 720;
   const height = 260;
@@ -151,7 +157,35 @@ export default function VisitorAnalytics({ adminKey }) {
         <RankList title="국가별 방문" rows={visibleData?.countries || []} labelFor={(row) => countryLabel(row.country)} />
         <RankList title="지역별 방문" rows={visibleData?.regions || []} labelFor={(row) => [countryLabel(row.country), row.region].filter(Boolean).join(" · ") || "위치 정보 없음"} />
       </div>
-      <p className="visitor-privacy-note">지역은 접속 IP로 추정한 정보이며 실제 위치와 다를 수 있습니다. IP 원문은 저장하지 않습니다.</p>
+      <div className="visitor-rank-grid">
+        <RankList title="사람·봇 구분" rows={Object.entries(visibleData?.verdicts || {}).filter(([, n]) => n > 0).map(([verdict, visitors]) => ({ verdict, visitors }))} labelFor={(row) => VERDICTS[row.verdict]} />
+        <RankList title="유입 경로" rows={visibleData?.referrers || []} labelFor={(row) => row.referrer} />
+      </div>
+
+      <section className="visitor-rank visitor-log" aria-label="최근 방문 기록">
+        <h3>최근 방문 기록 (최대 100건)</h3>
+        {visibleData?.visitors?.length ? (
+          <div className="visitor-log-scroll" tabIndex={0}>
+            <table>
+              <thead><tr><th>시각</th><th>구분</th><th>IP</th><th>지역·통신사</th><th>들어온 곳</th><th>첫 화면</th><th>브라우저</th></tr></thead>
+              <tbody>
+                {visibleData.visitors.map((row) => (
+                  <tr key={`${row.first_seen_at}-${row.ip}`}>
+                    <td>{timeLabel(row.first_seen_at)}</td>
+                    <td>{VERDICTS[row.verdict]}</td>
+                    <td>{row.ip}</td>
+                    <td>{[row.country && countryLabel(row.country), row.region, row.network].filter(Boolean).join(" · ")}</td>
+                    <td>{row.referrer || "직접 접속"}</td>
+                    <td>{row.path}</td>
+                    <td>{row.user_agent}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="visitor-empty-small">상세 기록은 이번 수정이 배포된 뒤부터 쌓입니다</p>}
+      </section>
+      <p className="visitor-privacy-note">지역과 통신사는 접속 IP로 추정한 값입니다. 사람·봇 구분도 추정입니다. IP를 포함한 상세 기록은 90일 뒤 삭제합니다.</p>
     </section>
   );
 }

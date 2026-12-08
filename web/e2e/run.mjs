@@ -87,7 +87,7 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
   await test(P + "월 미확인 자료 필터와 직접 링크", async () => {
     await nav("#/2002/unknown");
     const r = js(`return {hash:location.hash,current:document.querySelector('.unknown-month')?.getAttribute('aria-current'),tags:[...document.querySelectorAll('.card .meta .tag:first-child')].map(e=>e.textContent)}`);
-    assert(r.hash === "#/2002/unknown" && r.current === "page" && r.tags.length > 0 && r.tags.every(t => !t.includes("월")), JSON.stringify(r));
+    assert(r.hash === "#/2002/unknown" && r.current === "page" && r.tags.length > 0 && r.tags.every(t => t.endsWith("월 미확인")), JSON.stringify(r));
     return `${r.tags.length}개`;
   });
 
@@ -141,13 +141,22 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
     return "1950~2026년 77개 전 연도 자료 보유 확인";
   });
 
-  await test(P + "검색 '라면' → 결과 → 클릭 이동", async () => {
+  await test(P + "검색 '라면' → 결과 클릭 → 상세 → 닫기·뒤로 가기 → 검색 결과 유지", async () => {
     js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
     const n = js(`return document.querySelectorAll('.result-list a').length`);
     assert(n > 0, "결과 0건");
-    const href = js(`const a=document.querySelector('.result-list a');a.click();return a.getAttribute('href')`); await wait(300);
-    const r = js(`return {hash:location.hash,search:document.querySelector('.search input').value}`);
-    assert(r.hash === href && r.search === "", JSON.stringify(r));
+    const state = () => js(`return {open:!!document.querySelector('.detail-dialog')?.open,title:document.querySelector('#detail-title')?.textContent||'',results:document.querySelectorAll('.result-list a').length}`);
+    js(`document.querySelector('.result-list a').click();return 1`); await wait(400);
+    let r = state();
+    assert(r.open && r.title, "상세가 안 열림 " + JSON.stringify(r));
+    ab("press", "Escape"); await wait(400);
+    r = state();
+    assert(!r.open && r.results === n, "닫은 뒤 결과가 사라짐 " + JSON.stringify(r));
+    js(`document.querySelector('.result-list a').click();return 1`); await wait(400);
+    js(`history.back();return 1`); await wait(500);
+    r = state();
+    assert(!r.open && r.results === n, "뒤로 가기 후 결과가 사라짐 " + JSON.stringify(r));
+    js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(200);
     return `${n}건`;
   });
 
@@ -203,6 +212,14 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
     ab("open", new URL("1988", BASE).toString()); await wait(500);
     const r = js(`return {h2:document.querySelector('.year-head h2')?.textContent, cards:document.querySelectorAll('.card').length, title:document.title}`);
     assert(r.h2 === "1988" && r.cards > 0 && r.title.includes("1988년"), JSON.stringify(r));
+    // 분류를 고르고 상세를 열었다 닫아도 선택이 남아야 한다 (/연도 주소에서만 나던 문제)
+    const tags = () => js(`return [...document.querySelectorAll('.card .meta .tag:nth-child(2)')].map(t=>t.textContent)`);
+    const c = js(`const b=document.querySelectorAll('.cats button')[1];b.click();return b.dataset.cat`); await wait(300);
+    const before = tags().length;
+    js(`document.querySelector('.detail-open').click();return 1`); await wait(300);
+    ab("press", "Escape"); await wait(600);
+    const after = tags();
+    assert(after.length === before && after.every((t) => t === c), `상세를 닫으니 분류가 풀림 ${after.length}/${before}`);
     return `카드 ${r.cards}개`;
   });
 
@@ -223,8 +240,8 @@ for (const vp of [{ name: "데스크톱", w: 1280, h: 860 }, { name: "모바일"
   await test(P + "다중 키워드 검색 '1963 라면' → 결과 표시", async () => {
     ab("open", BASE + "#/"); await wait(400);
     js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'1963 라면');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(300);
-    const r = js(`return {items:document.querySelectorAll('.result-list li').length}`);
-    assert(r.items >= 2, JSON.stringify(r));
+    const r = js(`return {items:document.querySelectorAll('.result-list li').length, first:document.querySelector('.result-list li')?.textContent}`);
+    assert(r.items >= 1 && r.first?.includes("삼양라면"), JSON.stringify(r));
     js(`const i=document.querySelector('.search input');const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(i,'');i.dispatchEvent(new Event('input',{bubbles:true}));return 1`); await wait(200);
     return `${r.items}건`;
   });

@@ -14,6 +14,7 @@ import WritePostModal from "./WritePostModal.jsx";
 import CardCommunity from "./CardCommunity.jsx";
 import GoldenEraModal from "./GoldenEraModal.jsx";
 import VisitorAnalytics from "./VisitorAnalytics.jsx";
+import { dedupeResults } from "./lib/search.js";
 
 const YEARS = Array.from({ length: 77 }, (_, i) => 1950 + i); // 1950~2026
 const CATS = ["음악", "TV·영화", "먹거리", "패션", "놀이·문구", "가전·기술", "사건·생활상", "유행어·풍속"];
@@ -33,6 +34,19 @@ const BY_YEAR = items.reduce((m, it) => ((m[it.year] ||= []).push(it), m), {});
 const itemsOf = (y) => BY_YEAR[y] ?? [];
 const YEARS_WITH_DATA = YEARS.filter((y) => itemsOf(y).length);
 const photoOf = (it) => itemPhotos[`${it.year}|${it.title}`] ?? null;
+const AI_LICENSE = "AI 생성 이미지";
+const hasRealPhoto = (it) => (photoOf(it) && photoOf(it).license !== AI_LICENSE ? 1 : 0);
+
+// 긴 목록은 step개씩만 보여 준다.
+function More({ items, step, className, render }) {
+  const [count, setCount] = useState(step);
+  return (
+    <>
+      <div className={className}>{items.slice(0, count).map((it) => render(it))}</div>
+      {items.length > count && <Button className="more-btn" label={`더 보기 (${items.length - count}건 남음)`} onClick={() => setCount(count + step)} />}
+    </>
+  );
+}
 
 // 주소(#/1974/3, /1974/3, #/cat/음악, /cat/음악, #/item/포니 1, /search?q=라면) 화면 상태.
 function parseRoute() {
@@ -145,7 +159,17 @@ export default function App() {
   // Track public site visits once per page load. The server deduplicates by IP per KST day.
   useEffect(() => {
     if (location.hash.startsWith("#/admin") || location.pathname === "/admin") return;
-    fetch("/api/visits", { method: "POST", keepalive: true }).catch(() => {});
+    const send = (interacted) => fetch("/api/visits", {
+      method: "POST",
+      keepalive: true,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ interacted, referrer: document.referrer, path: location.pathname + location.search + location.hash, webdriver: navigator.webdriver === true }),
+    }).catch(() => {});
+    const events = ["pointerdown", "keydown", "wheel", "touchstart"];
+    const stop = () => events.forEach((type) => window.removeEventListener(type, onUse));
+    function onUse(e) { if (e.isTrusted) { stop(); send(true); } }
+    send(false).then(() => events.forEach((type) => window.addEventListener(type, onUse, { passive: true })));
+    return stop;
   }, []);
 
   const handleDeletePost = async (postId) => {
@@ -225,19 +249,24 @@ export default function App() {
     }
   }, [year, itemTitle]);
 
+  // 상세를 닫으며 주소가 되돌아갈 때는 분류 선택을 풀지 않는다.
+  const keepCat = useRef(false);
+
   const openDetail = (it, ph) => {
     setDetail({ item: it, photo: ph });
     if (it.year) {
       const m = it.month ? `/${it.month}` : "";
       const targetHash = `#/${it.year}${m}/${encodeURIComponent(it.title)}`;
       if (location.hash !== targetHash) {
-        history.pushState(null, "", targetHash);
+        history.pushState({ detail: true }, "", targetHash);
       }
     }
   };
 
   const closeDetail = () => {
     setDetail(null);
+    // 우리가 쌓은 방문 기록이면 되돌려서, 뒤로 가기 한 번이 헛돌지 않게 한다.
+    if (history.state?.detail) { keepCat.current = true; history.back(); return; }
     if (year) {
       const base = hashOf(year, month);
       if (location.hash !== base) {
@@ -252,6 +281,7 @@ export default function App() {
       setRoute(cur);
       if (cur.searchQuery) setQuery(cur.searchQuery);
       if (!cur.itemTitle && detail) {
+        keepCat.current = true;
         setDetail(null);
       }
     };
@@ -316,7 +346,8 @@ export default function App() {
     const onHash = () => {
       const next = parseRoute();
       setRoute(next);
-      setCat("전체");
+      if (!keepCat.current) setCat("전체");
+      keepCat.current = false;
       if (next.searchQuery) setQuery(next.searchQuery);
       setAdminView(location.hash.startsWith("#/admin") || location.pathname === "/admin");
     };
@@ -390,14 +421,8 @@ export default function App() {
       const matches = tokens.every((token) => hay.includes(token)) || hay.replace(/\s+/g, "").includes(qCompact);
       const score = title === q ? 4 : title.startsWith(q) ? 3 : title.includes(q) ? 2 : category.includes(q) ? 1 : 0;
       return { item, index, matches, score };
-    }).filter((entry) => entry.matches).sort((a, b) => b.score - a.score || a.index - b.index);
-    const seen = new Set();
-    return ranked.flatMap(({ item }) => {
-      const key = `${item.year}|${item.month ?? ""}|${item.title.trim().toLowerCase()}`;
-      if (seen.has(key)) return [];
-      seen.add(key);
-      return [item];
-    }).slice(0, 50);
+    }).filter((entry) => entry.matches).sort((a, b) => b.score - a.score || hasRealPhoto(b.item) - hasRealPhoto(a.item) || a.index - b.index);
+    return dedupeResults(ranked.map((entry) => entry.item)).slice(0, 50);
   }, [query]);
 
   const routeCatItems = useMemo(() => {
@@ -461,7 +486,7 @@ export default function App() {
           )}
           <div className="card-actions">
             <Button className="detail-open" label="자세히 보기" onClick={() => openDetail(it, ph)} />
-            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" isIconOnly icon={ShareIcon} onClick={() => setShare(payload)} />
+            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" icon={ShareIcon} onClick={() => setShare(payload)} />
             <ShareButtons share={payload} onInstagram={() => setInstaModalItem({ item: it, photo: ph })} onToast={setToast} />
           </div>
           <CardCommunity item={it} {...community(it)} />
@@ -486,7 +511,7 @@ export default function App() {
           <div className="src">글쓴이 <b>{p.author || "익명의 시간여행자"}</b>, {new Date(p.at).toLocaleDateString("ko-KR")}</div>
           <div className="card-actions">
             <Button className="detail-open" label="자세히 보기" onClick={() => openDetail(it, null)} />
-            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" isIconOnly icon={ShareIcon} onClick={() => setShare(payload)} />
+            <Button className="share-btn" variant="ghost" label="공유하기" tooltip="공유하기" icon={ShareIcon} onClick={() => setShare(payload)} />
             <ShareButtons share={payload} onInstagram={() => setInstaModalItem({ item: { year: p.year, month: p.month, cat: p.category, title: p.title, summary: p.content }, photo: null })} onToast={setToast} />
             <Button className="post-report-btn" variant="ghost" label="신고" aria-label="사연 신고" onClick={() => handleReportPost(p)} />
             <Button className="post-del-btn" variant="ghost" label="삭제" aria-label="사연 삭제" onClick={() => { setDeletingPostId(deletingPostId === p.id ? null : p.id); setPostDelPassword(""); }} />
@@ -504,14 +529,14 @@ export default function App() {
     );
   };
 
-  const resultList = (list, onPick) => (
+  const resultList = (list) => (
     <ul className="result-list">
       {list.map((it) => (
         <li key={`${it.year}|${it.month ?? ""}|${it.title}`}>
-          <a href={hashOf(it.year, it.month)} onClick={onPick}>
+          <a href={`${hashOf(it.year, it.month)}/${encodeURIComponent(it.title)}`} onClick={(e) => { e.preventDefault(); openDetail(it, photoOf(it)); }}>
             <span className="r-year">{it.year}{it.month ? `.${it.month}` : ""}</span>
             <span className="r-title">{it.title}</span>
-            <span className="r-cat">{it.cat}</span>
+            <span className="r-cat">{it.cat}{photoOf(it)?.license === AI_LICENSE && " · AI 생성 이미지"}</span>
             <span className="r-summary">{it.summary}</span>
             {photoOf(it) && <img className="r-photo" src={photoOf(it).thumb} alt="" loading="lazy" />}
           </a>
@@ -567,7 +592,7 @@ export default function App() {
           <section className="results" aria-live="polite">
             <h2 className="sec-h">“{q}” 검색 결과 {results.length}{results.length === 50 ? "+" : ""}건 · 제목과 가까운 순</h2>
             {results.length === 0 && <div className="empty">맞는 추억이 없습니다. 다른 낱말로 찾아보세요.</div>}
-            {resultList(results, () => setQuery(""))}
+            {resultList(results)}
           </section>
         )}
 
@@ -602,7 +627,7 @@ export default function App() {
               {[1963, 1982, 1988, 1997, 2002, 2018].map((y) => (
                 <article key={y}>
                   <h3><a href={hashOf(y)}>{y}년 · {editorial[y].title}</a></h3>
-                  <p>{editorial[y].paragraphs[0]}</p>
+                  <details><summary>이야기 읽기</summary><p>{editorial[y].paragraphs[0]}</p></details>
                   <p><a href={editorial[y].url} target="_blank" rel="noopener noreferrer">출처: {editorial[y].source}</a></p>
                 </article>
               ))}
@@ -617,7 +642,7 @@ export default function App() {
                   if (!ph) return null;
                   return (
                     <figure key={it.year + it.title} className="snap">
-                      <a className="showcase-card" href={`${hashOf(it.year, it.month)}/${encodeURIComponent(it.title)}`} onClick={(e) => { e.preventDefault(); go(it.year, it.month); openDetail(it, ph); }}>
+                      <a className="showcase-card" href={`${hashOf(it.year, it.month)}/${encodeURIComponent(it.title)}`} onClick={(e) => { e.preventDefault(); openDetail(it, ph); }}>
                         <Photo src={ph.thumb} alt={ph.title || it.title} year={it.year} eager={i < 4} />
                         <span className="snap-year">{it.year}년</span>
                         <span className="snap-title">{it.title}</span>
@@ -640,11 +665,11 @@ export default function App() {
             </div>
 
             {editorial[year] && (
-              <article className="editorial">
-                <h3>{editorial[year].title}</h3>
+              <details className="editorial fold" key={year}>
+                <summary>{editorial[year].title} <small>이야기 읽기</small></summary>
                 {editorial[year].paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 <p><a href={editorial[year].url} target="_blank" rel="noopener noreferrer">출처: {editorial[year].source}</a></p>
-              </article>
+              </details>
             )}
             {yearItems.length === 0 ? (
               <div className="empty">
@@ -687,7 +712,7 @@ export default function App() {
                 {photoItems.length > 0 && (
                   <section className="block" aria-label={`${year}년 사진 갤러리`}>
                     <h3 className="block-h">사진첩 <small>{photoItems.length}장</small></h3>
-                    <div className="photo-grid">{photoItems.map((it) => itemCard(it, photoOf(it)))}</div>
+                    <More key={`${year}-${month}-${cat}`} items={photoItems} step={6} className="photo-grid" render={(it) => itemCard(it, photoOf(it))} />
                   </section>
                 )}
 
@@ -720,7 +745,19 @@ export default function App() {
                 {!photoOnly && textItems.length > 0 && (
                   <section className="block" aria-label="그 시절 한 줄 아카이브">
                     <h3 className="block-h">그해 목차 <small>{textItems.length}건</small></h3>
-                    <div className="toc">{textItems.map((it) => itemCard(it, null))}</div>
+                    {month ? (
+                      <More key={`${year}-${month}-${cat}`} items={textItems} step={10} className="toc" render={(it) => itemCard(it, null)} />
+                    ) : (
+                      [...Array.from({ length: 12 }, (_, i) => i + 1), null].map((m) => {
+                        const group = textItems.filter((it) => (it.month || null) === m);
+                        return group.length > 0 && (
+                          <details className="fold month-fold" key={`${year}-${m}-${cat}`}>
+                            <summary>{m ? `${m}월` : "월 미확인"} <small>{group.length}건</small></summary>
+                            <More items={group} step={10} className="toc" render={(it) => itemCard(it, null)} />
+                          </details>
+                        );
+                      })
+                    )}
                   </section>
                 )}
 

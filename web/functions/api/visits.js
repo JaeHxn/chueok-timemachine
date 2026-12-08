@@ -1,4 +1,4 @@
-import { communityLimit } from '../../lib/community-limit.js';
+import { communityLimit, readCommunityBody } from '../../lib/community-limit.js';
 
 const json = (body, status = 200) => Response.json(body, {
   status,
@@ -13,6 +13,35 @@ const CREATE_TABLE = `CREATE TABLE IF NOT EXISTS site_visitors (
   first_seen_at TEXT NOT NULL,
   PRIMARY KEY (visit_date, visitor_hash)
 ) WITHOUT ROWID`;
+
+// 봇 판별용 상세 기록. 개인정보(IP 등)라서 90일 뒤 지운다.
+const CREATE_DETAILS = `CREATE TABLE IF NOT EXISTS visit_details (
+  visit_date TEXT NOT NULL,
+  visitor_hash TEXT NOT NULL,
+  ip TEXT NOT NULL,
+  user_agent TEXT NOT NULL,
+  referrer TEXT NOT NULL,
+  path TEXT NOT NULL,
+  network TEXT NOT NULL,
+  country TEXT,
+  region TEXT,
+  webdriver INTEGER NOT NULL,
+  interacted INTEGER NOT NULL,
+  first_seen_at TEXT NOT NULL,
+  PRIMARY KEY (visit_date, visitor_hash)
+) WITHOUT ROWID`;
+
+const BOT_AGENT = /bot|crawl|spider|slurp|headless|lighthouse|python|curl|wget|httpclient|facebookexternalhit|scrap|yeti|daumoa/i;
+// ponytail: 이름으로 고른 데이터센터 목록. 정확도가 필요하면 Cloudflare Bot Management(유료).
+const DATACENTER = /amazon|google|microsoft|azure|oracle|digitalocean|ovh|hetzner|alibaba|tencent|linode|akamai|cloudflare|vultr|m247|datacamp|contabo/i;
+
+function verdictOf(row) {
+  if (row.webdriver || !row.user_agent || BOT_AGENT.test(row.user_agent)) return 'bot';
+  if (DATACENTER.test(row.network)) return 'suspect';
+  return row.interacted ? 'human' : 'unknown';
+}
+
+const text = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
 
 function koreaDate(now = new Date()) {
   return new Date(now.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
@@ -77,6 +106,30 @@ export async function onRequestPost({ request, env, data }) {
       typeof cf.region === 'string' ? cf.region.slice(0, 80) : null,
       new Date().toISOString(),
     ).run();
+
+    const body = await readCommunityBody(request).catch(() => ({}));
+    await env.DB.prepare(CREATE_DETAILS).run();
+    await env.DB.prepare('DELETE FROM visit_details WHERE visit_date < ?').bind(dateRange(visitDate, 90).start).run();
+    // 두 번째 요청(화면을 만진 뒤)은 interacted만 올린다.
+    await env.DB.prepare(
+      `INSERT INTO visit_details (visit_date, visitor_hash, ip, user_agent, referrer, path, network, country, region, webdriver, interacted, first_seen_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(visit_date, visitor_hash) DO UPDATE SET
+         interacted = MAX(interacted, excluded.interacted), webdriver = MAX(webdriver, excluded.webdriver)`,
+    ).bind(
+      visitDate,
+      hash,
+      ip,
+      text(request.headers.get('user-agent'), 300),
+      text(body?.referrer, 300),
+      text(body?.path, 200),
+      text(cf.asOrganization, 80),
+      text(cf.country, 8) || null,
+      text(cf.region, 80) || null,
+      body?.webdriver === true ? 1 : 0,
+      body?.interacted === true ? 1 : 0,
+      new Date().toISOString(),
+    ).run();
     return json({ ok: true });
   } catch {
     return json({ ok: false, error: '방문 기록을 저장하지 못했습니다.' }, 503);
@@ -107,6 +160,22 @@ export async function onRequestGet({ request, env }) {
       env.DB.prepare('SELECT country, region, COUNT(*) AS visitors FROM site_visitors WHERE visit_date >= ? AND visit_date <= ? AND country IS NOT NULL AND region IS NOT NULL GROUP BY country, region ORDER BY visitors DESC, country ASC, region ASC LIMIT 10').bind(start, today).all(),
     ]);
 
+    await env.DB.prepare(CREATE_DETAILS).run();
+    await env.DB.prepare('DELETE FROM visit_details WHERE visit_date < ?').bind(retentionStart).run();
+    // ponytail: 최근 5000건만 JS로 집계. 방문이 그보다 많아지면 SQL 집계로 옮긴다.
+    const detailRows = await env.DB.prepare(
+      'SELECT visit_date, ip, user_agent, referrer, path, network, country, region, webdriver, interacted, first_seen_at FROM visit_details WHERE visit_date >= ? AND visit_date <= ? ORDER BY first_seen_at DESC LIMIT 5000',
+    ).bind(start, today).all();
+    const details = (detailRows.results || []).map((row) => ({ ...row, verdict: verdictOf(row) }));
+    const verdicts = { human: 0, bot: 0, suspect: 0, unknown: 0 };
+    const sources = new Map();
+    for (const row of details) {
+      verdicts[row.verdict] += 1;
+      const source = row.referrer || '직접 접속';
+      sources.set(source, (sources.get(source) || 0) + 1);
+    }
+    const referrers = [...sources].map(([referrer, visitors]) => ({ referrer, visitors })).sort((a, b) => b.visitors - a.visitors).slice(0, 8);
+
     const counts = new Map((dailyRows.results || []).map((row) => [row.visit_date, Number(row.visitors) || 0]));
     const daily = dates.map((visit_date) => ({ visit_date, visitors: counts.get(visit_date) || 0 }));
     return json({
@@ -116,6 +185,9 @@ export async function onRequestGet({ request, env }) {
       daily,
       countries: countryRows.results || [],
       regions: regionRows.results || [],
+      verdicts,
+      referrers,
+      visitors: details.slice(0, 100),
     });
   } catch {
     return json({ ok: false, error: '방문 통계를 불러오지 못했습니다.' }, 503);

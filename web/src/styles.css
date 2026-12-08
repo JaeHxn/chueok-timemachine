@@ -117,7 +117,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height
 .months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25rem; margin: 1rem 0 0.5rem; }
 .months > * { min-height: 3rem; display: grid; place-content: center; justify-items: center; line-height: 1.25; border-radius: 0.25rem; background: var(--paper); color: var(--ink); text-decoration: none; }
 .months b { font-family: var(--font-display); font-weight: 400; font-size: 1.0625rem; }
-.moon span { font-size: 0.75rem; color: var(--ink-2); }
+.moon span { font-size: 0.8125rem; color: var(--ink-2); }
 .months > span.moon { background: none; border: 1px dashed var(--line); color: var(--ink-2); }
 .months .core, .months .unknown-month { grid-column: span 3; }
 .months .on { background: var(--red); color: var(--on-red); }
@@ -139,7 +139,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height
 .card { min-width: 0; background: var(--paper); cursor: pointer; }
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; align-items: start; }
 .card.has-photo { border-radius: 0.5rem; padding: 0.5rem; }
-.card-figure figcaption, .detail-photo figcaption { font-size: 0.75rem; color: var(--ink-2); padding-top: 0.25rem; }
+.card-figure figcaption, .detail-photo figcaption { font-size: 0.8125rem; color: var(--ink-2); padding-top: 0.25rem; }
 .card-body { min-width: 0; padding: 0.5rem 0.25rem 0.25rem; }
 .toc { background: var(--paper); border-radius: 0.5rem; padding: 0 0.75rem; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 2rem; align-items: start; }
 .toc .card { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
@@ -147,7 +147,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height
 .toc .card-body { padding: 0; }
 .card-date { display: grid; justify-items: center; align-content: start; line-height: 1.2; }
 .card-date b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: var(--red); font-variant-numeric: tabular-nums; }
-.card-date span { font-size: 0.75rem; color: var(--ink-2); }
+.card-date span { font-size: 0.8125rem; color: var(--ink-2); }
 @media (min-width: 60rem) { .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .meta { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.8125rem; color: var(--ink-2); }
 .tag.warn { color: var(--red); }
@@ -240,7 +240,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height
 .visitor-chart { margin: 1.25rem 0 0; min-width: 0; }
 .visitor-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .visitor-chart-grid line { stroke: var(--line); stroke-width: 1; }
-.visitor-chart-grid text, .visitor-chart-date { fill: var(--ink-2); font-family: var(--font-body); font-size: 12px; }
+.visitor-chart-grid text, .visitor-chart-date { fill: var(--ink-2); font-family: var(--font-body); font-size: 13px; }
 .visitor-chart-area { fill: var(--red); opacity: 0.1; }
 .visitor-chart-line { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .visitor-chart-point { fill: var(--paper); stroke: var(--red); stroke-width: 2; vector-effect: non-scaling-stroke; }
@@ -279,4 +279,32 @@ button:disabled { cursor: not-allowed; }
 .rm *, .rm *::before, .rm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* 접기(상단 이야기·월별 목차), 더 보기, 방문 기록 표 */
+.fold > summary { cursor: pointer; min-height: 2.75rem; padding: 0.625rem 0; font-family: var(--font-display); font-size: 1.25rem; }
+.fold > summary small { white-space: nowrap; font-family: var(--font-body); font-size: 0.875rem; color: var(--ink-2); }
+.month-fold { border-bottom: 1px solid var(--line); }
+.more-btn { display: flex; margin: 0.75rem auto 0; }
+.visitor-log-scroll { overflow: auto; max-height: 28rem; margin-top: 0.75rem; }
+.visitor-log table { border-collapse: collapse; font-size: 0.8125rem; white-space: nowrap; }
+.visitor-log th, .visitor-log td { padding: 0.375rem 0.75rem 0.375rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* Touch targets and mobile layout */
+button, input, select, summary { min-height: 44px; }
+button { min-width: 44px; }
+small { font-size: max(13px, 0.8125em); }
+.src a, figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
+.src { align-items: center; }
+/* 선택 상자는 안쪽 버튼이 44px이므로 바깥 여백을 뺀다 */
+.astryx-selector { padding-block: 0; }
+/* 카드 버튼은 두 칸씩 가지런히 */
+.card-actions:has(.detail-open) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 59.999rem) {
+  .home-hero { order: 0; }
+  .home-showcase { order: 1; }
+  .home > .editorial { order: 2; }
+  .year-head { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.25rem; }
+  .year-head h2 { font-size: clamp(2.5rem, 12vw, 4.5rem); }
+  .year-leaf .leaf-page { padding-inline: 0.25rem; }
 }
