@@ -39,3 +39,11 @@ web/e2e/*.png
 # 백업 코드
 web/_backup_functions/
 *_backup_*/
+
+# 도구가 다시 만드는 폴더
+.ruflo/
+.ruvector/
+.wrangler/
+.taste-skill/
+.mypy_cache/
+__pycache__/
